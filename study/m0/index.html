@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 0 Math Review | EGN 6430 Study Exercise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/study.css">
+</head><body>
+<div id="app"><noscript>Please turn on JavaScript to use this study page.</noscript></div>
+<script>
+const R = String.raw;
+const tri = `<figure class="fig"><svg viewBox="0 0 330 190" width="330" role="img" aria-label="Right triangle. The horizontal side is the adjacent side, the vertical side is the opposite side, the longest side is the hypotenuse, and the angle theta is at the lower left."><path class="ln" d="M50 150H260V40Z"/><path class="ln" d="M246 150V136H260"/><path class="hot" d="M96 150A46 46 0 0 0 91 129"/><text x="104" y="142">θ</text><text x="155" y="172" text-anchor="middle">adjacent</text><text x="268" y="99">opposite</text><text x="142" y="86" text-anchor="end">hypotenuse</text></svg></figure>`;
+window.MODULE = {
+key: 'aea-study-m0-v1',
+title: 'Module 0: Math Review',
+intro: 'A short review of the math that you need for this course. It is optional. Not sure if you need it? Start with the Exercises tab: if they are easy, go to Module 1.',
+prev: {text: 'Previous'},
+next: {text: 'Module 1', href: '../m1/'},
+
+lessons: [
+{id: 'order', short: 'Order of operations', full: 'Order of operations', group: 'Math review'},
+{id: 'algebra', short: 'Algebra', full: 'Algebra, powers and logarithms', group: 'Math review'},
+{id: 'trig', short: 'Trigonometry', full: 'Trigonometry', group: 'Math review'},
+{id: 'units', short: 'Unit conversions', full: 'Unit conversions', group: 'Math review'},
+{id: 'sigfig', short: 'Significant figures', full: 'Significant figures', group: 'Math review'}
+],
+
+notes: [
+{l: 'order', t: 'Order of operations', b: R`<p>Everyone must calculate in the same order to get the same result:</p>
+<ol><li><b>Parentheses</b>, from the inside out</li><li><b>Exponents</b> and roots</li><li><b>Multiplication and division</b>, from left to right</li><li><b>Addition and subtraction</b>, from left to right</li></ol>
+<p><b>Example:</b> $2+3\times4^{2}\div8-(5-2)$</p>
+<ol><li>Parentheses: $2+3\times4^{2}\div8-3$</li><li>Exponent: $2+3\times16\div8-3$</li><li>Multiply and divide, left to right: $3\times16=48$, then $48\div8=6$</li><li>Add and subtract: $2+6-3=5$</li></ol>
+<div class="slip"><b>Watch out:</b><ul><li>A fraction bar works like parentheses. To calculate $\dfrac{Q}{4\pi T}$, type <b>Q/(4*pi*T)</b>. If you type Q/4*pi*T, the calculator <i>multiplies</i> by $\pi$ and $T$.</li><li>In mathematics, $-3^{2}=-9$, because the exponent comes first. But Excel gives 9 for <b>=-3^2</b>. Write <b>=-(3^2)</b> if you want $-9$.</li></ul></div>`},
+
+{l: 'algebra', t: 'Algebra, powers and logarithms', b: R`<p><b>Rearrange an equation.</b> Do the same operation on both sides, until the unknown is alone. Example: solve $A=\dfrac{\pi}{4}D^{2}$ for $D$.</p>
+<ol><li>Multiply by 4 and divide by $\pi$: $D^{2}=\dfrac{4A}{\pi}$</li><li>Take the square root: $D=\sqrt{\dfrac{4A}{\pi}}$</li></ol>
+<p><b>Expand and factor</b></p><ul><li>$(a+b)^{2}=a^{2}+2ab+b^{2}$. Do not forget $2ab$.</li><li>$(a+b)(a-b)=a^{2}-b^{2}$</li><li>$ax^{2}+bx+c=0$ has the solutions $x=\dfrac{-b\pm\sqrt{b^{2}-4ac}}{2a}$</li></ul>
+<p><b>Powers</b></p><div class="tb"><table><tr><th>Rule</th><th>Example</th></tr><tr><td>$x^{a}x^{b}=x^{a+b}$</td><td>$x^{2}x^{3}=x^{5}$</td></tr><tr><td>$\dfrac{x^{a}}{x^{b}}=x^{a-b}$</td><td>$\dfrac{x^{5}}{x^{2}}=x^{3}$</td></tr><tr><td>$(x^{a})^{b}=x^{ab}$</td><td>$(x^{2})^{3}=x^{6}$</td></tr><tr><td>$x^{-a}=\dfrac{1}{x^{a}}$</td><td>$x^{-2}=\dfrac{1}{x^{2}}$</td></tr><tr><td>$x^{1/n}=\sqrt[n]{x}$</td><td>$x^{1/2}=\sqrt{x}$</td></tr></table></div>
+<p><b>Logarithms.</b> $\ln$ is the inverse of $e^{x}$: $\ln(e^{x})=x$ and $e^{\ln x}=x$.</p><ul><li>$\ln(ab)=\ln a+\ln b$</li><li>$\ln\dfrac ab=\ln a-\ln b$</li><li>$\ln(a^{n})=n\ln a$</li></ul>
+<p><b>Example:</b> solve $20=80\,e^{-0.1t}$ for $t$.</p><ol><li>Divide by 80: $0.25=e^{-0.1t}$</li><li>Take $\ln$ of both sides: $\ln0.25=-0.1t$</li><li>$t=\dfrac{\ln0.25}{-0.1}=\dfrac{-1.386}{-0.1}=13.9$</li></ol>`},
+
+{l: 'trig', t: 'Trigonometry', b: R`<p>In a right triangle, with the angle $\theta$:</p>${tri}
+<div class="eq">$\sin\theta=\dfrac{\text{opposite}}{\text{hypotenuse}}\qquad\cos\theta=\dfrac{\text{adjacent}}{\text{hypotenuse}}\qquad\tan\theta=\dfrac{\text{opposite}}{\text{adjacent}}$</div>
+<ul><li><b>Pythagoras:</b> hypotenuse² = adjacent² + opposite²</li><li><b>Find the angle:</b> $\theta=\tan^{-1}\left(\dfrac{\text{opposite}}{\text{adjacent}}\right)$. On a calculator: tan⁻¹ or atan.</li><li><b>Always true:</b> $\sin^{2}\theta+\cos^{2}\theta=1$</li></ul>
+<p><b>Radians and degrees:</b> $180°=\pi$ radians. To get radians, multiply the degrees by $\dfrac{\pi}{180}$.</p>
+<div class="tb"><table><tr><th>Degrees</th><th>0</th><th>30</th><th>45</th><th>60</th><th>90</th><th>180</th></tr><tr><td>Radians</td><td>0</td><td>$\frac{\pi}{6}$</td><td>$\frac{\pi}{4}$</td><td>$\frac{\pi}{3}$</td><td>$\frac{\pi}{2}$</td><td>$\pi$</td></tr><tr><td>sin</td><td>0</td><td>0.5</td><td>0.707</td><td>0.866</td><td>1</td><td>0</td></tr><tr><td>cos</td><td>1</td><td>0.866</td><td>0.707</td><td>0.5</td><td>0</td><td>−1</td></tr></table></div>
+<div class="slip"><b>Watch out:</b> in calculus, angles are always in <b>radians</b>. Excel also uses radians: write <b>=SIN(RADIANS(30))</b>. Test your calculator: sin(30) is 0.5 in degree mode, and −0.988 in radian mode.</div>`},
+
+{l: 'units', t: 'Unit conversions', b: R`<p>Multiply by fractions that are equal to 1, until only the units that you want are left. Units on top and bottom cancel.</p>
+<p><b>Example:</b> convert 60 miles per hour to m/s (1 mile = 1609 m).</p>
+<div class="eq">$60\ \dfrac{mile}{h}\times\dfrac{1609\ m}{1\ mile}\times\dfrac{1\ h}{3600\ s}=26.8\ \dfrac ms$</div>
+<p><b>Areas and volumes:</b> square or cube the conversion factor too.</p>
+<div class="eq">$1\ ft=0.3048\ m\quad\Rightarrow\quad1\ ft^{3}=(0.3048)^{3}\ m^{3}=0.0283\ m^{3}$</div>
+<p><b>Useful values</b></p>
+<div class="tb"><table><tr><th>Quantity</th><th>Conversion</th></tr><tr><td>Length</td><td>1 in = 0.0254 m, 1 ft = 12 in = 0.3048 m, 1 yd = 3 ft</td></tr><tr><td>Volume</td><td>1 gallon = 3.785 L = 3.785 × 10⁻³ m³, 1 m³ = 1000 L</td></tr><tr><td>Mass and force</td><td>1 kg = 2.205 lb (mass), 1 N = 1 kg·m/s²</td></tr><tr><td>Pressure</td><td>1 psi = 6.895 kPa, 1 Pa = 1 N/m²</td></tr><tr><td>Time</td><td>1 day = 86,400 s, 1 h = 3600 s</td></tr></table></div>
+<p><b>Prefixes:</b> mega (M) 10⁶, kilo (k) 10³, centi (c) 10⁻², milli (m) 10⁻³, micro (µ) 10⁻⁶</p>
+<div class="slip"><b>Watch out:</b> 1 yd = 3 ft, but 1 yd³ = 27 ft³, not 3. And convert a diameter to meters <i>before</i> you square it.</div>`},
+
+{l: 'sigfig', t: 'Significant figures', b: R`<p>Significant figures show how precise a number is.</p>
+<p><b>How to count them</b></p><ul><li>All digits from 1 to 9 count: 2.47 has 3.</li><li>Zeros between other digits count: 3.05 has 3.</li><li>Zeros at the beginning do <b>not</b> count: 0.0062 has 2.</li><li>Zeros at the end count if there is a decimal point: 4.50 has 3.</li><li>For 4500 it is not clear. Write $4.5\times10^{3}$ (2) or $4.500\times10^{3}$ (4).</li></ul>
+<p><b>How to round a result</b></p><ul><li><b>Multiply or divide:</b> keep as many significant figures as the input with the <i>fewest</i>. Example: $4.56\times1.4=6.384\to6.4$</li><li><b>Add or subtract:</b> keep as many <i>decimal places</i> as the input with the fewest. Example: $12.11+18.0=30.11\to30.1$</li><li>Exact numbers, such as 12 inches in a foot or the ½ in $\tfrac12\rho v^{2}$, do not limit the result.</li></ul>
+<div class="slip"><b>Watch out:</b> round only <b>once</b>, at the end. Keep extra digits in your calculator while you work. In most homework and exam problems of this course, 3 significant figures are enough for the final answer.</div>`}
+],
+
+ex: [
+{id: 'e-order', l: 'order', f: 'F', t: 'Calculate in the right order',
+p: [{q: R`<b>1.</b> What is $12-2\times(3+1)^{2}\div8+5$?`, o: ['13', '25', '-3', '165'], a: [0]},
+{q: R`<b>2.</b> You want to calculate $\dfrac{1500}{4\pi(600)}$, about 0.199. What do you type into Excel?`, o: ['=1500/4*PI()*600', '=1500/(4*PI()*600)', '=1500/(4*PI())*600', '=(1500/4)*PI()*600'], a: [1]}],
+h: ['Start inside the parentheses, then the exponent, then multiply and divide from left to right.', 'Everything below the fraction bar must be inside one pair of parentheses.'],
+s: R`<ol><li>Parentheses: $12-2\times4^{2}\div8+5$</li><li>Exponent: $12-2\times16\div8+5$</li><li>Multiply, then divide: $32\div8=4$</li><li>From left to right: $12-4+5=13$. <b>Answer 1: a.</b></li><li>The whole product $4\pi(600)$ is below the fraction bar, so it needs parentheses. <b>Answer 2: b.</b> The other three formulas multiply by 600 and give results that are much too large.</li></ol>`},
+
+{id: 'e-algebra', l: 'algebra', f: 'F', t: 'Rearrange and solve',
+p: [{q: R`<b>1.</b> Solve $s=\dfrac{Q\,W}{4\pi T}$ for $T$.`, o: [R`$T=\dfrac{4\pi s}{Q\,W}$`, R`$T=\dfrac{Q\,W\,s}{4\pi}$`, R`$T=\dfrac{Q\,W}{4\pi s}$`, R`$T=Q\,W-4\pi s$`], a: [2]},
+{q: R`<b>2.</b> Expand $(2x+3)^{2}$.`, o: [R`$4x^{2}+9$`, R`$4x^{2}+12x+9$`, R`$2x^{2}+12x+9$`, R`$4x^{2}+6x+9$`], a: [1]},
+{q: R`<b>3.</b> Solve $5=40\,e^{-0.2t}$ for $t$.`, o: ['0.6', '4.5', '8.0', '10.4'], a: [3]}],
+h: [R`Question 1: multiply both sides by $T$, then divide both sides by $s$.`, R`$(a+b)^{2}=a^{2}+2ab+b^{2}$ with $a=2x$ and $b=3$.`, R`Question 3: divide by 40 first. Then take $\ln$ of both sides.`],
+s: R`<ol><li>Multiply by $T$: $s\,T=\dfrac{Q\,W}{4\pi}$. Divide by $s$: $T=\dfrac{Q\,W}{4\pi s}$. <b>Answer 1: c.</b></li>
+<li>$(2x)^{2}+2(2x)(3)+3^{2}=4x^{2}+12x+9$. <b>Answer 2: b.</b> Option (a) forgets the middle term. This is one of the most common mistakes in the derivative problems of Module 2.</li>
+<li>$0.125=e^{-0.2t}$, so $\ln0.125=-0.2t$ and $t=\dfrac{-2.079}{-0.2}=10.4$. <b>Answer 3: d.</b> Check: $40\,e^{-0.2(10.4)}=5.0$ ✓ Option (b) uses $\log_{10}$ instead of $\ln$.</li></ol>`},
+
+{id: 'e-trig', l: 'trig', f: 'F', t: 'Ramps, forces and radians',
+p: [{q: '<b>1.</b> A ramp rises 1.5 m over a horizontal distance of 18 m. What is its angle?', o: ['0.083°', '4.8°', '12.0°', '85.2°'], a: [1]},
+{q: '<b>2.</b> A cable pulls with 500 N at an angle of 30° above the horizontal. What is the horizontal part of the force?', o: ['250 N', '289 N', '433 N', '500 N'], a: [2]},
+{q: R`<b>3.</b> What is $60°$ in radians?`, o: [R`$\dfrac{\pi}{6}$`, R`$\dfrac{\pi}{4}$`, R`$\dfrac{\pi}{2}$`, R`$\dfrac{\pi}{3}$`], a: [3]}],
+h: ['Draw the triangle. For the ramp you know the opposite side and the adjacent side. Which function uses these two?', 'The horizontal part is the side next to the angle, the adjacent side.', R`Multiply by $\dfrac{\pi}{180}$.`],
+s: R`<ol><li>$\theta=\tan^{-1}\left(\dfrac{1.5}{18}\right)=\tan^{-1}(0.0833)=4.8°$. <b>Answer 1: b.</b> Option (a) is the slope, not the angle.</li>
+<li>$F_x=500\cos30°=500(0.866)=433$ N. <b>Answer 2: c.</b> The vertical part is $500\sin30°=250$ N.</li>
+<li>$60\times\dfrac{\pi}{180}=\dfrac{\pi}{3}$. <b>Answer 3: d.</b></li></ol>If your calculator gives strange numbers, it is probably in the wrong mode, degrees or radians.`},
+
+{id: 'e-units', l: 'units', f: 'F', t: 'Convert step by step',
+p: [{q: '<b>1.</b> A water treatment plant treats 2 million gallons per day (MGD). How much is this in m³/s? (1 gallon = 3.785 × 10⁻³ m³)', o: ['0.0876 m³/s', '2.10 m³/s', '87.6 m³/s', '7570 m³/s'], a: [0]},
+{q: '<b>2.</b> You need 270 ft³ of concrete. How many cubic yards do you order?', o: ['2.5 yd³', '10 yd³', '30 yd³', '90 yd³'], a: [1]},
+{q: '<b>3.</b> A pipe has a diameter of 6 inches. What is its cross-sectional area in m²? (1 in = 0.0254 m)', o: ['0.0182 m²', '0.0730 m²', '0.718 m²', '28.3 m²'], a: [0]}],
+h: ['Write every step as a fraction, and cross out the units that cancel. One day has 86,400 seconds.', '1 yd = 3 ft. Then 1 yd³ = 3 × 3 × 3 ft³.', R`$A=\dfrac{\pi}{4}D^{2}$. Convert $D$ to meters first.`],
+s: R`<ol><li>$2\times10^{6}\ \dfrac{gal}{day}\times\dfrac{3.785\times10^{-3}\ m^{3}}{1\ gal}\times\dfrac{1\ day}{86{,}400\ s}=0.0876$ m³/s. <b>Answer 1: a.</b> Option (d) is in m³/day.</li>
+<li>$270\ ft^{3}\times\dfrac{1\ yd^{3}}{27\ ft^{3}}=10$ yd³. <b>Answer 2: b.</b> Option (d) divides by 3 instead of 27.</li>
+<li>$D=6\times0.0254=0.1524$ m, so $A=\dfrac{\pi}{4}(0.1524)^{2}=0.0182$ m². <b>Answer 3: a.</b> Option (c) multiplies 28.3 in² by 0.0254 only once. Option (b) forgets to divide by 4.</li></ol>`},
+
+{id: 'e-sigfig', l: 'sigfig', f: 'F', t: 'Report the right number of digits',
+p: [{q: '<b>1.</b> How many significant figures does 0.00450 have?', o: ['2', '3', '5', '6'], a: [1]},
+{q: R`<b>2.</b> What is $2.54\times6.1$ with the correct number of significant figures?`, o: ['15.494', '15.5', '15', '20'], a: [2]},
+{q: R`<b>3.</b> What is $12.11+18.0+1.013$ with the correct rounding?`, o: ['31', '31.1', '31.12', '31.123'], a: [1]},
+{q: '<b>4.</b> When do you round?', o: ['After each step', 'Only at the end', 'Never', 'Before you start'], a: [1]}],
+h: ['Zeros at the beginning only show the position of the decimal point.', 'Multiplication: count significant figures. Addition: count decimal places.'],
+s: R`<ol><li>4, 5 and the last 0 count. <b>Answer 1: b.</b></li>
+<li>The calculator gives 15.494. The input 6.1 has only 2 significant figures, so the result is 15. <b>Answer 2: c.</b></li>
+<li>The calculator gives 31.123. The input 18.0 has only 1 decimal place, so the result is 31.1. <b>Answer 3: b.</b></li>
+<li><b>Answer 4: b.</b> If you round after each step, the small errors add up. In a multiple-choice question, this can lead you to the wrong option.</li></ol>`}
+],
+
+qz: [
+{id: 'q-order', l: 'order', f: 'F', c: 'Order of operations', q: R`What is $6+4\div2$?`, o: ['5', '8', '10', '2'], a: 1, h: 'Division comes before addition.', e: R`$4\div2=2$, then $6+2=8$.`},
+{id: 'q-algebra', l: 'algebra', f: 'F', c: 'Multiply and divide powers', q: R`Simplify $\dfrac{x^{6}\,x^{2}}{x^{3}}$`, o: [R`$x^{4}$`, R`$x^{9}$`, R`$x^{5}$`, R`$x^{11}$`], a: 2, h: 'Add the exponents when you multiply. Subtract when you divide.', e: R`$x^{6+2-3}=x^{5}$.`},
+{id: 'q-trig', l: 'trig', f: 'F', c: 'Sine, cosine and tangent', q: 'Which function is opposite ÷ hypotenuse?', o: ['Sine', 'Cosine', 'Tangent', 'None of them'], a: 0, h: 'SOH-CAH-TOA', e: 'SOH: Sine = Opposite ÷ Hypotenuse. CAH: Cosine = Adjacent ÷ Hypotenuse. TOA: Tangent = Opposite ÷ Adjacent.'},
+{id: 'q-units', l: 'units', f: 'F', c: 'Convert areas and volumes', q: '1 m = 100 cm. How many cm³ are in 1 m³?', o: ['100', '300', '10,000', '1,000,000'], a: 3, h: 'Cube the conversion factor.', e: '100 × 100 × 100 = 1,000,000.'},
+{id: 'q-sigfig', l: 'sigfig', f: 'F', c: 'How to count significant figures', q: 'Which number has 4 significant figures?', o: ['0.034', '3.040', '0.0034', '34.0'], a: 1, h: 'Zeros at the end count if there is a decimal point.', e: '3.040: the digits 3, 0, 4 and 0 all count.'}
+],
+
+fc: [
+{l: 'order', t: 'Order of operations', d: '1. Parentheses<br>2. Exponents<br>3. Multiply and divide, left to right<br>4. Add and subtract, left to right'},
+{l: 'order', t: 'Fraction bar', d: R`It works like parentheses.<br>$\dfrac{a+b}{c\,d}$ → type (a+b)/(c*d)`},
+{l: 'order', t: R`$-3^{2}$ and $(-3)^{2}$`, d: R`$-3^{2}=-9$<br>$(-3)^{2}=9$<br>Careful: Excel gives 9 for =-3^2`},
+{l: 'algebra', t: 'Square of a sum', d: R`$(a+b)^{2}=a^{2}+2ab+b^{2}$`},
+{l: 'algebra', t: 'Multiply and divide powers', d: R`$x^{a}x^{b}=x^{a+b}$<br>$\dfrac{x^{a}}{x^{b}}=x^{a-b}$`},
+{l: 'algebra', t: 'Negative and fractional exponents', d: R`$x^{-a}=\dfrac{1}{x^{a}}$<br>$x^{1/2}=\sqrt x$`},
+{l: 'algebra', t: 'Quadratic formula', d: R`$ax^{2}+bx+c=0$<br>$x=\dfrac{-b\pm\sqrt{b^{2}-4ac}}{2a}$`},
+{l: 'algebra', t: 'Rules of logarithms', d: R`$\ln(ab)=\ln a+\ln b$<br>$\ln\dfrac ab=\ln a-\ln b$<br>$\ln(a^{n})=n\ln a$`},
+{l: 'algebra', t: R`How to solve $c=c_0e^{-kt}$ for $t$`, d: R`Divide by $c_0$, then take $\ln$:<br>$t=-\dfrac1k\ln\dfrac{c}{c_0}$`},
+{l: 'algebra', t: R`$\ln$ and $\log$`, d: R`$\ln$: base $e\approx2.718$<br>$\log$: usually base 10<br>$\ln x=2.303\log_{10}x$`},
+{l: 'trig', t: 'Sine, cosine and tangent', d: R`$\sin\theta=\dfrac{\text{opposite}}{\text{hypotenuse}}$<br>$\cos\theta=\dfrac{\text{adjacent}}{\text{hypotenuse}}$<br>$\tan\theta=\dfrac{\text{opposite}}{\text{adjacent}}$`},
+{l: 'trig', t: 'Degrees and radians', d: R`$180°=\pi$ radians<br>radians = degrees × $\dfrac{\pi}{180}$`},
+{l: 'trig', t: 'A useful identity', d: R`$\sin^{2}\theta+\cos^{2}\theta=1$`},
+{l: 'trig', t: 'Radians or degrees in calculus?', d: 'Always radians. Excel functions also use radians.'},
+{l: 'units', t: 'How to convert units', d: 'Multiply by fractions that are equal to 1, until only the units that you want are left.'},
+{l: 'units', t: 'Convert areas and volumes', d: R`Square or cube the factor too.<br>1 yd = 3 ft, so 1 yd³ = 27 ft³`},
+{l: 'units', t: 'Inch, foot and gallon', d: R`1 in = 0.0254 m<br>1 ft = 0.3048 m<br>1 gallon = $3.785\times10^{-3}$ m³`},
+{l: 'units', t: 'Seconds in an hour and in a day', d: '3600 s and 86,400 s'},
+{l: 'sigfig', t: 'How to count significant figures', d: 'Zeros at the beginning do not count: 0.0062 has 2.<br>Zeros in the middle count: 3.05 has 3.<br>Zeros at the end count after a decimal point: 4.50 has 3.'},
+{l: 'sigfig', t: 'Rounding: multiply and divide', d: 'Keep as many significant figures as the input with the fewest.'},
+{l: 'sigfig', t: 'Rounding: add and subtract', d: 'Keep as many decimal places as the input with the fewest.'},
+{l: 'sigfig', t: 'When to round', d: 'Only once, at the end'}
+]};
+window.MathJax = {tex: {inlineMath: [['$', '$']], processEscapes: true}, svg: {fontCache: 'global'}};
+</script>
+<script src="../assets/study.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
+</body></html>
