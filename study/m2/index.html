@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 2 Differential Calculus | EGN 6430 Study Exercise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/study.css">
+</head><body>
+<div id="app"><noscript>Please turn on JavaScript to use this study page.</noscript></div>
+<script>
+const R = String.raw;
+window.MODULE = {
+key: 'aea-study-m2-v1',
+title: 'Module 2: Differential Calculus',
+intro: 'This module takes four weeks, so study one lesson at a time. Watch the lesson video first and solve its exercise and practice problems. Then use this page to get ready for the homework and the final exam.',
+prev: {text: 'Module 1', href: '../m1/'},
+next: {text: 'Module 3', href: '../m3/'},
+
+lessons: [
+{id: 'ftc', short: 'Fundamental theorem', full: 'Fundamental theorem of calculus', group: 'Lesson 1: Fundamentals of derivatives'},
+{id: 'rules', short: 'Derivative rules', full: 'Derivative rules', group: 'Lesson 1: Fundamentals of derivatives'},
+{id: 'special', short: 'Special functions', full: 'Derivatives of special functions', group: 'Lesson 1: Fundamentals of derivatives'},
+{id: 'critical', short: 'Critical points', full: 'Singular and critical points', group: 'Lesson 2: Derivative tests'},
+{id: 'optim', short: 'Optimization', full: 'Optimization and engineering applications', group: 'Lesson 2: Derivative tests'},
+{id: 'param', short: 'Parametric', full: 'Parametric equations', group: 'Lesson 3: Multivariable derivatives'},
+{id: 'partial', short: 'Partial and total', full: 'Partial and total derivatives', group: 'Lesson 3: Multivariable derivatives'},
+{id: 'implicit', short: 'Implicit', full: 'Implicit differentiation', group: 'Lesson 3: Multivariable derivatives'},
+{id: 'grad', short: 'Gradient', full: 'Gradient', group: 'Lesson 4: Vector calculus'},
+{id: 'div', short: 'Divergence', full: 'Divergence', group: 'Lesson 4: Vector calculus'},
+{id: 'curl', short: 'Curl', full: 'Curl', group: 'Lesson 4: Vector calculus'},
+{id: 'taylor', short: 'Taylor series', full: 'Series expansion and function approximation', group: 'Lesson 5: Taylor series'},
+{id: 'apply', short: 'Apply it', full: 'Your own field', group: 'Apply it'}
+],
+
+ex: [
+{id: 'e-ftc', l: 'ftc', f: 'C', t: 'Flow rate and volume in a tank',
+p: [{q: R`Water enters a tank at a flow rate $Q(t)$ [m³/h]. Nothing leaves the tank. $V(t)$ [m³] is the volume of water in the tank. Which statements are correct?`,
+o: [R`The slope of the curve $V(t)$ at any time is the flow rate $Q(t)$`, R`The area under the curve $Q(t)$ from 0 to 4 h is the change in volume $V(4)-V(0)$`, R`The derivative $\dfrac{dQ}{dt}$ gives the volume in the tank`, R`To find $V(4)$ you also need to know the volume at the start, $V(0)$`], a: [0, 1, 3]}],
+h: [R`Check the units. A slope is (m³)/(h). An area under $Q(t)$ is (m³/h) × (h).`, R`Integration undoes differentiation, but it gives you the <i>change</i>. What else do you need to get the final value?`],
+s: R`<ul><li><b>(a) Correct.</b> $\dfrac{dV}{dt}=Q(t)$. The rate of change of the volume is the flow rate.</li>
+<li><b>(b) Correct.</b> This is the fundamental theorem of calculus: $\displaystyle\int_0^4 Q\,dt=V(4)-V(0)$.</li>
+<li><b>(c) Wrong.</b> $\dfrac{dQ}{dt}$ has units m³/h². It tells you how fast the flow rate changes.</li>
+<li><b>(d) Correct.</b> $V(4)=V(0)+\displaystyle\int_0^4 Q\,dt$.</li></ul>
+<b>Answer: a, b and d.</b> This is also a conservation law: what enters the tank equals the change in the tank. You will use it again in Module 4.`},
+
+{id: 'e-rules', l: 'rules', f: 'F', t: 'True or false: derivative rules', m: 'prepares you for Homework 3 and the final exam',
+p: [{q: 'Solve each derivative on paper first. Which of these are <b>true</b>?',
+o: [R`$\dfrac{d}{dx}\,6x=6$`, R`$\dfrac{d}{dx}\left(3x^{3}-x^{2}+4\right)=9x^{2}-2x+4$`, R`$\dfrac{d}{dx}\left(5x^{2}+2\right)^{3}=3\left(5x^{2}+2\right)^{2}$`, R`$\dfrac{d}{dx}\,x(3x+1)^{2}=27x^{2}+12x+1$`, R`$\dfrac{d}{dx}\,e^{2}=2e$`], a: [0, 3]}],
+h: ['The derivative of any constant is zero. Which terms here are constants?', R`For (c), use the chain rule: the derivative of the outside times the derivative of the <i>inside</i>.`, R`For (d) there are two ways. Expand $(3x+1)^{2}$ and multiply by $x$ first, or use the product rule with $u=x$ and $v=(3x+1)^{2}$.`],
+s: R`<ul><li><b>(a) True.</b> Power rule: $6\cdot1\cdot x^{0}=6$.</li>
+<li><b>(b) False.</b> The derivative of the constant 4 is 0, so the answer is $9x^{2}-2x$.</li>
+<li><b>(c) False.</b> Chain rule: $3(5x^{2}+2)^{2}\cdot(10x)=30x(5x^{2}+2)^{2}$. The derivative of the inside, $10x$, is missing.</li>
+<li><b>(d) True.</b> See the two ways below.</li>
+<li><b>(e) False.</b> $e^{2}\approx7.39$ is a number, not a function of $x$. Its derivative is 0.</li></ul>
+<b>Answer: a and d.</b>
+<p><b>(d) by expanding first:</b></p><ol><li>$(3x+1)^{2}=9x^{2}+6x+1$</li><li>$x(9x^{2}+6x+1)=9x^{3}+6x^{2}+x$</li><li>The derivative is $27x^{2}+12x+1$</li></ol>
+<p><b>(d) by the product rule:</b></p><ol><li>$u=x$, so $u'=1$</li><li>$v=(3x+1)^{2}$, so by the chain rule $v'=2(3x+1)(3)=18x+6$</li><li>$uv'+vu'=x(18x+6)+(3x+1)^{2}$</li><li>$=18x^{2}+6x+9x^{2}+6x+1=27x^{2}+12x+1$</li></ol>
+<div class="slip"><b>Watch out:</b> $(3x+1)^{2}$ is not $9x^{2}+1$. Do not forget the middle term, $6x$. Many students lose points on this step, not on the calculus.</div>`},
+
+{id: 'e-special', l: 'special', f: 'F', t: 'Find the wrong derivatives', m: 'prepares you for Homework 3 and the final exam',
+p: [{q: 'Which of these derivatives are <b>not</b> correct?',
+o: [R`$\dfrac{d}{dx}\sin 4x=4\cos 4x$`, R`$\dfrac{d}{dx}\,e^{3x}=3x\,e^{3x-1}$`, R`$\dfrac{d}{dx}\ln 5x=\dfrac1x$`, R`$\dfrac{d}{dx}\,x\,e^{2x}=e^{2x}(1+2x)$`, R`$\dfrac{d}{dx}(2-x)^{4}=4(2-x)^{3}$`], a: [1, 4]}],
+h: [R`Is $e^{3x}$ a power function $x^{n}$? The power rule is only for a variable base with a constant exponent.`, 'For each option, ask: what is the inside function, and what is its derivative? Look at the sign too.'],
+s: R`<ul><li><b>(a)</b> is correct: $\cos4x$ times the inside derivative 4.</li>
+<li><b>(b) is not correct.</b> The variable is in the exponent, so the power rule does not apply. $\dfrac{d}{dx}e^{3x}=3e^{3x}$.</li>
+<li><b>(c)</b> is correct: $\dfrac{1}{5x}\cdot5=\dfrac1x$. The 5 cancels.</li>
+<li><b>(d)</b> is correct: product rule, $x(2e^{2x})+e^{2x}(1)=e^{2x}(1+2x)$.</li>
+<li><b>(e) is not correct.</b> The derivative of the inside $(2-x)$ is $-1$, so the answer is $-4(2-x)^{3}$.</li></ul><b>Answer: b and e.</b>`},
+
+{id: 'e-critical', l: 'critical', f: 'F', t: 'Global maximum, global minimum and inflection point', m: 'prepares you for Homework 4',
+q: R`Consider $f(x)=2x^{3}-3x^{2}-12x+5$ on the interval $[-2,\,4]$.`,
+p: [{q: '<b>1.</b> Where are the critical points?', o: [R`$x=-1$ and $x=2$`, R`$x=1$ and $x=-2$`, R`$x=0.5$ only`, R`$x=-2$ and $x=4$`], a: [0]},
+{q: '<b>2.</b> What is the global maximum on this interval?', o: [R`12, at $x=-1$`, R`5, at $x=0$`, R`37, at $x=4$`, R`$-15$, at $x=2$`], a: [2]},
+{q: '<b>3.</b> What is the global minimum on this interval?', o: [R`1, at $x=-2$`, R`$-15$, at $x=2$`, R`$-1.5$, at $x=0.5$`, R`12, at $x=-1$`], a: [1]},
+{q: '<b>4.</b> Where is the inflection point?', o: [R`$x=-1$`, R`$x=0$`, R`$x=2$`, R`$x=0.5$`], a: [3]}],
+h: [R`Critical points: solve $f'(x)=0$. You can factor $6x^{2}-6x-12=6(x-2)(x+1)$.`, 'Make a table with the end points and the critical points. Calculate $f(x)$ at each one, then compare.', R`Inflection point: solve $f''(x)=0$.`],
+s: R`<ol><li>$f'(x)=6x^{2}-6x-12=6(x-2)(x+1)=0$, so $x=-1$ or $x=2$. <b>Answer 1: a.</b></li>
+<li>$f''(x)=12x-6$. It is negative at $x=-1$ (local maximum) and positive at $x=2$ (local minimum). It is zero at $x=0.5$ (inflection point).</li>
+<li>Compare all candidates, and include the end points:<div class="tb"><table><tr><th>$x$</th><th>$f(x)$</th><th>$f'(x)$</th><th>$f''(x)$</th><th>Class</th></tr><tr><td>$-2$</td><td>1</td><td>24</td><td>$-30$</td><td>end point</td></tr><tr><td>$-1$</td><td>12</td><td>0</td><td>$-18$</td><td>local maximum</td></tr><tr><td>0.5</td><td>$-1.5$</td><td>$-13.5$</td><td>0</td><td>inflection point</td></tr><tr><td>2</td><td>$-15$</td><td>0</td><td>18</td><td>global minimum</td></tr><tr><td>4</td><td>37</td><td>60</td><td>42</td><td>end point, global maximum</td></tr></table></div></li>
+<li>The largest value is 37 at $x=4$ and the smallest is $-15$ at $x=2$. <b>Answers: 2c, 3b, 4d.</b></li></ol>
+<div class="slip"><b>Watch out:</b> the global maximum is at an end point, where $f'(x)$ is not zero. Always check the end points.</div>`},
+
+{id: 'e-optim', l: 'optim', f: 'T', t: 'When should the plant sell its panels?', m: 'prepares you for Homework 4 and the final exam',
+q: R`A precast concrete plant has 800 wall panels ready to sell. The price today is \$50 per panel. Each week that the plant waits, it makes 24 more panels, but 4 panels are damaged in the yard. The price also drops by \$1 per panel each week. Let $x$ be the number of weeks that the plant waits.`,
+p: [{q: '<b>1. Revenue.</b> Which function describes the revenue $R$?', o: [R`$R=(50+x)(800+20x)$`, R`$R=(50-x)(800+20x)$`, R`$R=(50-x)(800+28x)$`, R`$R=(50-x)(800-4x)$`], a: [1]},
+{q: '<b>2. Best time.</b> How many weeks should the plant wait to get the maximum revenue?', o: ['2 weeks', '5 weeks', '10 weeks', '25 weeks'], a: [1]},
+{q: R`<b>3. Your decision.</b> The manager tells you that storage costs \$150 per week. What do you recommend to get the maximum <i>profit</i>?`, o: ['The same waiting time, because storage does not change the revenue', 'Wait longer, to sell more panels and pay for the storage', 'Wait less time: sell after about 1 week', 'Sell today, because any storage cost makes waiting a loss'], a: [2]}],
+h: [R`Revenue = price per panel × panels sold. Each week adds 24 panels and loses 4.`, R`Multiply the two brackets carefully. Then solve $\dfrac{dR}{dx}=0$ and check the sign of $\dfrac{d^{2}R}{dx^{2}}$.`, R`For question 3, maximize $R-150x$, not $R$.`],
+s: R`<ol><li><b>Revenue.</b> Price per panel: $50-x$. Panels sold: $800+(24-4)x=800+20x$. So $R=(50-x)(800+20x)$. <b>Answer 1: b.</b></li>
+<li><b>Expand:</b> $R=40000+1000x-800x-20x^{2}=40000+200x-20x^{2}$</li>
+<li><b>First derivative:</b> $\dfrac{dR}{dx}=200-40x=0$, so $x=5$ weeks and $R=\$40{,}500$. <b>Answer 2: b.</b></li>
+<li><b>Second derivative:</b> $\dfrac{d^{2}R}{dx^{2}}=-40<0$, so this is a maximum.</li>
+<li><b>Your decision.</b> With storage, $P=40000+200x-20x^{2}-150x=40000+50x-20x^{2}$. Then $\dfrac{dP}{dx}=50-40x=0$ gives $x=1.25$ weeks. Waiting 1 week gives \$40,030, waiting 5 weeks gives only \$39,750. <b>Answer 3: c.</b></li></ol>
+Option (d) is close, because waiting 1 week adds only \$30. In real life, a manager may decide that \$30 is not worth the risk. The calculation supports the decision, it does not replace it.
+<div class="slip"><b>Watch out:</b> check that the $x^{2}$ term is negative before you look for a maximum. If it is positive, you have a sign mistake in the expansion.</div>`},
+
+{id: 'e-param', l: 'param', f: 'F', t: 'Slope of a parametric curve', m: 'prepares you for Homework 5 and the final exam',
+p: [{q: R`Find $\dfrac{dy}{dx}$ for the parametric equations<div class="eq">$x=3t^{2}+2t,\qquad y=2t^{3}-9t+5$</div>`, o: [R`$6t^{2}-9$`, R`$\dfrac{6t+2}{6t^{2}-9}$`, R`$\dfrac{6t^{2}-9}{6t+2}$`, R`$(6t^{2}-9)(6t+2)$`], a: [2]}],
+h: [R`Differentiate $x$ and $y$ separately with respect to $t$.`, R`Chain rule: $\dfrac{dy}{dx}=\dfrac{dy/dt}{dx/dt}$. Which one is on top?`],
+s: R`<ol><li>$\dfrac{dy}{dt}=6t^{2}-9$</li><li>$\dfrac{dx}{dt}=6t+2$</li><li>$\dfrac{dy}{dx}=\dfrac{dy/dt}{dx/dt}=\dfrac{6t^{2}-9}{6t+2}$</li></ol><b>Answer: c.</b> Option (a) is only $dy/dt$, and option (b) is $dx/dy$, upside down.`},
+
+{id: 'e-partial', l: 'partial', f: 'A', t: 'How fast does an excavation grow?', m: 'prepares you for Homework 5',
+p: [{q: R`The volume of an excavation is $V(A,h)=A\,h$, with floor area $A$ and depth $h$. Today $A=200$ m² and $h=4$ m. The area grows by 5 m² per day and the depth grows by 0.5 m per day. How fast does the volume grow today?`, o: ['2.5 m³/day', '20 m³/day', '100 m³/day', '120 m³/day'], a: [3]}],
+h: [R`Both $A$ and $h$ change with time, so you need the total derivative: $\dfrac{dV}{dt}=\dfrac{\partial V}{\partial A}\dfrac{dA}{dt}+\dfrac{\partial V}{\partial h}\dfrac{dh}{dt}$.`, R`For $\dfrac{\partial V}{\partial A}$, treat $h$ as a constant.`],
+s: R`<ol><li><b>Partial derivatives:</b> $\dfrac{\partial V}{\partial A}=h=4$ m and $\dfrac{\partial V}{\partial h}=A=200$ m²</li>
+<li><b>Total derivative:</b> $\dfrac{dV}{dt}=(4)(5)+(200)(0.5)=20+100=120$ m³/day</li></ol><b>Answer: d.</b>
+<div class="slip"><b>Watch out:</b> do not multiply the two rates (5 × 0.5 = 2.5). Each term is one partial derivative times one rate, and then you add the terms.</div>`},
+
+{id: 'e-implicit', l: 'implicit', f: 'F', t: 'Implicit differentiation', m: 'prepares you for Homework 5 and the final exam',
+p: [{q: R`What is the derivative $\dfrac{dy}{dx}$ of $f(x,y)=x^{3}y-e^{2x}-\cos y=0$?`, o: [R`$\dfrac{2e^{2x}-3x^{2}y}{x^{3}+\sin y}$`, R`$\dfrac{2e^{2x}-3x^{2}y}{x^{3}-\sin y}$`, R`$\dfrac{3x^{2}y-2e^{2x}}{x^{3}+\sin y}$`, R`$\dfrac{2e^{2x}}{x^{3}+\sin y}$`], a: [0]}],
+h: [R`Use $\dfrac{dy}{dx}=-\dfrac{\partial f/\partial x}{\partial f/\partial y}$.`, R`For $\partial f/\partial x$ keep $y$ constant. For $\partial f/\partial y$ keep $x$ constant. The derivative of $-\cos y$ is $+\sin y$.`],
+s: R`<ol><li>$\dfrac{\partial f}{\partial x}=3x^{2}y-2e^{2x}$</li><li>$\dfrac{\partial f}{\partial y}=x^{3}+\sin y$</li><li>$\dfrac{dy}{dx}=-\dfrac{3x^{2}y-2e^{2x}}{x^{3}+\sin y}=\dfrac{2e^{2x}-3x^{2}y}{x^{3}+\sin y}$</li></ol><b>Answer: a.</b> Option (c) forgets the minus sign in the formula. Option (b) has a sign mistake in the derivative of $-\cos y$.`},
+
+{id: 'e-grad', l: 'grad', f: 'F', t: 'Gradient of a temperature field', m: 'prepares you for Homework 6 and the final exam',
+q: R`The temperature in a room is $T(x,y,z)=3x^{2}-y^{2}+2z+xy$.`,
+p: [{q: R`<b>1.</b> What is the gradient $\nabla T$ at the point $(1,2,0)$?`, o: [R`$6\mathbf i-4\mathbf j+2\mathbf k$`, R`$8\mathbf i-3\mathbf j+2\mathbf k$`, R`$8\mathbf i-3\mathbf j$`, R`$7$`], a: [1]},
+{q: '<b>2.</b> What is the maximum slope at this point?', o: ['7', '13', R`$\sqrt{73}\approx8.5$`, R`$\sqrt{77}\approx8.8$`], a: [3]},
+{q: '<b>3.</b> Which statements about this gradient are correct?', o: ['It is a scalar', 'It is a vector that points in the direction in which the temperature increases fastest', 'Its magnitude is the maximum rate of change of the temperature at the point', 'It points in the direction of constant temperature'], a: [1, 2]}],
+h: [R`$\nabla T=\dfrac{\partial T}{\partial x}\mathbf i+\dfrac{\partial T}{\partial y}\mathbf j+\dfrac{\partial T}{\partial z}\mathbf k$. The term $xy$ contributes to two of the components.`, R`The maximum slope is the magnitude $|\nabla T|=\sqrt{a^{2}+b^{2}+c^{2}}$.`],
+s: R`<ol><li>$\nabla T=(6x+y)\mathbf i+(-2y+x)\mathbf j+2\mathbf k$. At $(1,2,0)$: $(6+2)\mathbf i+(-4+1)\mathbf j+2\mathbf k=8\mathbf i-3\mathbf j+2\mathbf k$. <b>Answer 1: b.</b></li>
+<li>$|\nabla T|=\sqrt{8^{2}+(-3)^{2}+2^{2}}=\sqrt{77}\approx8.8$. <b>Answer 2: d.</b></li>
+<li>The gradient of a scalar field is a <i>vector</i>. Its direction is the steepest increase, and its magnitude is the maximum rate of change. <b>Answer 3: b and c.</b> Along a line of constant temperature the slope is zero, so (d) is wrong.</li></ol>`},
+
+{id: 'e-div', l: 'div', f: 'F', t: 'Source or sink?', m: 'prepares you for Homework 6',
+p: [{q: R`The velocity field of a fluid is $\mathbf F(x,y,z)=x^{2}z\,\mathbf i-3yz\,\mathbf j+y^{2}z\,\mathbf k$. What is the divergence at the point $(1,1,2)$, and what does it mean?`, o: ['11, a source', '1, a source', R`$-1$, a source`, R`$-1$, a sink`], a: [3]}],
+h: [R`$\nabla\cdot\mathbf F=\dfrac{\partial F_1}{\partial x}+\dfrac{\partial F_2}{\partial y}+\dfrac{\partial F_3}{\partial z}$. The result is a scalar.`, 'Positive divergence: more flows out than in. Negative divergence: more flows in than out.'],
+s: R`<ol><li>$\dfrac{\partial F_1}{\partial x}=2xz,\quad\dfrac{\partial F_2}{\partial y}=-3z,\quad\dfrac{\partial F_3}{\partial z}=y^{2}$</li><li>$\nabla\cdot\mathbf F=2xz-3z+y^{2}$</li><li>At $(1,1,2)$: $2(1)(2)-3(2)+1^{2}=4-6+1=-1$</li><li>The divergence is negative, so the point is a sink: the fluid is compressed there.</li></ol><b>Answer: d.</b>`},
+
+{id: 'e-curl', l: 'curl', f: 'C', t: 'Water turning in a tank',
+p: [{q: R`Water turns in a circular tank with the velocity field $\mathbf v=-2y\,\mathbf i+2x\,\mathbf j$. Which statements are correct?`, o: [R`At the point $(1,0)$ the water moves in the $+y$ direction, so it turns counterclockwise`, R`The curl is the vector $4\mathbf k$: the axis of rotation is the $z$ axis`, 'The curl is a scalar', 'The divergence is zero: no point is a source or a sink'], a: [0, 1, 3]}],
+h: [R`Put $x=1,\ y=0$ into $\mathbf v$ and draw the arrow. Do the same at $(0,1)$.`, R`In two dimensions the curl is $\left(\dfrac{\partial v_y}{\partial x}-\dfrac{\partial v_x}{\partial y}\right)\mathbf k$.`],
+s: R`<ul><li><b>(a) Correct.</b> At $(1,0)$, $\mathbf v=0\,\mathbf i+2\,\mathbf j$, up. At $(0,1)$, $\mathbf v=-2\,\mathbf i$, to the left. The water turns counterclockwise.</li>
+<li><b>(b) Correct.</b> $\nabla\times\mathbf v=(2-(-2))\mathbf k=4\mathbf k$.</li>
+<li><b>(c) Wrong.</b> The curl of a vector field is a vector. Its direction is the axis of rotation.</li>
+<li><b>(d) Correct.</b> $\nabla\cdot\mathbf v=\dfrac{\partial(-2y)}{\partial x}+\dfrac{\partial(2x)}{\partial y}=0+0=0$.</li></ul><b>Answer: a, b and d.</b>`},
+
+{id: 'e-taylor', l: 'taylor', f: 'F', t: 'Taylor series approximation', m: 'prepares you for Homework 6',
+q: R`The water level in a reservoir is $f(t)=2t^{3}-t^{2}+3t+4$. Use a Taylor series around $t_0=0$ to approximate the level at $t_1=2$.`,
+p: [{q: '<b>1.</b> What is the second-order ($n=2$) approximation?', o: ['4', '6', '10', '22'], a: [1]},
+{q: '<b>2.</b> Which order gives the exact value for this function?', o: ['Zero order', 'First order', 'Third order', 'No finite order is exact'], a: [2]}],
+h: [R`$f(t_1)\approx f(t_0)+\dfrac{f'(t_0)}{1!}h+\dfrac{f''(t_0)}{2!}h^{2}+\dots$ with step size $h=t_1-t_0=2$.`, R`Calculate $f(0),\ f'(0),\ f''(0),\ f'''(0)$ first. Then add one term at a time.`],
+s: R`<ol><li>$f(0)=4$</li><li>$f'(t)=6t^{2}-2t+3$, so $f'(0)=3$</li><li>$f''(t)=12t-2$, so $f''(0)=-2$</li><li>$f'''(t)=12$</li><li>Add the terms with $h=2$:<div class="tb"><table><tr><th>Order</th><th>New term</th><th>Approximation</th></tr><tr><td>0</td><td>4</td><td>4</td></tr><tr><td>1</td><td>$3(2)=6$</td><td>10</td></tr><tr><td>2</td><td>$\frac{-2}{2}(2)^{2}=-4$</td><td>6</td></tr><tr><td>3</td><td>$\frac{12}{6}(2)^{3}=16$</td><td>22</td></tr></table></div></li><li>Exact: $f(2)=16-4+6+4=22$</li></ol><b>Answers: 1b, 2c.</b> The series is exact when its order is at least the degree of the polynomial. The second-order result is farther from 22 than the first-order one. This can happen when the step $h$ is large.`},
+
+{id: 'e-apply', l: 'apply', f: 'A', t: 'Find one optimum in your own work', m: 'optional, not scored',
+q: R`Think of a decision at your job, in your research or at home where "too little" and "too much" are both bad. In three or four sentences:<ol><li>What do you want to maximize or minimize? What can you choose?</li><li>Write a simple function for it. Use at least one number that you measured, estimated or looked up yourself, and say where it comes from.</li><li>Find the best value with $f'(x)=0$. Does the answer make sense to you?</li></ol>Open the example closest to your field if you need an idea.`,
+more: [['Example: construction management', R`A project has cost that grows with its duration $d$ [days] and cost to work faster:<div class="eq">$C(d)=12{,}000\,d+\dfrac{4{,}800{,}000}{d}$</div><ul><li>First term: site overhead, \$12,000 per day.</li><li>Second term: overtime and extra crews, which grow when the project is short.</li><li>$C'(d)=12{,}000-\dfrac{4{,}800{,}000}{d^{2}}=0$, so $d=\sqrt{400}=20$ days.</li><li>At 20 days the two terms are equal, \$240,000 each. The numbers are examples: which ones would you need from your own project?</li></ul>`],
+['Example: environmental engineering', R`A tank with volume 100 m³ is an open box with a square base of side $L$ and height $H$. Less wall area means less concrete:<div class="eq">$A(L)=L^{2}+4LH=L^{2}+\dfrac{400}{L}$</div><ul><li>$A'(L)=2L-\dfrac{400}{L^{2}}=0$, so $L^{3}=200$, $L=5.85$ m and $H=2.92$ m.</li><li>The best height is half of the side. Would you really build it this way? Think about the land area and the pump.</li></ul>`],
+['Example: water resources', R`A rectangular channel must have a flow area of 8 m². Less wetted perimeter means less friction and less lining. With depth $y$ and width $b=8/y$:<div class="eq">$P(y)=b+2y=\dfrac{8}{y}+2y$</div><ul><li>$P'(y)=-\dfrac{8}{y^{2}}+2=0$, so $y=2$ m and $b=4$ m.</li><li>The best channel is twice as wide as it is deep. What could stop you from building it, for example a high water table?</li></ul>`]]}
+],
+
+qz: [
+{id: 'q-ftc', l: 'ftc', f: 'C', c: 'Fundamental theorem of calculus', q: 'The fundamental theorem of calculus says that:', o: ['every function has a maximum', 'differentiation and integration are inverse operations', 'the slope of a line is constant', 'the derivative of a constant is zero'], a: 1, h: 'If you differentiate and then integrate, what do you get back?', e: 'Integration undoes differentiation. The integral of a rate of change gives the total change.'},
+{id: 'q-rules', l: 'rules', f: 'F', c: 'Chain rule', q: R`What is the derivative of $(4x+1)^{3}$?`, o: [R`$3(4x+1)^{2}$`, R`$4(4x+1)^{2}$`, R`$12(4x+1)^{2}$`, R`$12(4x+1)^{3}$`], a: 2, h: 'Outside derivative times inside derivative.', e: R`$3(4x+1)^{2}\cdot4=12(4x+1)^{2}$.`},
+{id: 'q-special', l: 'special', f: 'F', c: R`Derivative of $\ln(ax)$`, q: R`What is the derivative of $\ln 7x$?`, o: [R`$\dfrac{1}{7x}$`, R`$\dfrac{7}{x}$`, R`$7\ln x$`, R`$\dfrac1x$`], a: 3, h: R`$\dfrac1u\cdot\dfrac{du}{dx}$ with $u=7x$.`, e: R`$\dfrac{1}{7x}\cdot7=\dfrac1x$. The constant inside the logarithm always cancels.`},
+{id: 'q-critical', l: 'critical', f: 'C', c: 'Second derivative test', q: R`At a point, $f'(x)=0$ and $f''(x)>0$. The point is:`, o: ['a local minimum', 'a local maximum', 'an inflection point', 'a singular point'], a: 0, h: 'Positive second derivative: does the curve open up or down?', e: R`$f''>0$ means the curve opens up, like a bowl, so the flat point is the bottom.`},
+{id: 'q-optim', l: 'optim', f: 'C', c: 'Objective function and constraint', q: 'You design wells to clean polluted groundwater. You want the lowest cost, and the pollution must stay inside the site. What are the objective function and the constraint?', o: ['Objective: keep the pollution inside. Constraint: the lowest cost', 'Objective: the number of wells. Constraint: the cost', 'Objective: the cost. Constraint: the pollution stays inside the site', 'Both are constraints'], a: 2, h: 'Which one do you minimize, and which one must always be true?', e: 'You minimize the objective function, here the cost. The constraint is a condition that every acceptable design must satisfy.'},
+{id: 'q-param', l: 'param', f: 'F', c: R`Slope of parametric equations`, q: R`For $x=t^{2}$ and $y=t^{4}$, what is $\dfrac{dy}{dx}$?`, o: [R`$2t^{2}$`, R`$4t^{3}$`, R`$8t^{4}$`, R`$\dfrac{1}{2t^{2}}$`], a: 0, h: R`$\dfrac{dy/dt}{dx/dt}$`, e: R`$\dfrac{4t^{3}}{2t}=2t^{2}$. Check: $y=x^{2}$, so $\dfrac{dy}{dx}=2x=2t^{2}$.`},
+{id: 'q-partial', l: 'partial', f: 'C', c: 'Partial derivative', q: R`What does $\dfrac{\partial f}{\partial x}$ of a function $f(x,y)$ tell you?`, o: [R`How $f$ changes when $x$ and $y$ change together`, R`How $f$ changes when $x$ changes and $y$ stays constant`, R`The maximum value of $f$`, R`How $y$ changes when $x$ changes`], a: 1, h: 'What happens to the other variables?', e: 'A partial derivative isolates one variable and keeps the others constant. The total derivative includes all of them.'},
+{id: 'q-implicit', l: 'implicit', f: 'F', c: 'Implicit differentiation formula', q: R`What is $\dfrac{dy}{dx}$ for $x^{2}+3y^{2}-10=0$?`, o: [R`$\dfrac{x}{3y}$`, R`$-\dfrac{3y}{x}$`, R`$-\dfrac{x}{3y}$`, R`$2x+6y$`], a: 2, h: R`$-\dfrac{\partial f/\partial x}{\partial f/\partial y}$`, e: R`$-\dfrac{2x}{6y}=-\dfrac{x}{3y}$.`},
+{id: 'q-grad', l: 'grad', f: 'C', c: 'Gradient', q: 'The gradient of the ground elevation at a point on a hill is:', o: ['a vector that points straight uphill, in the steepest direction', 'a scalar equal to the elevation', 'a vector that points along the contour line', 'a scalar that is positive at a source'], a: 0, h: 'Gradient is scalar in, vector out.', e: 'The gradient points in the direction of the steepest increase. Water flows the opposite way, downhill.'},
+{id: 'q-div', l: 'div', f: 'C', c: 'Divergence', q: 'At a point in a flow field the divergence is +3. This means that the point is:', o: ['a sink', 'a source', 'a center of rotation', 'a maximum'], a: 1, h: 'Positive: more flows out than in.', e: 'Divergence is a scalar. Positive is a source, negative is a sink, zero is neither.'},
+{id: 'q-curl', l: 'curl', f: 'C', c: 'Curl', q: 'Which operator measures rotation, and what type is the result?', o: ['Divergence, a scalar', 'Gradient, a vector', 'Curl, a scalar', 'Curl, a vector'], a: 3, h: 'Dot product gives a scalar. Cross product gives a vector.', e: R`$\nabla\times\mathbf F$ is a cross product, so the curl is a vector. It points along the axis of rotation.`},
+{id: 'q-taylor', l: 'taylor', f: 'C', c: 'Maclaurin series', q: 'A Maclaurin series is a Taylor series that:', o: ['has only one term', 'is expanded around zero', 'works only for polynomials', 'has no error'], a: 1, h: R`What is $x_i$?`, e: R`When $x_i=0$, the Taylor series is called a Maclaurin series. For example, $e^{x}=1+x+\dfrac{x^{2}}{2!}+\dots$`}
+],
+
+fc: [
+{l: 'ftc', t: 'Fundamental theorem of calculus', d: R`Differentiation and integration are inverse operations.<br>$\displaystyle\int_a^b f'(x)\,dx=f(b)-f(a)$`},
+{l: 'ftc', t: 'Derivative and integral', d: 'Derivative: the slope, a rate of change.<br>Integral: the area under the curve, a total.'},
+{l: 'rules', t: 'Newton’s quotient', d: R`$f'(x)=\displaystyle\lim_{h\to0}\dfrac{f(x+h)-f(x)}{h}$<br>The slope of the tangent is the limit of the slope of the secant.`},
+{l: 'rules', t: 'Power rule', d: R`$\dfrac{d}{dx}x^{n}=n\,x^{n-1}$<br>The derivative of a constant is 0.`},
+{l: 'rules', t: 'Chain rule', d: R`$\dfrac{dy}{dx}=\dfrac{dy}{du}\dfrac{du}{dx}$<br>For $y=u^{n}$: $\ n\,u^{n-1}\dfrac{du}{dx}$`},
+{l: 'rules', t: 'Product rule', d: R`$\dfrac{d}{dx}(uv)=u\dfrac{dv}{dx}+v\dfrac{du}{dx}$`},
+{l: 'rules', t: 'Quotient rule', d: R`$\dfrac{d}{dx}\left(\dfrac uv\right)=\dfrac{v\,\dfrac{du}{dx}-u\,\dfrac{dv}{dx}}{v^{2}}$<br>The bottom function $v$ comes first.`},
+{l: 'rules', t: 'First, second and third derivative', d: 'First: slope.<br>Second: curvature.<br>Third: rate of change of curvature ("jerk" in physics).'},
+{l: 'special', t: 'Derivatives of sine and cosine', d: R`$\dfrac{d}{dx}\sin x=\cos x$<br>$\dfrac{d}{dx}\cos x=-\sin x$`},
+{l: 'special', t: R`Derivatives of $e^{x}$ and $e^{kx}$`, d: R`$\dfrac{d}{dx}e^{x}=e^{x}$<br>$\dfrac{d}{dx}e^{kx}=k\,e^{kx}$<br>Never $x\,e^{x-1}$`},
+{l: 'special', t: R`Derivative of $a^{x}$`, d: R`$a^{x}\ln a$`},
+{l: 'special', t: R`Derivative of $\ln(ax)$`, d: R`$\dfrac1x$, for any constant $a$`},
+{l: 'critical', t: 'Critical point', d: R`A point where $f'(x)=0$. It can be a local maximum, a local minimum or an inflection point.`},
+{l: 'critical', t: 'Singular point', d: 'A point where the derivative is undefined: a corner or cusp, a vertical tangent, or a discontinuity.'},
+{l: 'critical', t: 'Second derivative test', d: R`At a critical point:<br>$f''>0$: local minimum<br>$f''<0$: local maximum<br>At an inflection point, $f''=0$ and the curvature changes sign.`},
+{l: 'critical', t: 'How to find the global maximum on [a, b]', d: R`Calculate $f(x)$ at all critical points, all singular points and both end points. Then take the largest value.`},
+{l: 'optim', t: 'Objective function and constraint', d: 'Objective function: what you maximize or minimize, for example cost.<br>Constraint: a condition that must always be true, for example a fixed volume.'},
+{l: 'optim', t: 'Steps of a simple optimization', d: R`1. Write the objective function<br>2. Use the constraint to keep one variable<br>3. Solve $f'(x)=0$<br>4. Check the sign of $f''(x)$`},
+{l: 'param', t: 'Slope of parametric equations', d: R`$\dfrac{dy}{dx}=\dfrac{dy/dt}{dx/dt}$`},
+{l: 'partial', t: 'Partial derivative', d: R`$\dfrac{\partial f}{\partial x}$: rate of change with respect to one variable. All other variables stay constant.`},
+{l: 'partial', t: 'Total derivative', d: R`$\dfrac{df}{dt}=\dfrac{\partial f}{\partial x}\dfrac{dx}{dt}+\dfrac{\partial f}{\partial y}\dfrac{dy}{dt}$<br>It includes the change through every variable.`},
+{l: 'implicit', t: 'Implicit differentiation formula', d: R`For $f(x,y)=0$:<br>$\dfrac{dy}{dx}=-\dfrac{\partial f/\partial x}{\partial f/\partial y}$<br>Do not forget the minus sign.`},
+{l: 'grad', t: 'Gradient', d: R`$\nabla f=\dfrac{\partial f}{\partial x}\mathbf i+\dfrac{\partial f}{\partial y}\mathbf j+\dfrac{\partial f}{\partial z}\mathbf k$<br>Scalar in, vector out. It points in the direction of the steepest increase.`},
+{l: 'grad', t: 'Magnitude of the gradient', d: R`$|\nabla f|=\sqrt{a^{2}+b^{2}+c^{2}}$<br>The maximum slope at a point`},
+{l: 'div', t: 'Divergence', d: R`$\nabla\cdot\mathbf F=\dfrac{\partial F_1}{\partial x}+\dfrac{\partial F_2}{\partial y}+\dfrac{\partial F_3}{\partial z}$<br>Vector in, scalar out (dot product)`},
+{l: 'div', t: 'Sign of the divergence', d: 'Positive: source, the flow spreads out.<br>Negative: sink, the flow comes together.'},
+{l: 'div', t: 'Divergence in groundwater flow', d: R`Steady state, no source or sink:<br>$\nabla\cdot\nabla h=\dfrac{\partial^{2}h}{\partial x^{2}}+\dfrac{\partial^{2}h}{\partial y^{2}}+\dfrac{\partial^{2}h}{\partial z^{2}}=0$`},
+{l: 'curl', t: 'Curl', d: R`$\nabla\times\mathbf F$<br>Vector in, vector out (cross product). It describes the rotation at a point and points along the axis of rotation.`},
+{l: 'taylor', t: 'Taylor series', d: R`$f(x_{i+1})=f(x_i)+\dfrac{f'(x_i)}{1!}h+\dfrac{f''(x_i)}{2!}h^{2}+\dots+R_n$<br>with $h=x_{i+1}-x_i$`},
+{l: 'taylor', t: 'Maclaurin series', d: R`A Taylor series around $x_i=0$. Example:<br>$e^{x}=1+x+\dfrac{x^{2}}{2!}+\dfrac{x^{3}}{3!}+\dots$`},
+{l: 'taylor', t: 'Truncation error', d: 'The error from leaving out the higher-order terms of the series. For a polynomial of degree n, the series of order n has no truncation error.'}
+]};
+window.MathJax = {tex: {inlineMath: [['$', '$']], processEscapes: true}, svg: {fontCache: 'global'}};
+</script>
+<script src="../assets/study.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
+</body></html>
