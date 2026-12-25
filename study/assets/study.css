@@ -1,6 +1,7 @@
 /* EGN 6430 Study Exercise: shared design for all modules */
 :root{color-scheme:light dark;--bg:light-dark(#f7f9fb,#0d151e);--ink:light-dark(#15202b,#e5ecf3);--mut:light-dark(#51606e,#9fb0bf);--card:light-dark(#fff,#142130);--line:light-dark(#d5dee7,#26384a);--bp:light-dark(#1b4d86,#6fa7e6);--onbp:light-dark(#fff,#0d151e);--bpd:#123a68;--acc:light-dark(#b84a18,#f08a55);--ok:light-dark(#1d7a46,#5fd08e);--bad:light-dark(#b3261e,#ff8a80);--soft:light-dark(#eaf1f8,#182a3c);--F:#2c7336;--A:#b0520a;--C:#1b5196;--T:#6a3d9e}
 *{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.2;text-wrap:balance;margin:0}
 button{font:600 15px "Source Sans 3",system-ui,sans-serif;cursor:pointer}
@@ -60,6 +61,10 @@ summary::before{content:"+";width:1.2em;flex:none;font-weight:700}details[open]>
 .sol>summary{color:var(--bp)}
 .dv{padding:2px 0 8px 1.2em}.dv ol,.dv ul{margin:4px 0;padding-left:1.3em}.dv li{margin:6px 0}
 .slip{border-left:4px solid var(--acc);background:var(--soft);border-radius:0 8px 8px 0;padding:8px 12px;margin:10px 0 0}
+.tb{overflow-x:auto;margin:8px 0}.tb table{border-collapse:collapse;font-size:16px}.tb th,.tb td{border:1px solid var(--line);padding:5px 12px;text-align:center}.tb th{background:var(--soft);font-weight:600}.tb td:first-child,.tb th:first-child{text-align:left}
+.fig{margin:12px 0;text-align:center}.fig svg{max-width:100%;height:auto}.fig figcaption{font-size:14px;color:var(--mut)}
+.fig text{fill:var(--ink);font:15px "Source Sans 3",system-ui,sans-serif}.fig .ln{stroke:var(--ink);fill:none;stroke-width:1.6}.fig .ax{stroke:var(--mut);fill:none}.fig .dt{fill:var(--bp)}.fig .hot{stroke:var(--acc);fill:none;stroke-width:2.2}
+.note h3{font-size:20px;margin-bottom:6px}.note p{margin:8px 0}.note ul,.note ol{margin:6px 0;padding-left:1.3em}.note li{margin:5px 0}
 .opt{display:block;width:100%;text-align:left;font:16px/1.5 "Source Sans 3",system-ui,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-height:44px}
 .opt:disabled{cursor:default;color:var(--ink)}
 .card{min-height:270px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px 24px;cursor:pointer;border:2px solid var(--bp);border-radius:14px;background:var(--card);background-image:linear-gradient(var(--soft) 1px,transparent 1px);background-size:100% 30px;font-size:20px}
@@ -68,6 +73,6 @@ summary::before{content:"+";width:1.2em;flex:none;font-weight:700}details[open]>
 .ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
 .center{text-align:center}
 [hidden]{display:none!important}
-mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+mjx-container.wide{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 0}
 @media(max-width:600px){body{font-size:16px}.box{padding:14px}.card{font-size:18px;min-height:230px}.tabs button{padding:12px 10px}.chip{padding:8px 13px}.mnav a,.mnav span{font-size:14px;padding:8px 12px}}
 @media print{.tabs,.chips,.row,.mnav,.fb{display:none}.box{break-inside:avoid}}
