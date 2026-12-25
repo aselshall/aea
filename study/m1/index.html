@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 1 Dimensional Analysis | EGN 6430 Study Exercise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f9fb,#0d151e);--ink:light-dark(#15202b,#e5ecf3);--mut:light-dark(#566573,#9aabbb);--card:light-dark(#fff,#142130);--line:light-dark(#d5dee7,#26384a);--bp:light-dark(#1b4d86,#6fa7e6);--bpd:#123a68;--acc:light-dark(#c9541f,#f08a55);--ok:light-dark(#1d7a46,#5fd08e);--bad:light-dark(#b3261e,#ff8a80);--soft:light-dark(#eaf1f8,#182a3c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.15;text-wrap:balance;margin:0}
+.top{background:var(--bpd);color:#fff;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px;padding:clamp(22px,3.5vw,40px) max(5vw,16px) 22px}
+.top .in,.wrap{max-width:860px;margin:0 auto}
+.top h1{font-size:clamp(30px,5vw,44px);font-weight:800}
+.top p{margin:10px 0 0;color:#cfe0f3;max-width:64ch}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:15px;color:#e6f0fb}
+.stats b{font-size:20px;font-family:Archivo;color:#fff;margin-right:4px}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px)}
+nav.tabs button{flex:none;font:600 16px "Source Sans 3";background:none;border:0;border-bottom:3px solid transparent;color:var(--mut);padding:12px 14px;min-height:48px;cursor:pointer}
+nav.tabs button[aria-selected=true]{color:var(--bp);border-color:var(--acc)}
+main{padding:22px max(5vw,16px) 40px}
+.lead{color:var(--mut);margin:0 0 16px}
+.lesson{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:22px 0 10px;font-weight:600;font-family:"Source Sans 3"}
+.btn,.chip{font:600 15px "Source Sans 3";border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.btn.pri{background:var(--bp);border-color:var(--bp);color:#fff}
+.chip[aria-pressed=true]{background:var(--bp);color:#fff;border-color:var(--bp)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:16px}
+.box.done{border-color:var(--ok)}
+.bh{display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.box h3{font-size:19px}
+.tag{font-size:13px;color:var(--bp);background:var(--soft);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.mirror{font-size:14px;color:var(--mut);margin:4px 0 0}
+.q{margin:10px 0 6px}
+.part{border-top:1px dashed var(--line);margin-top:12px;padding-top:10px}
+.part:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.how{font-size:14px;color:var(--mut);font-weight:600;margin:2px 0 6px}
+.opts{display:grid;gap:8px;margin:8px 0}
+.ck{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer}
+.ck input{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--bp)}
+.ck.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.ck.w{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.ck .mk{margin-left:auto;font-weight:700;font-size:14px;white-space:nowrap}.ck.r .mk{color:var(--ok)}.ck.w .mk{color:var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 4px}
+.fb{margin:4px 0 0;font-size:16px}.fb b.r{color:var(--ok)}.fb b.w{color:var(--bad)}
+details{border-top:1px dashed var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:600;color:var(--acc);min-height:36px;display:flex;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:inline-block;width:1.2em;font-weight:700}
+details[open]>summary::before{content:"−"}
+details.sol summary{color:var(--bp)}
+.dv{padding:4px 0 8px 1.2em}
+.opt{text-align:left;font:16px "Source Sans 3";background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer}
+.opt.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.opt.w{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.bar{height:10px;background:var(--soft);border-radius:6px;overflow:hidden;margin:6px 0 18px}.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.card{min-height:280px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px 24px;cursor:pointer;border:2px solid var(--bp);border-radius:14px;background:var(--card);background-image:linear-gradient(var(--soft) 1px,transparent 1px);background-size:100% 30px;font-size:20px;user-select:none}
+.card.back{border-color:var(--acc)}
+.card small{display:block;font-size:13px;color:var(--mut);margin-bottom:12px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.hide{display:none!important}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.mnav{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.mnav a,.mnav span{display:inline-flex;align-items:center;gap:6px;font:600 15px "Source Sans 3",system-ui,sans-serif;text-decoration:none;border-radius:999px;padding:8px 16px;min-height:44px;border:1px solid}
+.mnav .mid{margin:0 auto}
+.top .mnav{margin-bottom:20px}.top .mnav a{color:#fff;border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.08)}.top .mnav a:hover{background:rgba(255,255,255,.18)}.top .mnav span{color:rgba(255,255,255,.5);border-color:rgba(255,255,255,.2)}
+.foot{max-width:860px;margin:8px auto 0;padding:20px max(5vw,16px) 48px;border-top:1px solid var(--line)}.foot .mnav a{color:var(--bp);border-color:var(--line);background:var(--card)}.foot .mnav a:hover{border-color:var(--bp)}.foot .mnav span{color:var(--mut);border-color:var(--line);opacity:.7}
+@media(max-width:600px){body{font-size:16px}.box{padding:14px}.card{font-size:18px;min-height:240px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style></head><body>
+<header class="top"><div class="in">
+<div class="mnav" role="navigation" aria-label="Module navigation"><span aria-disabled="true">← Previous</span><a class="mid" href="../">☰ All modules</a><span aria-disabled="true" title="Module 2 is coming soon">Next: Module 2 (soon) →</span></div>
+<h1>Module 1: Dimensional Analysis</h1>
+<p>One exercise per lesson part in the same format as your homework and final exam, one quiz question per part from the flashcards, and the flashcards. Watch the lesson video and do the in-video exercise and practice problem first.</p>
+<div class="stats"><span><b id="sEx">0</b>exercises correct</span><span><b id="sQz">–</b>quiz score</span><span><b id="sFc">0</b>cards known</span></div>
+</div></header>
+<nav class="tabs"><div class="wrap" role="tablist">
+<button role="tab" data-t="ex" aria-selected="true">Exercises</button>
+<button role="tab" data-t="qz" aria-selected="false">Quiz</button>
+<button role="tab" data-t="fc" aria-selected="false">Flashcards</button>
+</div></nav>
+<main><div class="wrap">
+<section id="ex">
+<p class="lead">Solve on paper, tick your answer, then press <b>Check</b>. Open a hint only if you're stuck, and the solution last.</p>
+<div id="exList"></div>
+</section>
+<section id="qz" class="hide">
+<p class="lead">One question per lesson part, each based on a flashcard. Pick an answer to see whether it's right.</p>
+<div class="bh"><span id="qzScore">0 answered</span><button class="btn" id="qzReset">Reset quiz</button></div>
+<div class="bar"><i id="qzBar" style="width:0"></i></div><div id="qzList"></div>
+</section>
+<section id="fc" class="hide">
+<p class="lead">Click the card (or press Space) to flip it. Arrow keys move between cards. Mark the ones you know and drill the rest.</p>
+<div class="chips"><button class="chip" id="fcAll" aria-pressed="true">All cards</button><button class="chip" id="fcRev" aria-pressed="false">Still learning only</button><button class="chip" id="fcShuf" aria-pressed="false">Shuffle</button></div>
+<div class="card" id="card" tabindex="0" role="button" aria-label="Flip card"></div>
+<div class="ctl"><button class="btn" id="fcPrev">← Prev</button><button class="btn" id="fcBad">Still learning</button><button class="btn pri" id="fcGood">I know it</button><button class="btn" id="fcNext">Next →</button></div>
+<p class="lead" id="fcPos" style="text-align:center;margin-top:10px"></p>
+</section>
+</div></main>
+<footer class="foot"><div class="mnav" role="navigation" aria-label="Module navigation"><span aria-disabled="true">← Previous</span><a class="mid" href="../">☰ All modules</a><span aria-disabled="true" title="Module 2 is coming soon">Next: Module 2 (soon) →</span></div></footer>
+<script>
+{
+const L1='Lesson 1 · Dimensional analysis review',L2='Lesson 2 · Pi theorem';
+const EX=[
+{les:L1,tag:'1.1 Dimensions and units',t:'Dimensions and units of viscosity',m:'Mirrors Homework 1, same format as the final exam',
+ p:[{q:String.raw`Shear stress in a fluid is $\tau=\mu\,\dfrac{du}{dy}$, with shear stress $\tau$ [Pa], velocity $u$ and distance $y$. Using dimensional analysis for the dynamic viscosity $\mu$, select ALL correct answers:`,multi:1,
+ o:[String.raw`$\mu$ is dimensionless`,String.raw`$\mu$ is unitless`,String.raw`$\mu$ dimensions: $ML^{-1}T^{-1}$, with mass $M$, length $L$ and time $T$`,String.raw`$\left(\dfrac{kg}{m\cdot s}\right)\div\left(\dfrac{kN\cdot s}{m^{2}}\right)=1000$, with kg (kilogram), m (meter), s (second), kN (kilonewton)`,String.raw`Units of $\mu$: $Pa\cdot s=\dfrac{N\cdot s}{m^{2}}=\dfrac{kg}{m\cdot s}$`],a:[2,4]}],
+ h:[String.raw`Rearrange first: $\mu=\tau\big/\dfrac{du}{dy}$. Write $\tau$ as force over area, with force $F=ma\to MLT^{-2}$.`,String.raw`$du/dy$ is velocity over distance, so it is $T^{-1}$. For the unit item, write kN·s/m² in kg, m and s before dividing.`],
+ s:String.raw`$[\tau]=\dfrac{MLT^{-2}}{L^{2}}=ML^{-1}T^{-2}$ and $\left[\dfrac{du}{dy}\right]=\dfrac{LT^{-1}}{L}=T^{-1}$, so $[\mu]=ML^{-1}T^{-1}$. It has dimensions, so it is neither dimensionless nor unitless. Units: $Pa\cdot s=N\cdot s/m^{2}=kg/(m\cdot s)$ ✓.<br>Unit item: $1\ kN\cdot s/m^{2}=1000\ N\cdot s/m^{2}=1000\ kg/(m\cdot s)$, so $\left(\dfrac{kg}{m\cdot s}\right)\div\left(\dfrac{kN\cdot s}{m^{2}}\right)=\dfrac{1}{1000}$, not 1000 ✗.<br><b>Correct: c and e.</b>`},
+{les:L1,tag:'1.2 Dimensional homogeneity',t:'Bernoulli as energy per unit volume',m:'Mirrors Homework 1, same format as the final exam',
+ p:[{q:String.raw`Given the equation below with pressure $P$, density $\rho$, velocity $v$, acceleration due to gravity $g$ and distance $z$, select ALL correct answers:<div style="text-align:center;margin:8px 0">$P+\tfrac12\rho v^{2}+\rho g z=constant$</div>`,multi:1,
+ o:['The constant on the right-hand side is dimensionless','The units of the constant on the right-hand side is Joule [J]','The above equation is not dimensionally homogeneous',String.raw`$constant\ [ML^{-1}T^{-2}]$`,String.raw`$constant\ [N/m^{2}]$`],a:[3,4]}],
+ h:[String.raw`Every additive term must have the same dimensions. Start with $P$: force over area.`,String.raw`Check $\rho v^{2}$ and $\rho g z$ separately: $\rho\to ML^{-3}$, $v\to LT^{-1}$, $g\to LT^{-2}$, $z\to L$.`],
+ s:String.raw`$P:\ ML^{-1}T^{-2}$; $\ \rho v^{2}:\ (ML^{-3})(L^{2}T^{-2})=ML^{-1}T^{-2}$; $\ \rho g z:\ (ML^{-3})(LT^{-2})(L)=ML^{-1}T^{-2}$. All terms match, so the equation is homogeneous and the constant is $ML^{-1}T^{-2}$, i.e. Pa = N/m². It is not dimensionless. It is not J either: N/m² = (N·m)/m³ = J/m³, energy per unit volume.<br><b>Correct: d and e.</b>`},
+{les:L2,tag:'2.1 Physical models and similarity',t:'Wind-tunnel model of a car',m:'Concept check for the Homework 2 modeling problems',
+ p:[{q:String.raw`Engineers test a 1:4 scale model of a car in a wind tunnel that has a moving belt under the car, to predict the drag force $F_D$ on the full-size car (the prototype). Select ALL correct answers:`,multi:1,
+ o:['Geometric similarity: the model has the same shape as the prototype, with every length scaled by the same factor (1:4)','The moving belt helps achieve kinematic similarity: the velocity field around the model is proportional to the velocity field around the prototype','Once geometric similarity is achieved, dynamic similarity follows automatically','The model must be tested in the same fluid at the same temperature as the prototype',String.raw`If $F_D=f(D,v,\rho,\mu)$ is studied without dimensional analysis using 5 values of $D$, 3 of $v$, 4 of $\rho$ and 6 of $\mu$, it takes $5\times3\times4\times6=360$ experiments`],a:[0,1,4]}],
+ h:['Recall the three types of similarity: shape, velocity field, forces.','Dynamic similarity is reached by matching the dimensionless groups (e.g. Reynolds number), which can be done with a different fluid and temperature.'],
+ s:String.raw`(a) ✓ geometric = same shape, one scale factor. (b) ✓ the belt reproduces the moving ground, so the flow pattern matches: kinematic similarity. (c) ✗ same shape does not make the forces scale; you must also match the independent π-groups (here $Re$). (d) ✗ a different fluid or temperature is fine, as long as $Re$ matches; the lesson example uses 0 °C air for the model and 20 °C air for the prototype. (e) ✓ that's why the Pi theorem helps: $C_D=f(Re)$ needs one curve instead of 360 runs.<br><b>Correct: a, b and e.</b>`},
+{les:L2,tag:'2.2 Non-dimensional parameters',t:'Pressure drop across an orifice plate',m:'Mirrors Homework 2, Part 1 (π-groups for a valve)',
+ p:[{q:String.raw`The pressure drop $\Delta P$ across an orifice plate in a pipe depends on the orifice diameter $d$, the pipe diameter $D$, the flow velocity $v$, the fluid density $\rho$ and the fluid viscosity $\mu$. Using the Buckingham $\pi$-theorem, derive the non-dimensional groups that govern $\Delta P$. Select the correct answer:`,multi:0,
+ o:[String.raw`$\pi_1=\dfrac{\Delta P}{\rho v^{2}},\quad \pi_2=\dfrac{d}{D},\quad \pi_3=\dfrac{\rho v d}{\mu}$`,String.raw`$\pi_1=\dfrac{\Delta P}{\rho v^{2}},\quad \pi_2=\dfrac{\rho v d}{\mu},\quad \pi_3=\dfrac{d}{D}$`,String.raw`$\pi_1=\dfrac{\Delta P}{\rho v^{2}},\quad \pi_2=\dfrac{D}{d},\quad \pi_3=\dfrac{\rho v d}{\mu}$`,'All of the above'],a:[3]}],
+ h:[String.raw`Step 1: $\Delta P=f(d,D,v,\rho,\mu)$, so $n=6$. With $j=3$ dimensions (M, L, T) you get $k=n-j=3$ groups. Use $d$, $v$, $\rho$ as repeating variables.`,String.raw`A ratio of two lengths is a π-group by inspection, and so is its inverse. The order you list the groups in doesn't matter.`],
+ s:String.raw`$\pi_1=\Delta P\,d^{a}v^{b}\rho^{c}$: M: $1+c=0$, T: $-2-b=0$, L: $-1+a+b-3c=0$ ⇒ $c=-1,\ b=-2,\ a=0$ ⇒ $\pi_1=\dfrac{\Delta P}{\rho v^{2}}$. $\ \pi_2=\dfrac{d}{D}$ (or $\dfrac{D}{d}$). $\ \pi_3$ from $\mu$ ⇒ $\dfrac{\mu}{\rho v d}$, inverted to $Re=\dfrac{\rho v d}{\mu}$.<br>(a), (b) and (c) are all valid sets: (b) only reorders the groups and (c) uses the inverse length ratio. So $\dfrac{\Delta P}{\rho v^{2}}=\phi\!\left(\dfrac{d}{D},\dfrac{\rho v d}{\mu}\right)$.<br><b>Correct: d) All of the above.</b>`},
+{les:L2,tag:'2.3 Scaling laws and physical models',t:'Fuel-line valve tested with water',m:'Mirrors Homework 2, Parts 2–4 (model velocity, flow ratio, pressure scaling)',
+ p:[{q:String.raw`<b>Model–prototype similarity.</b> A valve carries a fuel with density $800\ kg\,m^{-3}$ and viscosity $1.6\times10^{-3}\ kg\,m^{-1}s^{-1}$ at a velocity of 3 m/s. A 1/3-scale model of the valve is tested with water ($1000\ kg\,m^{-3}$, $1.0\times10^{-3}\ kg\,m^{-1}s^{-1}$). Using $\dfrac{\Delta P}{\rho v^{2}}=\phi\!\left(\dfrac{h}{d},\dfrac{\rho v d}{\mu}\right)$, determine the velocity in the model needed for dynamic similarity.`,multi:0,o:['1.5 m/s','4.5 m/s','7.2 m/s','9.0 m/s'],a:[1]},
+ {q:String.raw`<b>Flow rate scaling.</b> Calculate the ratio of flow rates $Q_p/Q_m$ between the prototype and the model under dynamic similarity.`,multi:0,o:['3','6','9','27/2'],a:[1]},
+ {q:String.raw`<b>Pressure scaling.</b> If the pressure drop in the model is measured to be 36 kPa, determine the corresponding pressure drop in the prototype.`,multi:0,o:['12.8 kPa','16.0 kPa','28.8 kPa','101.25 kPa'],a:[0]}],
+ h:[String.raw`Geometric similarity fixes $h/d$. Match the Reynolds number: $\dfrac{\rho_m v_m d_m}{\mu_m}=\dfrac{\rho_p v_p d_p}{\mu_p}$, with $d_p/d_m=3$.`,String.raw`Flow rate: $Q=vA\propto v d^{2}$. Pressure: match $\dfrac{\Delta P}{\rho v^{2}}$, so $\Delta P_p=\Delta P_m\dfrac{\rho_p}{\rho_m}\left(\dfrac{v_p}{v_m}\right)^{2}$.`],
+ s:String.raw`Velocity: $v_m=v_p\dfrac{\rho_p}{\rho_m}\dfrac{d_p}{d_m}\dfrac{\mu_m}{\mu_p}=3(0.8)(3)(0.625)=4.5$ m/s → <b>b</b>.<br>Flow rate: $\dfrac{Q_p}{Q_m}=\dfrac{v_p}{v_m}\left(\dfrac{d_p}{d_m}\right)^{2}=\dfrac{3}{4.5}(9)=6$ → <b>b</b>.<br>Pressure: $\Delta P_p=36(0.8)\left(\dfrac{3}{4.5}\right)^{2}=12.8$ kPa → <b>a</b>.<br>No unit conversion is needed: the π-terms are dimensionless, so units cancel between model and prototype.`}
+];
+const QZ=[
+{tag:'1.1 Dimensions and units',fc:'Dimensionless numbers',q:'A dimensionless number such as the Froude number:',o:['is unitless','is generally unitless','can be unitless or with units','has units'],a:0,h:'If all the dimensions cancel, can any units be left?',e:'No dimensions means no units, so it has the same value in any consistent unit system.'},
+{tag:'1.2 Dimensional homogeneity',fc:'Dimensional homogeneity',q:'An equation is dimensionally homogeneous when:',o:['every additive term has the same dimensions','every term is dimensionless','both sides have the same units only in SI','it contains no empirical constants'],a:0,h:'Think of adding meters to seconds.',e:'Every additive term must have the same dimensions, e.g. each term of the head equation is a length.'},
+{tag:'2.1 Physical models and similarity',fc:'Kinematic similarity',q:'Kinematic similarity between a model and a prototype means:',o:['They have the same shape','Their velocity fields are proportional by a constant scale factor','All forces scale by a constant factor','They use the same fluid'],a:1,h:'"Kinematic" refers to motion.',e:'Geometric = shape, kinematic = velocity field, dynamic = forces.'},
+{tag:'2.2 Non-dimensional parameters',fc:'Buckingham Pi theorem',q:'A problem has n = 7 variables involving j = 3 primary dimensions. How many π-groups are there?',o:['3','4','7','10'],a:1,h:'k = n − j.',e:'k = 7 − 3 = 4 independent dimensionless groups.'},
+{tag:'2.3 Scaling laws and physical models',fc:'Reynolds-scaling velocity',q:'Same fluid, 1:4 scale model, Reynolds similarity. The model velocity must be:',o:['¼ of the prototype velocity','½ of the prototype velocity','equal to the prototype velocity','4 × the prototype velocity'],a:3,h:String.raw`With the same $\rho$ and $\mu$, matching $Re$ means $v_mL_m=v_pL_p$.`,e:String.raw`$v_m=v_p(L_p/L_m)=4v_p$. That's why wind-tunnel speeds get large.`}
+];
+const FC=[
+['1.1','Dimension vs unit','A dimension is a measure of a physical quantity (e.g. length). A unit assigns a number to it (m, ft).'],
+['1.1','The 7 primary dimensions','Mass M, length L, time T, temperature Θ, electric current I, amount of light C, amount of matter N.'],
+['1.1','Dimensionless numbers','A dimensionless number (Re, Fr, friction factor f) is also unitless: it has the same value in any consistent unit system.'],
+['1.1','Force',String.raw`$MLT^{-2}$ (N = kg·m/s²)`],['1.1','Pressure / stress',String.raw`$ML^{-1}T^{-2}$ (Pa = N/m² = J/m³)`],
+['1.1','Energy / work',String.raw`$ML^{2}T^{-2}$ (J = N·m)`],['1.1','Power',String.raw`$ML^{2}T^{-3}$ (W = J/s)`],
+['1.1','Specific weight γ',String.raw`$\gamma=\rho g\to ML^{-2}T^{-2}$ (N/m³)`],
+['1.1','Dynamic viscosity μ',String.raw`$ML^{-1}T^{-1}$ (Pa·s)`],['1.1','Kinematic viscosity ν',String.raw`$\nu=\mu/\rho\to L^2T^{-1}$ (m²/s)`],
+['1.1','Hydraulic conductivity K',String.raw`$LT^{-1}$ (from Darcy's law $Q=-KA\,dh/dL$); depends on the medium and the fluid`],['1.1','Intrinsic permeability kᵢ',String.raw`$L^2$, depends on the medium only; $K=k_i\gamma/\mu$`],
+['1.1','Transmissivity T',String.raw`$T=Kb\to L^2T^{-1}$`],
+['1.2','Dimensional homogeneity','Every additive term in an equation must have the same dimensions.'],
+['1.2','Three forms of Bernoulli',String.raw`Per volume: $P+\tfrac12\rho v^2+\rho gz$ [Pa]<br>Per mass: $P/\rho+v^2/2+gz$ [J/kg]<br>Per weight: $P/\rho g+v^2/2g+z$ [m]`],
+['2.1','Physical model','A scaled physical copy of the real system (the prototype), e.g. a flume, wind tunnel, Darcy column or shake table. Dimensional analysis scales model results back to the prototype.'],
+['2.1','Geometric similarity','Same shape: every length is scaled by one constant factor.'],['2.1','Kinematic similarity','Velocity fields are proportional (same streamline pattern).'],
+['2.1','Dynamic similarity','All forces (inertia, gravity, viscous…) are in the same ratio. In practice, all independent π-groups are matched.'],
+['2.1','If all independent π match…',String.raw`…the dependent π matches too: $\pi_{1,m}=\pi_{1,p}$, so model results scale to the prototype.`],
+['2.2','Buckingham Pi theorem',String.raw`$n$ variables in $j$ primary dimensions → $k=n-j$ independent dimensionless π-groups.`],
+['2.2','The 5 steps of the Pi method','1) List variables, write y = f(…). 2) Choose repeating variables. 3) Count k = n − j. 4) Form each π and equate exponents of M, L, T. 5) Write π₁ = f(π₂, …) and recognise named groups.'],
+['2.2','Rules for repeating variables','Together they span all the dimensions. Exclude the dependent variable and any dimensionless variable. A good set is geometric (d), kinematic (v), dynamic (ρ).'],
+['2.2','Why π-groups save experiments',String.raw`$F_D=f(D,v,\rho,\mu)$ with 5×3×4×6 values needs 360 runs; $C_D=f(Re)$ needs one curve.`],
+['2.2','Reynolds number',String.raw`$Re=\dfrac{\rho vD}{\mu}=\dfrac{vD}{\nu}$, inertia / viscous. Match it for closed conduits and drag.`],
+['2.2','Froude number',String.raw`$Fr=\dfrac{V}{\sqrt{gL}}$, inertia / gravity. Match it for free-surface flows.`],
+['2.2','Drag coefficient',String.raw`$C_D=\dfrac{F_D}{\rho v^2D^2}=f(Re)$ (often written with ½ and area)`],
+['2.3','Reynolds-scaling velocity',String.raw`$\dfrac{v_m}{v_p}=\dfrac{\rho_p}{\rho_m}\dfrac{d_p}{d_m}\dfrac{\mu_m}{\mu_p}$`],
+['2.3','Flow-rate ratio',String.raw`$Q=vA\propto vd^2$, so $\dfrac{Q_p}{Q_m}=\dfrac{v_p}{v_m}\left(\dfrac{d_p}{d_m}\right)^2$`],
+['2.3','Pressure scaling (Euler group)',String.raw`Match $\dfrac{\Delta P}{\rho v^2}$, so $\dfrac{\Delta P_p}{\Delta P_m}=\dfrac{\rho_p}{\rho_m}\left(\dfrac{v_p}{v_m}\right)^2$`],
+['2.3','Froude scaling ratios',String.raw`$V_r=L_r^{1/2},\ Q_r=L_r^{5/2},\ t_r=L_r^{1/2},\ F_r=L_r^{3}$ (same fluid)`]
+];
+const PARTS={'1.1':'1.1 Dimensions and units','1.2':'1.2 Dimensional homogeneity','2.1':'2.1 Physical models and similarity','2.2':'2.2 Non-dimensional parameters','2.3':'2.3 Scaling laws and physical models'};
+const $=s=>document.querySelector(s);
+const KEY='aea-study-m1';
+const st=(()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}})();
+st.ex=st.ex||{};st.qz=st.qz||{};st.fc=st.fc||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const tz=el=>{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{})};
+const stats=()=>{$('#sEx').textContent=Object.values(st.ex).filter(Boolean).length+'/'+EX.length;const n=Object.keys(st.qz).length,c=Object.entries(st.qz).filter(([i,v])=>QZ[i].a===v).length;$('#sQz').textContent=n?c+'/'+n:'–';$('#sFc').textContent=Object.values(st.fc).filter(v=>v===1).length+'/'+FC.length;$('#qzScore').textContent=n?`${c} correct of ${n} answered (${QZ.length} total)`:'0 answered';$('#qzBar').style.width=(n/QZ.length*100)+'%'};
+/* tabs */
+document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));['ex','qz','fc'].forEach(id=>$('#'+id).classList.toggle('hide',id!==b.dataset.t))}));
+/* exercises */
+const L=i=>String.fromCharCode(97+i);
+let prev='';
+$('#exList').innerHTML=EX.map((e,i)=>{const head=e.les!==prev?`<h2 class="lesson">${e.les}</h2>`:'';prev=e.les;
+ return head+`<article class="box${st.ex[i]?' done':''}" id="e${i}"><div class="bh"><h3>${e.t}</h3><span class="tag">${e.tag}</span></div><p class="mirror">${e.m}</p>`+
+ e.p.map((p,k)=>`<div class="part" data-k="${k}"><div class="q">${p.q}</div><div class="how">${p.multi?'Select all correct answers':'Select one answer'}</div><div class="opts">${p.o.map((o,j)=>`<label class="ck"><input type="${p.multi?'checkbox':'radio'}" name="e${i}p${k}" value="${j}"><span>${L(j)}) ${o}</span><span class="mk"></span></label>`).join('')}</div></div>`).join('')+
+ `<div class="row"><button class="btn pri" data-check="${i}">Check</button><button class="btn" data-retry="${i}">Try again</button></div><p class="fb" id="fb${i}"></p>`+
+ e.h.map((h,j)=>`<details><summary>Hint ${j+1}</summary><div class="dv">${h}</div></details>`).join('')+
+ `<details class="sol"><summary>Solution</summary><div class="dv">${e.s}</div></details></article>`}).join('');
+$('#exList').addEventListener('click',ev=>{const c=ev.target.closest('[data-check]'),r=ev.target.closest('[data-retry]');
+ if(c){const i=+c.dataset.check,e=EX[i],box=$('#e'+i);let all=true,blank=false;
+  e.p.forEach((p,k)=>{const ins=[...box.querySelectorAll(`.part[data-k="${k}"] input`)];if(!ins.some(x=>x.checked))blank=true;
+   ins.forEach((x,j)=>{const lab=x.closest('.ck'),want=p.a.includes(j);lab.classList.remove('r','w');lab.querySelector('.mk').textContent='';
+    if(x.checked&&want){lab.classList.add('r');lab.querySelector('.mk').textContent='✓ correct'}
+    else if(x.checked&&!want){lab.classList.add('w');lab.querySelector('.mk').textContent='✗ not correct';all=false}
+    else if(!x.checked&&want){all=false}});});
+  const fb=$('#fb'+i);
+  if(blank){fb.innerHTML='<b class="w">Pick an answer for every part first.</b>';return}
+  if(all){fb.innerHTML='<b class="r">Correct!</b> Open the solution to compare your working.';st.ex[i]=true;box.classList.add('done')}
+  else{fb.innerHTML=`<b class="w">Not quite.</b> ${e.p.some(p=>p.multi)?'Check the options marked ✗, and look again for correct options you didn\u2019t select.':'Try again, or open a hint.'}`}
+  save();stats()}
+ if(r){const i=+r.dataset.retry,box=$('#e'+i);box.querySelectorAll('input').forEach(x=>x.checked=false);box.querySelectorAll('.ck').forEach(l=>{l.classList.remove('r','w');l.querySelector('.mk').textContent=''});$('#fb'+i).textContent=''}});
+/* quiz */
+const drawQ=()=>{$('#qzList').innerHTML=QZ.map((q,i)=>{const ans=st.qz[i];const done=ans!==undefined;return `<article class="box" id="q${i}"><div class="bh"><h3>Q${i+1}</h3><span class="tag">${q.tag}</span></div><p class="mirror">Flashcard: ${q.fc}</p><div class="q">${q.q}</div><div class="opts">${q.o.map((o,j)=>`<button class="opt${done&&j===q.a?' r':''}${done&&j===ans&&ans!==q.a?' w':''}" data-q="${i}" data-o="${j}"${done?' disabled':''}>${L(j)}) ${o}</button>`).join('')}</div>${done?`<p class="fb"><b class="${ans===q.a?'r':'w'}">${ans===q.a?'Correct.':'Not quite.'}</b> ${q.e}</p>`:`<details><summary>Hint</summary><div class="dv">${q.h}</div></details>`}</article>`}).join('');tz($('#qzList'))};
+$('#qzList').addEventListener('click',ev=>{const b=ev.target.closest('.opt');if(!b||b.disabled)return;const i=+b.dataset.q;st.qz[i]=+b.dataset.o;save();stats();const q=QZ[i],el=$('#q'+i),ans=st.qz[i];el.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add('r');if(j===ans&&ans!==q.a)x.classList.add('w')});el.querySelector('details')?.remove();el.insertAdjacentHTML('beforeend',`<p class="fb"><b class="${ans===q.a?'r':'w'}">${ans===q.a?'Correct.':'Not quite.'}</b> ${q.e}</p>`);tz(el)});
+$('#qzReset').addEventListener('click',()=>{st.qz={};save();stats();drawQ()});
+/* flashcards */
+let order=FC.map((_,i)=>i),pos=0,back=false,onlyRev=false;
+const deck=()=>onlyRev?order.filter(i=>st.fc[i]!==1):order;
+const show=()=>{const d=deck(),c=$('#card');if(!d.length){c.className='card';c.innerHTML='<div>You marked every card as known. Switch to "All cards" to review again.</div>';$('#fcPos').textContent='';return}pos=(pos+d.length)%d.length;const i=d[pos],f=FC[i];c.className='card'+(back?' back':'');c.innerHTML=`<div><small>${PARTS[f[0]]} · ${back?'Answer':'Term'}${st.fc[i]===1?' · known':st.fc[i]===0?' · still learning':''}</small>${back?f[2]:f[1]}</div>`;$('#fcPos').textContent=`Card ${pos+1} of ${d.length}`;tz(c)};
+const flip=()=>{back=!back;show()},go=n=>{pos+=n;back=false;show()};
+$('#card').addEventListener('click',flip);
+$('#fcPrev').addEventListener('click',()=>go(-1));$('#fcNext').addEventListener('click',()=>go(1));
+const mark=v=>{const d=deck();if(!d.length)return;st.fc[d[pos]]=v;save();stats();if(onlyRev&&v===1){back=false;show()}else go(1)};
+$('#fcGood').addEventListener('click',()=>mark(1));$('#fcBad').addEventListener('click',()=>mark(0));
+const setChip=a=>{$('#fcAll').setAttribute('aria-pressed',!a);$('#fcRev').setAttribute('aria-pressed',a)};
+$('#fcAll').addEventListener('click',()=>{onlyRev=false;setChip(false);pos=0;back=false;show()});
+$('#fcRev').addEventListener('click',()=>{onlyRev=true;setChip(true);pos=0;back=false;show()});
+$('#fcShuf').addEventListener('click',()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}pos=0;back=false;show()});
+document.addEventListener('keydown',ev=>{if($('#fc').classList.contains('hide')||/INPUT|TEXTAREA/.test(ev.target.tagName))return;if(ev.key==='ArrowRight')go(1);else if(ev.key==='ArrowLeft')go(-1);else if(ev.key===' '&&(ev.target===document.body||ev.target.id==='card')){ev.preventDefault();flip()}});
+drawQ();show();stats();
+}
+</script>
+<script>window.MathJax={tex:{inlineMath:[['$','$']]},svg:{fontCache:'global'}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
+</body></html>
