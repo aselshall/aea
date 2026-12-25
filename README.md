@@ -4,7 +4,8 @@ U.A. Whitaker College of Engineering
 Spring 2026  
 Last updated: Oct 14, 2025  
 
-Recorded Lessons: [Link](https://www.youtube.com/playlist?list=PLYJuWYhfyGeN2pncUHlOtFBSrTwEWwLTj)
+Recorded Lessons: [Link](https://www.youtube.com/playlist?list=PLYJuWYhfyGeN2pncUHlOtFBSrTwEWwLTj)  
+Study Exercise: [Link](https://aselshall.github.io/aea/study)
 
 ## Course Information
 EGN 6430 Advanced Engineering Analysis    
