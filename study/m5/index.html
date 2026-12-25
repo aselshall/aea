@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 5 Computer Simulation and Modeling | EGN 6430 Study Exercise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/study.css">
+</head><body>
+<div id="app"><noscript>Please turn on JavaScript to use this study page.</noscript></div>
+<script>
+const R = String.raw;
+window.MODULE = {
+key: 'aea-study-m5-v1',
+title: 'Module 5: Computer Simulation and Modeling',
+intro: 'Watch the lesson video first and solve its exercise and practice problems. Then use this page to get ready for the homework and the final exam. Choose one lesson, or see them all.',
+prev: {text: 'Module 4', href: '../m4/'},
+next: {text: 'Module 6', href: '../m6/'},
+
+lessons: [
+{id: 'formulate', short: 'Mathematical model', full: 'Mathematical model', group: 'Lesson 1: Introduction to physics-based modeling'},
+{id: 'analytical', short: 'Analytical solution', full: 'Analytical and numerical solutions', group: 'Lesson 1: Introduction to physics-based modeling'},
+{id: 'euler', short: 'Euler’s method', full: 'Analytical and numerical solutions', group: 'Lesson 1: Introduction to physics-based modeling'},
+{id: 'pfas', short: 'PFAS modeling', full: 'Modeling of PFAS emerging contaminants', group: 'Lesson 1: Introduction to physics-based modeling'},
+{id: 'boundary', short: 'Boundary conditions', full: 'Boundary conditions', group: 'Lesson 2: Fundamentals of physics-based modeling'},
+{id: 'fd', short: 'Finite difference', full: 'Finite difference method', group: 'Lesson 2: Fundamentals of physics-based modeling'},
+{id: 'inverse', short: 'Calibration', full: 'Inverse modeling and calibration', group: 'Lesson 2: Fundamentals of physics-based modeling'},
+{id: 'apply', short: 'Apply it', full: 'Your own field', group: 'Apply it'}
+],
+
+ex: [
+{id: 'e-formulate', l: 'formulate', f: 'C', t: 'Formulate a model of a leaking tank', m: 'prepares you for Homework 11 and the final exam',
+q: R`Water enters a tank at a constant rate $Q_{in}$. The tank has a constant floor area $A$. Water leaves through a small leak at the bottom. You assume that the leak is proportional to the water depth $h$, with a constant $c$.`,
+p: [{q: '<b>1.</b> Which equation is your mathematical model?', o: [R`$A\dfrac{dh}{dt}=Q_{in}+c\,h$`, R`$A\dfrac{dh}{dt}=Q_{in}-c\,h$`, R`$h=Q_{in}-c$`, R`$A\dfrac{dh}{dt}=Q_{in}-c$`], a: [1]},
+{q: '<b>2.</b> You measure the real tank. Your model always predicts too much water. What is the best next step?', o: ['Stop modeling, because models do not work', 'Keep the model, because the equation is based on physics', 'Check the assumptions and the value of $c$, improve the model and compare it with the measurements again', 'Use a faster computer'], a: [2]},
+{q: '<b>3.</b> Which of these are part of formulating the model? Select all.', o: ['Choose the important variables', 'Build a small copy of the tank in the laboratory', 'Decide which effects you ignore, such as evaporation', 'Write an equation that relates the variables'], a: [0, 2, 3]}],
+h: ['Start with conservation of mass: in − out = change in storage.', 'A deeper tank leaks faster. Which term must contain $h$?', 'Modeling is a cycle: formulate, solve, compare with data, improve.'],
+s: R`<ol><li>Change in volume = in − out: $A\dfrac{dh}{dt}=Q_{in}-c\,h$. <b>Answer 1: b.</b> Option (d) has a constant leak that does not depend on the depth.</li>
+<li>A model is a simplified picture of reality. If it does not match the data, look at the assumptions (does water evaporate? is the leak really proportional to $h$?) and the parameter $c$. Then test again. <b>Answer 2: c.</b></li>
+<li>Formulating means choosing variables, relationships and assumptions, and writing the equations. A small copy of the tank is a <i>physical</i> model, as in Module 1. <b>Answer 3: a, c and d.</b></li></ol>`},
+
+{id: 'e-analytical', l: 'analytical', f: 'F', t: 'Velocity of a falling parachutist', m: 'prepares you for Homework 11',
+q: R`A parachutist with mass $m=75$ kg jumps from a hot air balloon. Before the parachute opens, the velocity follows<div class="eq">$\dfrac{dv}{dt}=g-\dfrac{k}{m}v$</div>with $g=9.81$ m/s² and drag coefficient $k=15$ kg/s. For $v(0)=0$ the analytical solution is<div class="eq">$v(t)=\dfrac{gm}{k}\left(1-e^{-\frac{k}{m}t}\right)$</div>`,
+p: [{q: '<b>1.</b> What is the velocity at $t=5$ s?', o: ['18.0 m/s', '31.0 m/s', '49.1 m/s', '49.3 m/s'], a: [1]},
+{q: '<b>2.</b> What is the terminal velocity?', o: ['9.8 m/s', '31.0 m/s', '49.1 m/s', 'There is none. The velocity always grows'], a: [2]},
+{q: R`<b>3.</b> The balloon moves down, so the parachutist starts with $v(0)=5$ m/s. Which solution is correct?`, o: [R`$v=\dfrac{gm}{k}\left(1-e^{-\frac kmt}\right)$`, R`$v=5\left(1-e^{-\frac kmt}\right)$`, R`$v=\dfrac{gm}{k}\left(1-e^{-\frac kmt}\right)-5$`, R`$v=\dfrac{gm}{k}-\left(\dfrac{gm}{k}-5\right)e^{-\frac kmt}$`], a: [3]}],
+h: [R`Calculate $\dfrac{gm}{k}$ and $\dfrac km$ first.`, R`Terminal velocity: what happens to $e^{-\frac kmt}$ when $t$ is very large? Or set $\dfrac{dv}{dt}=0$.`, R`Test each option at $t=0$. You must get 5.`],
+s: R`<ol><li>$\dfrac{gm}{k}=\dfrac{9.81\times75}{15}=49.05$ m/s and $\dfrac km=\dfrac{15}{75}=0.2$ s⁻¹</li>
+<li>$v(5)=49.05\left(1-e^{-1}\right)=49.05(1-0.3679)=31.0$ m/s. <b>Answer 1: b.</b></li>
+<li>When $t\to\infty$, $e^{-\frac kmt}\to0$ and $v\to49.1$ m/s. The drag is then equal to the weight. <b>Answer 2: c.</b></li>
+<li>The general solution is $v=\dfrac{gm}{k}-C\,e^{-\frac kmt}$. With $v(0)=5$: $C=\dfrac{gm}{k}-5$. <b>Answer 3: d.</b> The other options give 0, 0 and $-5$ at $t=0$.</li></ol>`},
+
+{id: 'e-euler', l: 'euler', f: 'F', t: 'Euler’s method, step by step', m: 'prepares you for Homework 11 and the final exam',
+q: R`A parachutist with mass $m=60$ kg jumps from a hot air balloon that does not move, so $v(0)=0$.<div class="eq">$\dfrac{dv}{dt}=g-\dfrac{k}{m}v$</div>with $g=9.81$ m/s² and $k=12$ kg/s. Use Euler’s method to find the velocity at $t=4$ s. The analytical solution is 27.01 m/s.<div class="eq">new value = old value + slope × step size</div><div class="eq">$v_{i+1}=v_i+\left(g-\dfrac km v_i\right)h$</div>`,
+p: [{q: '<b>1. First step.</b> With step size $h=2$ s, what is $v$ at $t=2$ s?', o: ['4.91 m/s', '9.81 m/s', '16.17 m/s', '19.62 m/s'], a: [3]},
+{q: '<b>2. New slope.</b> What slope do you use for the second step, from 2 s to 4 s?', o: ['3.92 m/s²', '5.89 m/s²', '9.81 m/s²', '13.73 m/s²'], a: [1]},
+{q: '<b>3. Second step.</b> What is $v$ at $t=4$ s with $h=2$ s?', o: ['25.51 m/s', '27.01 m/s', '31.39 m/s', '39.24 m/s'], a: [2]},
+{q: '<b>4. Smaller steps.</b> What is $v$ at $t=4$ s with $h=1$ s?', o: ['23.94 m/s', '27.01 m/s', '28.96 m/s', '31.39 m/s'], a: [2]},
+{q: '<b>5.</b> Which result is closer to the analytical solution, and why?', o: ['$h=2$ s, because fewer steps make fewer errors', '$h=1$ s, because the slope is updated more often', 'Both are exact', 'It is not possible to compare them'], a: [1]}],
+h: [R`At the start $v=0$, so the first slope is only $g$.`, R`Calculate a new slope after every step, with the newest $v$. Here $\dfrac km=0.2$, so the slope is $9.81-0.2v$.`, R`Make a table with four columns: $t$, old $v$, slope, new $v$. With $h=1$ s you need 4 steps to reach 4 s.`],
+s: R`Use $\dfrac km=\dfrac{12}{60}=0.2$, so slope $=9.81-0.2v$.
+<p><b>Step size $h=2$ s: 2 steps</b></p><div class="tb"><table><tr><th>From → to</th><th>Old $v$</th><th>Slope</th><th>New $v$ = old + slope × 2</th></tr><tr><td>0 → 2 s</td><td>0</td><td>9.81</td><td>0 + 19.62 = 19.62</td></tr><tr><td>2 → 4 s</td><td>19.62</td><td>9.81 − 0.2(19.62) = 5.886</td><td>19.62 + 11.77 = <b>31.39</b></td></tr></table></div>
+<p><b>Step size $h=1$ s: 4 steps</b></p><div class="tb"><table><tr><th>From → to</th><th>Old $v$</th><th>Slope</th><th>New $v$ = old + slope × 1</th></tr><tr><td>0 → 1 s</td><td>0</td><td>9.810</td><td>9.810</td></tr><tr><td>1 → 2 s</td><td>9.810</td><td>7.848</td><td>17.658</td></tr><tr><td>2 → 3 s</td><td>17.658</td><td>6.278</td><td>23.936</td></tr><tr><td>3 → 4 s</td><td>23.936</td><td>5.023</td><td><b>28.96</b></td></tr></table></div>
+<b>Answers: 1d, 2b, 3c, 4c, 5b.</b> The errors are 4.38 m/s with $h=2$ s and 1.95 m/s with $h=1$ s. Half the step size gives about half the error.
+<div class="slip"><b>Watch out for these three mistakes:</b><ul><li>39.24 m/s: used the first slope, 9.81, for both steps. You must calculate a new slope for each step.</li><li>25.51 m/s: forgot to multiply the second slope by the step size.</li><li>23.94 m/s: stopped one step early. Count the steps: total time ÷ $h$.</li></ul></div>`,
+more: [['How to do it in Excel', R`<ol><li>Put $t$ in column A: 0, 1, 2, 3, 4.</li><li>Put 0 in cell B2, the first velocity.</li><li>In B3 write <b>=B2+(9.81-12/60*B2)*(A3-A2)</b> and copy it down.</li><li>Change the times in column A to use a smaller step.</li></ol>Try it by hand first. You need paper and a calculator in the exam.`]]},
+
+{id: 'e-pfas', l: 'pfas', f: 'C', t: 'A model for PFAS in groundwater', m: 'prepares you for Homework 11',
+p: [{q: 'PFAS leaked into the ground at an airport. The aquifer has layers of sand and clay. PFAS attach to the soil in a complicated way. The team wants to know if a drinking water well is at risk in 20 years. Which statements are correct?', o: ['A numerical model is a good choice, because it can include the layers and the complicated sorption', 'A simple analytical solution can still be useful as a first, rough check', 'If the numerical model runs without errors, its prediction must be correct', 'The model is a simplified picture of the real site, and measurements are needed to test it'], a: [0, 1, 3]}],
+h: ['Analytical solutions usually need simple conditions, such as one uniform material.', 'A computer can solve the wrong equation very well. What tells you if a model represents reality?'],
+s: R`<ul><li><b>(a) Correct.</b> Numerical solutions are flexible. They can include different layers and complex processes.</li>
+<li><b>(b) Correct.</b> It is quick, and it helps you find large mistakes in the numerical model.</li>
+<li><b>(c) Wrong.</b> A model without computer errors can still have wrong assumptions or parameters.</li>
+<li><b>(d) Correct.</b> The model helps you understand and predict, but you must compare it with data.</li></ul><b>Answer: a, b and d.</b>`},
+
+{id: 'e-boundary', l: 'boundary', f: 'C', t: 'Choose the boundary condition', m: 'prepares you for Homework 12 and the final exam',
+q: 'You build a groundwater model. Choose the best type of boundary condition for each situation.',
+p: [{q: '<b>1.</b> A large lake that keeps the water level at 14 m all year', o: ['Type 1: specified head (Dirichlet)', 'Type 2: specified flux (Neumann)', 'Type 3: head-dependent flux (Cauchy)'], a: [0]},
+{q: '<b>2.</b> A solid rock wall. No water passes through it', o: ['Type 1: specified head (Dirichlet)', 'Type 2: specified flux (Neumann)', 'Type 3: head-dependent flux (Cauchy)'], a: [1]},
+{q: '<b>3.</b> A stream with a muddy bed. The flow between stream and aquifer depends on the difference between their water levels', o: ['Type 1: specified head (Dirichlet)', 'Type 2: specified flux (Neumann)', 'Type 3: head-dependent flux (Cauchy)'], a: [2]},
+{q: '<b>4.</b> A well that injects 300 m³/day of clean water', o: ['Type 1: specified head (Dirichlet)', 'Type 2: specified flux (Neumann)', 'Type 3: head-dependent flux (Cauchy)'], a: [1]}],
+h: ['Ask: what do I know at this boundary? The head, the flow, or a relationship between them?', '"No flow" is also a known flow. Its value is zero.'],
+s: R`<ol><li>You know the <b>head</b>: 14 m. Type 1.</li>
+<li>You know the <b>flow</b>: zero. A no-flow boundary is type 2 with flux = 0.</li>
+<li>You know a <b>relationship</b>: $Q=C_R(h_R-h)$. Type 3.</li>
+<li>You know the <b>flow</b>: 300 m³/day. Type 2. You do not know the head in the well before you run the model.</li></ol><b>Answers: 1a, 2b, 3c, 4b.</b>
+<div class="slip"><b>Watch out:</b> do not decide by the object ("a river is always type 1"). Decide by what you know. The same river can be type 1, 2 or 3 in different models.</div>`},
+
+{id: 'e-fd', l: 'fd', f: 'F', t: 'One time step with finite differences', m: 'prepares you for Homework 12',
+q: R`A confined aquifer is divided into five cells. At $t=0$ the head is 10 m in all cells. Then the head at the right end drops to $h_5=6$ m, and the left end stays at $h_1=10$ m. The implicit finite difference equation for each inside cell $i$ is<div class="eq">$h_{i+1}-\alpha h_i+h_{i-1}=-\beta h_i^{0},\qquad\beta=\dfrac{S\,\Delta y^{2}}{T\,\Delta t},\quad\alpha=2+\beta$</div>with $S=0.002$, $\Delta y=5$ m, $T=0.5$ m²/day and $\Delta t=0.1$ day. $h_i^{0}$ is the old head and the other heads are at the new time.`,
+p: [{q: R`<b>1.</b> What are $\beta$ and $\alpha$?`, o: [R`$\beta=0.2,\ \alpha=2.2$`, R`$\beta=1,\ \alpha=3$`, R`$\beta=1,\ \alpha=2$`, R`$\beta=5,\ \alpha=7$`], a: [1]},
+{q: '<b>2.</b> How many unknown heads do you solve for in this time step?', o: ['1', '3', '4', '5'], a: [1]},
+{q: '<b>3.</b> What is the equation for cell 4?', o: [R`$3h_4-h_3=16$`, R`$3h_4-h_3=10$`, R`$3h_4-h_3=4$`, R`$h_4-3h_3=16$`], a: [0]},
+{q: R`<b>4.</b> Which new heads $(h_2,\,h_3,\,h_4)$ solve the three equations?`, o: ['(10.0, 10.0, 10.0) m', '(9.0, 8.0, 7.0) m', '(9.8, 9.4, 8.5) m', '(8.5, 9.4, 9.8) m'], a: [2]}],
+h: [R`Square $\Delta y$. Then $\beta=\dfrac{0.002\times25}{0.5\times0.1}$.`, R`The heads at the two ends are known. For cell 4, put $h_5=6$ and $h_4^{0}=10$ into the equation, and move everything that is known to the right side.`, 'For question 4, put the numbers of each option into the equation for cell 4 first.'],
+s: R`<ol><li>$\beta=\dfrac{0.05}{0.05}=1$ and $\alpha=2+1=3$. <b>Answer 1: b.</b></li>
+<li>$h_1$ and $h_5$ are boundary conditions. The unknowns are $h_2$, $h_3$ and $h_4$. <b>Answer 2: b.</b></li>
+<li>Cell 4: $h_5-3h_4+h_3=-1(10)$. With $h_5=6$: $6-3h_4+h_3=-10$, so $3h_4-h_3=16$. <b>Answer 3: a.</b></li>
+<li>The other cells give $3h_2-h_3=20$ and $-h_2+3h_3-h_4=10$. The solution is $h_2=9.81$, $h_3=9.43$, $h_4=8.48$ m. Check in cell 4: $3(8.48)-9.43=16.0$ ✓ <b>Answer 4: c.</b></li></ol>
+The change has only started to move to the left: cell 4 reacts the most and cell 2 the least. After many time steps, the heads reach the straight line (9, 8, 7) m of option (b), the steady state. You solve such systems of equations in Module 6.`},
+
+{id: 'e-inverse', l: 'inverse', f: 'T', t: 'Which model do you trust?', m: 'prepares you for Homework 12',
+q: R`Two groundwater models are compared with three measured heads. Residual = observation − simulation.<div class="tb"><table><tr><th>Well</th><th>Observed [m]</th><th>Model A [m]</th><th>Model B [m]</th></tr><tr><td>1</td><td>10</td><td>11</td><td>9</td></tr><tr><td>2</td><td>12</td><td>12</td><td>13</td></tr><tr><td>3</td><td>15</td><td>13</td><td>16</td></tr></table></div><div class="eq">$RMSE=\sqrt{\dfrac{1}{n}\sum(\text{observed}-\text{simulated})^{2}}$</div>`,
+p: [{q: '<b>1.</b> What is the RMSE of model A?', o: ['0.33 m', '1.00 m', '1.29 m', '5.00 m'], a: [2]},
+{q: '<b>2.</b> What is the RMSE of model B?', o: ['0.33 m', '1.00 m', '1.73 m', '3.00 m'], a: [1]},
+{q: R`<b>3. Your decision.</b> To get this fit, the calibration of model B used a hydraulic conductivity of 5000 m/day for a layer that field tests describe as clay, below 0.01 m/day. Model A uses values that agree with the field tests. What do you recommend for predicting the future?`, o: ['Model B, because the lower RMSE is always the better model', 'Average the two RMSE values and use both models', 'Do not trust model B yet. A good fit with an unrealistic parameter can be right for the wrong reason. Use the field data to limit the parameters, and calibrate again', 'Reject both models, because neither has an RMSE of zero'], a: [2]}],
+h: [R`Residuals of A: $-1$, 0 and 2. Square them, add them, divide by 3, and then take the square root.`, 'Is the calibrated value possible in the real world?'],
+s: R`<ol><li>Model A: $\sqrt{\dfrac{(-1)^{2}+0^{2}+2^{2}}{3}}=\sqrt{\dfrac53}=1.29$ m. <b>Answer 1: c.</b></li>
+<li>Model B: $\sqrt{\dfrac{1^{2}+(-1)^{2}+(-1)^{2}}{3}}=\sqrt{\dfrac33}=1.00$ m. <b>Answer 2: b.</b></li>
+<li><b>Answer 3: c.</b> Calibration changes the parameters until the model fits the data. Different sets of parameters can give a similar fit. A model with unrealistic parameters may fail when conditions change, for example when you add a new well. Every model has some error, so an RMSE of zero is not the goal.</li></ol>
+<div class="slip"><b>Watch out:</b> without squaring, positive and negative residuals cancel each other. In model B the sum is $1-1-1=-1$, which hides the real error.</div>`},
+
+{id: 'e-apply', l: 'apply', f: 'A', t: 'Model something that you can measure', m: 'optional, not scored',
+q: R`Choose something simple that changes with time and that you can measure yourself: a cup of coffee that cools, a phone battery, a bucket that fills, the progress of a job on site. In three or four sentences:<ol><li>Write a differential equation for it. Which assumption did you make?</li><li>Take three measurements. Predict them with Euler’s method and calculate the RMSE.</li><li>What would you change to improve the model?</li></ol>Open the example closest to your field if you need an idea.`,
+more: [['Example: construction management', R`Fresh concrete at 32 °C cools in air at 20 °C. Assume that the rate is proportional to the temperature difference:<div class="eq">$\dfrac{dT}{dt}=-0.1\,(T-20)$, with $t$ in hours</div><ul><li>Euler with $h=1$ h: $T_1=32-0.1(12)=30.8$ °C, then $T_2=30.8-0.1(10.8)=29.7$ °C.</li><li>What does this model ignore? Concrete makes its own heat while it hardens. In a thick wall this can be the most important term.</li></ul>`],
+['Example: environmental engineering', R`Chlorine in a water tank decays with $k=0.2$ per day from 1.5 mg/L:<div class="eq">$\dfrac{dC}{dt}=-0.2\,C$</div><ul><li>Euler with $h=1$ day: 1.50, 1.20, 0.96 mg/L.</li><li>Analytical: $1.5e^{-0.2(2)}=1.01$ mg/L after 2 days.</li><li>When does it fall below the limit in your local rules? Which limit applies to you?</li></ul>`],
+['Example: water resources', R`A pond with area 2000 m² loses water through its bottom: $A\dfrac{dh}{dt}=-c\,h$, with $c=100$ m²/day and $h(0)=3$ m.<ul><li>Then $\dfrac{dh}{dt}=-0.05h$. Euler with $h=1$ day step: 3.00, 2.85, 2.71 m.</li><li>Three depth readings on three days are enough to calibrate $c$. That is inverse modeling.</li></ul>`]]}
+],
+
+qz: [
+{id: 'q-formulate', l: 'formulate', f: 'C', c: 'Formulating a mathematical model', q: 'What does it mean to formulate a mathematical model?', o: ['To run a computer program', 'To collect as many data as possible', 'To choose the variables, relationships and assumptions, and write equations that you can improve later', 'To find an equation that is always exactly right'], a: 2, h: 'What happens before you solve anything?', e: 'Formulating comes first. Solving, calibrating and applying the model come later, and you often go back and improve the equations.'},
+{id: 'q-analytical', l: 'analytical', f: 'C', c: 'Analytical and numerical solution', q: 'When do you usually need a numerical solution?', o: ['When the equation is too complex to solve exactly with calculus', 'When the equation is simple', 'When there are no parameters', 'When you want an exact result at every point'], a: 0, h: 'Analytical: exact at any point. Numerical: approximate at selected points.', e: 'Real problems often have complex shapes, materials or equations without an exact solution. Then we use a numerical method.'},
+{id: 'q-euler', l: 'euler', f: 'F', c: 'Euler’s method', q: R`$\dfrac{dy}{dt}=-0.5y$ with $y(0)=8$. Use one Euler step with $h=1$. What is $y(1)$?`, o: ['7.5', '6', '4', '-4'], a: 2, h: R`Slope at the start: $-0.5\times8$.`, e: R`$y(1)=8+(-0.5\times8)(1)=8-4=4$. The exact value is $8e^{-0.5}=4.85$.`},
+{id: 'q-pfas', l: 'pfas', f: 'C', c: 'PFAS', q: 'Why is it difficult to model PFAS in groundwater?', o: ['They disappear quickly', 'They have complex sorption and transformation', 'They do not move with water', 'They are easy to measure everywhere'], a: 1, h: 'Think of "forever chemicals" that attach to soil and to air-water surfaces.', e: 'PFAS are very persistent. Their sorption and the transformation of precursor compounds are complex.'},
+{id: 'q-boundary', l: 'boundary', f: 'C', c: 'Type 1, Dirichlet', q: 'In a heat problem you know that the wall temperature is 25 °C. Which boundary condition is this?', o: ['Type 2, Neumann', 'Type 3, Cauchy', 'No boundary condition', 'Type 1, Dirichlet'], a: 3, h: 'Do you know the value, the flux, or a relationship?', e: 'You know the value of the variable itself. In groundwater this would be a specified head.'},
+{id: 'q-fd', l: 'fd', f: 'C', c: 'Explicit and implicit', q: 'Which statement about explicit and implicit finite difference schemes is correct?', o: ['The explicit scheme is simple, but it can become unstable if the time step is too large', 'The implicit scheme is always unstable', 'The explicit scheme needs a system of equations in every step', 'Both give the exact solution'], a: 0, h: 'One is simple but only conditionally stable.', e: 'Explicit: simple, conditionally stable. Implicit: you solve a system of equations in every step, but it is unconditionally stable.'},
+{id: 'q-inverse', l: 'inverse', f: 'C', c: 'Calibration', q: 'What is calibration (history matching)?', o: ['Running the model once', 'Adjusting the model parameters until the simulation matches the observed data', 'Making the grid finer', 'Predicting the future without data'], a: 1, h: 'What do you change, and what do you compare?', e: 'You can calibrate by trial and error, or with an optimization algorithm that finds the best parameters automatically.'}
+],
+
+fc: [
+{l: 'formulate', t: 'Three types of models', d: 'Physical models (Module 1)<br>Physics-based mathematical models (Modules 2 to 6)<br>Data-driven models (Module 8)'},
+{l: 'formulate', t: 'Formulating a mathematical model', d: 'Choose the important variables, relationships and assumptions, and write a set of equations. Improve them after you compare with data.'},
+{l: 'formulate', t: 'Steps in mathematical modeling', d: '1. Define the problem<br>2. Simplify and assume<br>3. Formulate<br>4. Solve<br>5. Calibrate and validate<br>6. Apply and interpret'},
+{l: 'formulate', t: 'Parts of a complete mathematical model', d: 'Governing equation, boundary conditions and, if it changes with time, an initial condition'},
+{l: 'formulate', t: 'Model of the falling parachutist', d: R`Force balance: $m\dfrac{dv}{dt}=mg-kv$<br>so $\dfrac{dv}{dt}=g-\dfrac km v$`},
+{l: 'analytical', t: 'Analytical and numerical solution', d: 'Analytical: exact, valid at any point.<br>Numerical: approximate, calculated at selected points with arithmetic.'},
+{l: 'analytical', t: 'Terminal velocity', d: R`$\dfrac{gm}{k}$<br>The drag equals the weight, so $\dfrac{dv}{dt}=0$.`},
+{l: 'analytical', t: 'Velocity of the parachutist', d: R`$v(t)=\dfrac{gm}{k}\left(1-e^{-\frac kmt}\right)$ for $v(0)=0$`},
+{l: 'euler', t: 'Euler’s method', d: R`new value = old value + slope × step size<br>$v_{i+1}=v_i+\left(g-\dfrac km v_i\right)h$`},
+{l: 'euler', t: 'How often do you update the slope in Euler’s method?', d: 'In every step. Use the newest value to calculate the next slope.'},
+{l: 'euler', t: 'How many Euler steps?', d: R`Total time ÷ step size<br>Example: 4 s with $h=1$ s needs 4 steps.`},
+{l: 'euler', t: 'How to improve the accuracy of Euler’s method', d: 'Use a smaller step size. Half the step gives about half the error, but needs twice as many steps.'},
+{l: 'euler', t: 'Truncation error of Euler’s method', d: 'Euler uses only the first two terms of the Taylor series. The missing terms are the truncation error.'},
+{l: 'pfas', t: 'PFAS', d: 'Per- and polyfluoroalkyl substances. Very persistent contaminants with complex sorption and transformation.'},
+{l: 'pfas', t: 'Why use numerical models for real sites?', d: 'They can include layers, irregular shapes and complex processes that analytical solutions cannot.'},
+{l: 'boundary', t: 'Type 1, Dirichlet', d: 'Specified value. Example: a known head in a lake, or a known temperature.'},
+{l: 'boundary', t: 'Type 2, Neumann', d: 'Specified flux. Examples: a well with a known rate, or a no-flow boundary (flux = 0).'},
+{l: 'boundary', t: 'Type 3, Cauchy', d: R`Head-dependent flux: a relationship between value and flux.<br>Example: a river with $Q=C_R(h_R-h)$`},
+{l: 'boundary', t: 'Riverbed conductance', d: R`$C_R=\dfrac{K_R\,L\,W}{M}$<br>$K_R$ conductivity of the riverbed, $L$ length, $W$ width, $M$ thickness of the bed`},
+{l: 'boundary', t: 'Direction of river-aquifer flow', d: R`$h_R\gt h$: from the river to the aquifer<br>$h_R\lt h$: from the aquifer to the river`},
+{l: 'fd', t: 'Finite difference method', d: 'Divide space and time into small parts, and replace the derivatives by differences between neighbors.'},
+{l: 'fd', t: 'Steps of the finite difference method', d: '1. Divide space and time<br>2. Write the finite difference equation for each cell<br>3. Solve the equations for each time step'},
+{l: 'fd', t: 'Explicit and implicit', d: 'Explicit: simple, but conditionally stable.<br>Implicit: more complicated, but unconditionally stable.'},
+{l: 'inverse', t: 'Calibration', d: 'Adjust the model parameters until the simulation matches the observed data. Also called history matching.'},
+{l: 'inverse', t: 'Forward and inverse modeling', d: 'Forward: parameters are known, calculate the heads.<br>Inverse: heads are measured, find the parameters.'},
+{l: 'inverse', t: 'Residual', d: 'Observation − simulation'},
+{l: 'inverse', t: 'RMSE', d: R`$\sqrt{\dfrac1n\sum(\text{observed}-\text{simulated})^{2}}$<br>Square first, then take the mean, then the square root.`},
+{l: 'inverse', t: 'Optimization algorithm in calibration', d: 'A mathematical technique that finds the best parameter values automatically, by minimizing the objective function.'}
+]};
+window.MathJax = {tex: {inlineMath: [['$', '$']], processEscapes: true}, svg: {fontCache: 'global'}};
+</script>
+<script src="../assets/study.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
+</body></html>
