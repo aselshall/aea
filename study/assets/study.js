@@ -7,7 +7,11 @@ const les = id => M.lessons.find(l => l.id === id);
 let st; try { st = JSON.parse(localStorage.getItem(M.key) || '{}') } catch (e) { st = {} }
 st.ex = st.ex || {}; st.qz = st.qz || {}; st.fc = st.fc || {};
 const save = () => { try { localStorage.setItem(M.key, JSON.stringify(st)) } catch (e) {} };
-const math = el => { if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([el]).catch(() => {}) };
+/* a long equation gets its own scrolling line on small screens */
+const fit = () => $$('mjx-container').forEach(c => { const g = c.querySelector('svg'); if (!g || !c.offsetParent) return; c.classList.remove('wide');
+  let b = c.parentElement; while (b && getComputedStyle(b).display === 'inline') b = b.parentElement;
+  if (g.getBoundingClientRect().right > b.getBoundingClientRect().right + 1 || g.getBoundingClientRect().width > b.clientWidth) c.classList.add('wide') });
+const math = el => { if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([el]).then(fit).catch(() => {}) };
 const badge = f => `<span class="fact ${f}" role="img" aria-label="${f}: ${FACT[f]}" title="${FACT[f]}">${f}</span>`;
 const link = (o, arrow) => o ? (o.href ? `<a href="${o.href}">${arrow < 0 ? '← ' : ''}${o.text}${arrow > 0 ? ' →' : ''}</a>` : `<span aria-disabled="true">${arrow < 0 ? '← ' : ''}${o.text}${arrow > 0 ? ' →' : ''}</span>`) : '';
 const nav = `<nav class="mnav" aria-label="Modules">${link(M.prev, -1)}<a href="../">☰ All modules</a>${link(M.next, 1)}</nav>`;
@@ -15,9 +19,10 @@ const nav = `<nav class="mnav" aria-label="Modules">${link(M.prev, -1)}<a href="
 $('#app').innerHTML = `
 <header class="top"><div class="wrap">${nav}<h1>${M.title}</h1><p>${M.intro}</p>
 <div class="stats"><span><b id="sE"></b>exercises correct</span><span><b id="sQ"></b>quiz correct</span><span><b id="sF"></b>cards known</span></div></div></header>
-<div class="tabs"><div class="wrap" role="tablist"><button role="tab" data-t="ex" aria-selected="true">Exercises</button><button role="tab" data-t="qz" aria-selected="false">Quiz</button><button role="tab" data-t="fc" aria-selected="false">Flashcards</button></div></div>
+<div class="tabs"><div class="wrap" role="tablist">${M.notes ? '<button role="tab" data-t="nt" aria-selected="false">Review</button>' : ''}<button role="tab" data-t="ex" aria-selected="true">Exercises</button><button role="tab" data-t="qz" aria-selected="false">Quiz</button><button role="tab" data-t="fc" aria-selected="false">Flashcards</button></div></div>
 <main><div class="wrap">
 <div class="chips" id="lessons" role="group" aria-label="Choose a lesson"></div>
+${M.notes ? '<section id="nt" hidden><p class="lead">Read the short review first. Then try the exercise and the quiz question of the same lesson.</p>' + M.notes.map(n => `<article class="box note" data-l="${n.l}"><h3>${n.t}</h3>${n.b}</article>`).join('') + '</section>' : ''}
 <section id="ex"><p class="lead">Solve on paper, choose your answer, then press <b>Check</b>. Open a hint only if you're stuck, and the solution last.</p>
 <div class="legend"><details><summary>What do F, A, C and T mean?</summary><ul>
 <li>${badge('F')}<span><b>Fundamental skills.</b> Solve it yourself with pencil and paper.</span></li>
@@ -35,8 +40,8 @@ $('#app').innerHTML = `
 </div></main><footer class="foot">${nav}</footer>`;
 
 /* ---------- lesson choice, shared by the three tabs ---------- */
-let tab = 'ex', cur = 'all';
-const list = {ex: M.ex, qz: M.qz, fc: M.fc};
+let tab = M.notes ? 'nt' : 'ex', cur = 'all';
+const list = {nt: M.notes || [], ex: M.ex, qz: M.qz, fc: M.fc}, ids = M.notes ? ['nt', 'ex', 'qz', 'fc'] : ['ex', 'qz', 'fc'];
 const inLesson = o => cur === 'all' || o.l === cur;
 const lessonDone = id => { const e = M.ex.filter(x => x.l === id && x.p); return e.length && e.every(x => st.ex[x.id]) };
 function chips() {
@@ -46,10 +51,10 @@ function chips() {
 }
 function apply() {
   chips();
-  $$('#exL [data-l], #qzL [data-l]').forEach(n => n.hidden = !(cur === 'all' || n.dataset.l.split(' ').includes(cur)));
-  ['ex','qz','fc'].forEach(id => $('#' + id).hidden = id !== tab);
+  $$('#exL [data-l], #qzL [data-l], #nt [data-l]').forEach(n => n.hidden = !(cur === 'all' || n.dataset.l.split(' ').includes(cur)));
+  ids.forEach(id => $('#' + id).hidden = id !== tab);
   $$('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === tab));
-  if (tab === 'fc') { pos = 0; back = false; card() }
+  if (tab === 'fc') { pos = 0; back = false; card() } else fit();
 }
 $('#lessons').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; cur = b.dataset.l;
   try { history.replaceState(null, '', cur === 'all' ? location.pathname + location.search : '#' + cur) } catch (x) {}
@@ -125,5 +130,6 @@ document.addEventListener('keydown', e => { if (tab !== 'fc') return;
 
 const fromHash = () => { const h = location.hash.slice(1); cur = les(h) ? h : 'all'; apply() };
 window.addEventListener('hashchange', fromHash);
+document.addEventListener('toggle', fit, true); window.addEventListener('resize', fit); window.addEventListener('load', () => { if (window.MathJax && MathJax.startup) MathJax.startup.promise.then(fit) });
 quiz(); stats(); fromHash();
 })();
