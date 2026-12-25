@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 7 Monte Carlo Simulation | EGN 6430 Study Exercise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/study.css">
+</head><body>
+<div id="app"><noscript>Please turn on JavaScript to use this study page.</noscript></div>
+<script>
+const R = String.raw;
+const types = ['Normal', 'Triangular', 'Uniform', 'Deterministic (fixed)'];
+window.MODULE = {
+key: 'aea-study-m7-v1',
+title: 'Module 7: Monte Carlo Simulation',
+intro: 'This is an elective module: you complete Module 7 or Module 8. It is not on the final exam. Watch the lesson video first, then use this page to check your understanding.',
+prev: {text: 'Module 6', href: '../m6/'},
+next: {text: 'Module 8', href: '../m8/'},
+
+lessons: [
+{id: 'intro', short: 'Introduction', full: 'Introduction', group: 'Lesson 1: Monte Carlo simulation for cost estimation'},
+{id: 'prob', short: 'Probability distributions', full: 'Probabilistic estimation', group: 'Lesson 1: Monte Carlo simulation for cost estimation'},
+{id: 'decide', short: 'Decisions', full: 'Application: from simulation to decision', group: 'Lesson 1: Monte Carlo simulation for cost estimation'},
+{id: 'apply', short: 'Apply it', full: 'Your own field', group: 'Apply it'}
+],
+
+ex: [
+{id: 'e-intro', l: 'intro', f: 'F', t: 'A Monte Carlo simulation by hand',
+q: R`You estimate the cost of a concrete slab. The volume is fixed at 500 yd³. The concrete price, the labor cost and the equipment cost are uncertain. The table shows five random samples.<div class="tb"><table><tr><th>Run</th><th>Price [\$/yd³]</th><th>Labor [\$]</th><th>Equipment [\$]</th><th>Total [\$]</th></tr><tr><td>1</td><td>160</td><td>40,000</td><td>20,000</td><td><b>?</b></td></tr><tr><td>2</td><td>150</td><td>46,000</td><td>18,000</td><td>139,000</td></tr><tr><td>3</td><td>170</td><td>44,000</td><td>22,000</td><td>151,000</td></tr><tr><td>4</td><td>165</td><td>52,000</td><td>21,000</td><td>155,500</td></tr><tr><td>5</td><td>155</td><td>38,000</td><td>20,000</td><td>135,500</td></tr></table></div>`,
+p: [{q: '<b>1.</b> What is the total cost in run 1?', o: [R`\$60,160`, R`\$120,000`, R`\$140,000`, R`\$160,000`], a: [2]},
+{q: R`<b>2.</b> The budget is \$145,000. Based on these five runs, what is the probability that the cost stays within the budget?`, o: ['20%', '40%', '60%', '100%'], a: [2]},
+{q: '<b>3.</b> What should you do before you use this probability for a real decision?', o: ['Nothing. Five runs are enough', 'Run thousands of samples, until the result does not change much anymore', 'Delete the most expensive run', 'Use the same sample in all runs'], a: [1]}],
+h: ['Material cost = volume × price. Then add labor and equipment.', R`Count the runs with a total of \$145,000 or less. Divide by the number of runs.`],
+s: R`<ol><li>$500\times160=80{,}000$, so the total is $80{,}000+40{,}000+20{,}000=\$140{,}000$. <b>Answer 1: c.</b></li>
+<li>Runs 1, 2 and 5 are within the budget: $\dfrac35=60\%$. <b>Answer 2: c.</b></li>
+<li>With only five runs, one more run could change the result from 60% to 50% or 67%. With thousands of runs, the result converges. <b>Answer 3: b.</b></li></ol>
+This is all that a Monte Carlo program does: sample, calculate, repeat, count.`},
+
+{id: 'e-prob', l: 'prob', f: 'C', t: 'Choose the distribution',
+q: 'You prepare a cost simulation for a small bridge. Choose the best distribution for each item.',
+p: [{q: R`<b>1.</b> Building permit. The city publishes a fee of \$4,200`, o: types, a: [3]},
+{q: R`<b>2.</b> Steel. The supplier says: "Not below \$1,100 per ton, not above \$1,700, most likely \$1,250"`, o: types, a: [1]},
+{q: R`<b>3.</b> Hourly labor cost. Your records from 60 projects cluster around \$45, with the same spread on both sides`, o: types, a: [0]},
+{q: R`<b>4.</b> Disposal of soil. You only know that it costs between \$8,000 and \$15,000. No value is more likely than another`, o: types, a: [2]}],
+h: ['What do you know about each item: one value, two limits, three values, or a mean and a spread?'],
+s: R`<ol><li>The value is known. There is no uncertainty: <b>deterministic</b>.</li>
+<li>Minimum, most likely and maximum are known: <b>triangular</b>. A scaled beta distribution would also work.</li>
+<li>The data cluster symmetrically around a mean: <b>normal</b>. You can clip it, so that no sample is negative or impossible.</li>
+<li>Only the limits are known, and all values are equally likely: <b>uniform</b>.</li></ol><b>Answers: 1d, 2b, 3a, 4c.</b>`},
+
+{id: 'e-decide', l: 'decide', f: 'T', t: 'How much money should we ask for?',
+q: R`Your estimate for a building is \$2.25 million, with the most likely value for each item. You then run a Monte Carlo simulation with 10,000 samples. The results are:<div class="tb"><table><tr><th>Total cost</th><th>Probability that the cost is not higher</th></tr><tr><td>\$2.10 million</td><td>10%</td></tr><tr><td><b>\$2.25 million</b></td><td><b>35%</b></td></tr><tr><td>\$2.35 million</td><td>50%</td></tr><tr><td>\$2.55 million</td><td>80%</td></tr><tr><td>\$2.75 million</td><td>95%</td></tr></table></div>`,
+p: [{q: R`<b>1.</b> What is the probability that the building costs <i>more</i> than your estimate of \$2.25 million?`, o: ['35%', '50%', '65%', '80%'], a: [2]},
+{q: '<b>2.</b> The owner wants to be 80% sure that the money is enough. How much contingency do you add to your estimate?', o: [R`\$0.10 million`, R`\$0.20 million`, R`\$0.30 million`, R`\$0.50 million`], a: [2]},
+{q: R`<b>3.</b> The tornado chart shows how much each item changes the total cost: steel price ±\$250,000, labor productivity ±\$120,000, permits ±\$5,000. Where do you work first to reduce the risk?`, o: ['Permits, because they are easy to check', 'Steel price, for example with an early fixed-price contract', 'All items equally', 'Nothing, because the risk cannot be reduced'], a: [1]},
+{q: '<b>4. Your judgment.</b> The owner says: "10,000 samples! Then the result must be right." What do you answer?', o: ['Yes. More samples always make the result true', 'Only if we run 100,000 samples', 'Many samples give a stable result, but it is only as good as the distributions that we chose. If these are wrong, the result is wrong too', 'Monte Carlo results cannot be used for decisions'], a: [2]}],
+h: ['The probabilities of "not higher" and "higher" add up to 100%.', 'Contingency = cost at the 80% level − your estimate.', 'The widest bar in a tornado chart has the largest influence.'],
+s: R`<ol><li>$100\%-35\%=65\%$. <b>Answer 1: c.</b> An estimate made of the most likely values is often too low in total, because costs can go up much more than they can go down.</li>
+<li>$2.55-2.25=\$0.30$ million. <b>Answer 2: c.</b></li>
+<li><b>Answer 3: b.</b> The steel price has the widest bar. Checking the permits carefully would change almost nothing.</li>
+<li><b>Answer 4: c.</b> The number of samples reduces only the random error of the simulation. The inputs, and the links between them, are your engineering judgment. Ask where each distribution came from.</li></ol>`},
+
+{id: 'e-apply', l: 'apply', f: 'A', t: 'Simulate a decision of your own', m: 'optional, not scored',
+q: R`Choose an estimate that you know well: a job at work, a trip, a home repair, your travel time to campus. In three or four sentences:<ol><li>List two or three uncertain items. Give each one a distribution, and say what it is based on: your own records, a price that you looked up, or your experience.</li><li>Simulate at least 500 runs in Excel. For a uniform value between 10 and 20 use <b>=10+RAND()*10</b>. For a normal value with mean 45 and standard deviation 5 use <b>=NORM.INV(RAND(),45,5)</b>.</li><li>What is the probability that your limit is exceeded? What would you do about it?</li></ol>Open the example closest to your field if you need an idea.`,
+more: [['Example: construction management', R`Three tasks follow each other: excavation 4 to 8 days, foundation 6 to 10 days, framing 10 to 18 days, all uniform.<ul><li>The averages are 6, 8 and 14 days: 28 days in total.</li><li>If you promise 28 days, you will be late in about half of the runs. Which number of days would you promise to be safe 90% of the time? Simulate it.</li><li>Are the tasks independent? If it rains, all three can be late together.</li></ul>`],
+['Example: environmental engineering', R`Risk from a contaminant depends on the concentration (lognormal), the water intake per day (normal) and the body weight (normal).<ul><li>A worst-case calculation takes the highest value of everything. This person may not exist.</li><li>A Monte Carlo simulation shows what fraction of the people is above the limit.</li></ul>`],
+['Example: water resources', R`A pond must store the runoff of a storm: $V=C\,P\,A$, with runoff coefficient $C$ between 0.4 and 0.7, rainfall $P$ between 80 and 160 mm, and a fixed area $A=10^{5}$ m².<ul><li>The smallest volume is 3200 m³ and the largest is 11,200 m³.</li><li>Which size would you build? Simulate it, then think about the cost of being too small.</li></ul>`]]}
+],
+
+qz: [
+{id: 'q-intro', l: 'intro', f: 'C', c: 'Monte Carlo simulation', q: 'What is the main idea of Monte Carlo simulation?', o: ['To find one exact answer', 'To repeat a calculation many times with random inputs and study the distribution of the results', 'To fit a line through data', 'To remove all uncertainty from a project'], a: 1, h: 'The name comes from a casino.', e: 'You get a range of results with probabilities, not a single number.'},
+{id: 'q-prob', l: 'prob', f: 'C', c: 'Triangular distribution', q: 'Which three values define a triangular distribution?', o: ['Mean, variance and skewness', 'First, second and third sample', 'Low, average and high probability', 'Minimum, most likely and maximum'], a: 3, h: 'Think of the three corners.', e: 'It is useful when an expert can give a range and a most likely value, but there are few data.'},
+{id: 'q-decide', l: 'decide', f: 'C', c: 'Tornado chart', q: 'What does a tornado chart show?', o: ['Which inputs have the largest influence on the result', 'The probability of a storm', 'The total cost of each run', 'The number of samples that you need'], a: 0, h: 'The widest bar is at the top.', e: 'It is a sensitivity analysis. It tells you which uncertainties are worth your time.'}
+],
+
+fc: [
+{l: 'intro', t: 'Monte Carlo simulation', d: 'Repeat a calculation many times with random inputs. The results form a probability distribution.'},
+{l: 'intro', t: 'The 6 steps of Monte Carlo cost estimation', d: '1. Identify the key cost drivers<br>2. Define the uncertainty of each input<br>3. Generate random samples<br>4. Calculate the total cost<br>5. Analyze the distribution<br>6. Inform the decision'},
+{l: 'intro', t: 'Convergence', d: 'With more samples, the result becomes stable and changes less and less.'},
+{l: 'intro', t: 'Baseline estimate', d: 'One value for each input, usually the most likely one, gives one total. It does not show the risk.'},
+{l: 'prob', t: 'Normal distribution', d: 'Symmetric bell shape, defined by mean and standard deviation. About 68% of the values are within 1 standard deviation, 95% within 2.'},
+{l: 'prob', t: 'Triangular distribution', d: 'Defined by minimum, most likely and maximum.<br>Mean = (min + mode + max) ÷ 3'},
+{l: 'prob', t: 'Uniform distribution', d: 'All values between a minimum and a maximum are equally likely.'},
+{l: 'prob', t: 'Beta distribution, scaled', d: 'Has a minimum and a maximum, and can lean to one side. Useful for prices.'},
+{l: 'prob', t: 'Lognormal distribution', d: 'Always positive, with a long tail to the right. Example: repair costs that are usually small but sometimes very high.'},
+{l: 'prob', t: 'Exponential distribution', d: 'Time between events that occur at a constant average rate. Example: equipment failures.'},
+{l: 'prob', t: 'Deterministic input', d: 'A fixed value without uncertainty, such as a published permit fee.'},
+{l: 'decide', t: 'Cumulative probability', d: 'The probability that the result is not higher than a given value.'},
+{l: 'decide', t: 'Contingency', d: 'Extra money above the estimate to reach the level of confidence that you want.<br>Example: cost at 80% − estimate'},
+{l: 'decide', t: '95% credible interval', d: 'The range that contains the middle 95% of the simulated results.'},
+{l: 'decide', t: 'Tornado chart', d: 'A sensitivity chart. The widest bar is the input with the largest influence on the result.'},
+{l: 'decide', t: 'Limit of Monte Carlo simulation', d: 'The result is only as good as the input distributions. More samples do not fix wrong inputs.'}
+]};
+window.MathJax = {tex: {inlineMath: [['$', '$']], processEscapes: true}, svg: {fontCache: 'global'}};
+</script>
+<script src="../assets/study.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
+</body></html>
