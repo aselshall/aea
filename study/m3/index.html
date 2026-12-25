@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 3 Integral Calculus | EGN 6430 Study Exercise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/study.css">
+</head><body>
+<div id="app"><noscript>Please turn on JavaScript to use this study page.</noscript></div>
+<script>
+const R = String.raw;
+window.MODULE = {
+key: 'aea-study-m3-v1',
+title: 'Module 3: Integral Calculus',
+intro: 'Watch the lesson video first and solve its exercise and practice problems. Then use this page to get ready for the homework and the final exam. Choose one lesson, or see them all.',
+prev: {text: 'Module 2', href: '../m2/'},
+next: {text: 'Module 4', href: '../m4/'},
+
+lessons: [
+{id: 'average', short: 'Definite integrals', full: 'Integration rules: definite integrals', group: 'Lesson 1: Fundamentals of integrals'},
+{id: 'common', short: 'Common functions', full: 'Integration rules: commonly used functions', group: 'Lesson 1: Fundamentals of integrals'},
+{id: 'ops', short: 'Integration operations', full: 'Elementary integration operations', group: 'Lesson 1: Fundamentals of integrals'},
+{id: 'higher', short: 'Double and triple', full: 'Higher order integration', group: 'Lesson 1: Fundamentals of integrals'},
+{id: 'moments', short: 'Moments', full: 'Engineering applications: moments of a distribution', group: 'Lesson 1: Fundamentals of integrals'},
+{id: 'series', short: 'Infinite series', full: 'Infinite series solutions', group: 'Lesson 2: Integral functions'},
+{id: 'apply', short: 'Apply it', full: 'Your own field', group: 'Apply it'}
+],
+
+ex: [
+{id: 'e-average', l: 'average', f: 'F', t: 'Average value of a function', m: 'prepares you for Homework 7 and the final exam',
+p: [{q: R`For the function $f(x)=6x^{2}-2x+3$, find the average function value in the interval $[1,\,4]$.`, o: ['40', '49', '91', '120'], a: [0]}],
+h: [R`Average value $=\dfrac{1}{b-a}\displaystyle\int_a^b f(x)\,dx$`, R`The integral is $2x^{3}-x^{2}+3x$. Calculate it at $x=4$, then at $x=1$, and subtract.`],
+s: R`<ol><li><b>Integrate:</b> $\displaystyle\int(6x^{2}-2x+3)\,dx=2x^{3}-x^{2}+3x$</li>
+<li><b>At $x=4$:</b> $2(64)-16+12=124$</li>
+<li><b>At $x=1$:</b> $2-1+3=4$</li>
+<li><b>Subtract:</b> $124-4=120$. This is the area under the curve.</li>
+<li><b>Divide by the length of the interval:</b> $\dfrac{120}{4-1}=40$</li></ol><b>Answer: a.</b>
+<div class="slip"><b>Watch out:</b> 120 is the area, not the average. Option (c) is only the function value at $x=4$. Option (b) is the average of the two end values, $\frac{7+91}{2}=49$, but the function is curved, so you must use all the values between the ends.</div>`},
+
+{id: 'e-common', l: 'common', f: 'F', t: 'True or false: integrals of common functions', m: 'prepares you for Homework 7',
+p: [{q: R`Which of these integrals are <b>true</b>? ($C$ is the integration constant.)`,
+o: [R`$\displaystyle\int 6x^{2}\,dx=2x^{3}+C$`, R`$\displaystyle\int\dfrac{1}{5x}\,dx=5\ln|x|+C$`, R`$\displaystyle\int 4^{3x}\,dx=\dfrac{4^{3x}}{3\ln 4}+C$`, R`$\displaystyle\int\sin 6x\,dx=\dfrac16\cos 6x+C$`, R`$\displaystyle\int x\,e^{4x}\,dx=\dfrac{e^{4x}(4x-1)}{16}+C$`], a: [0, 2, 4]}],
+h: ['You can always check an integral: differentiate the answer. Do you get the original function?', R`For (c) use $\displaystyle\int k^{ax}dx=\dfrac{k^{ax}}{a\ln k}+C$. For (e) use $\displaystyle\int x e^{kx}dx=\dfrac{e^{kx}(kx-1)}{k^{2}}+C$.`],
+s: R`<ul><li><b>(a) True.</b> $\dfrac{d}{dx}2x^{3}=6x^{2}$</li>
+<li><b>(b) False.</b> $\dfrac{1}{5x}=\dfrac15\cdot\dfrac1x$, so the integral is $\dfrac15\ln|x|+C$.</li>
+<li><b>(c) True.</b> Here $k=4$ and $a=3$.</li>
+<li><b>(d) False.</b> $\dfrac{d}{dx}\cos6x=-6\sin6x$, so the integral is $-\dfrac16\cos6x+C$.</li>
+<li><b>(e) True.</b> Here $k=4$ and $k^{2}=16$.</li></ul><b>Answer: a, c and e.</b>
+<div class="slip"><b>Watch out for the sign:</b> the derivative of $\cos$ is $-\sin$, and the integral of $\sin$ is $-\cos$.</div>`},
+
+{id: 'e-ops', l: 'ops', f: 'F', t: 'Choose the right operation', m: 'prepares you for Homework 7 and the final exam',
+p: [{q: R`<b>1.</b> Find $I=\displaystyle\int\dfrac{3x}{x^{2}+5}\,dx$`, o: [R`$3\ln(x^{2}+5)+C$`, R`$x\ln(x^{2}+5)+C$`, R`$\dfrac32\ln(x^{2}+5)+C$`, R`$\dfrac23\ln(x^{2}+5)+C$`], a: [2]},
+{q: R`<b>2.</b> Find $I=\displaystyle\int x\cos x\,dx$`, o: [R`$\dfrac{x^{2}}{2}\sin x+C$`, R`$x\sin x+\cos x+C$`, R`$x\sin x-\cos x+C$`, R`$-x\sin x+C$`], a: [1]}],
+h: [R`Question 1: is the top almost the derivative of the bottom? $\dfrac{d}{dx}(x^{2}+5)=2x$. Which constant do you need in front?`, R`Then use $\displaystyle\int\dfrac{f'(x)}{f(x)}dx=\ln|f(x)|+C$.`, R`Question 2 is a product of two functions, so use integration by parts: $\displaystyle\int u\,dv=uv-\int v\,du$. The LIATE guideline says that the algebraic function, $x$, is $u$.`],
+s: R`<p><b>1. Integration by recognition</b></p><ol><li>The bottom is $f(x)=x^{2}+5$, and its derivative is $f'(x)=2x$.</li>
+<li>We have $3x$, not $2x$. Write $3x=\dfrac32(2x)$ and move the constant outside:</li></ol>
+<div class="eq">$\displaystyle\int\dfrac{3x}{x^{2}+5}dx=\dfrac32\int\dfrac{2x}{x^{2}+5}dx=\dfrac32\ln(x^{2}+5)+C$</div>
+<b>Answer 1: c.</b> Check: $\dfrac{d}{dx}\left[\dfrac32\ln(x^{2}+5)\right]=\dfrac32\cdot\dfrac{2x}{x^{2}+5}=\dfrac{3x}{x^{2}+5}$ ✓
+<p><b>2. Integration by parts</b></p><ol><li>$u=x$, so $du=dx$</li><li>$dv=\cos x\,dx$, so $v=\sin x$</li><li>$\displaystyle\int x\cos x\,dx=x\sin x-\int\sin x\,dx=x\sin x+\cos x+C$</li></ol><b>Answer 2: b.</b>
+<div class="slip"><b>Watch out:</b> always check your constant by differentiating the answer. In question 1, differentiating (a) gives $\dfrac{6x}{x^{2}+5}$, twice too large. This check takes ten seconds.</div>`},
+
+{id: 'e-higher', l: 'higher', f: 'F', t: 'Double and triple integrals', m: 'prepares you for Homework 7 and the final exam',
+p: [{q: R`<b>1. Double integral.</b> A steel plate covers $0\le x\le2$ and $0\le y\le4$. Its density is $\rho(x,y)=3+x+2y$. What is its total mass?<div class="eq">$M=\displaystyle\int_0^4\!\!\int_0^2(3+x+2y)\,dx\,dy$</div>`, o: ['24', '32', '64', '72'], a: [2]},
+{q: R`<b>2. Triple integral.</b> Find the volume of a half sphere with radius $r=3$, given by the integral below.<div class="eq">$V=\displaystyle\int_0^{2\pi}\!\!\int_0^{\pi/2}\!\!\int_0^{3}r^{2}\sin\phi\,dr\,d\phi\,d\theta$</div>`, o: [R`$(9)(1)(2\pi)\approx57$`, R`$(9)(2)(2\pi)\approx113$`, R`$(9)(1)(\pi)\approx28$`, R`$(27)(1)(2\pi)\approx170$`], a: [0]}],
+h: [R`Start with the inner integral and work outward. In question 1, integrate over $x$ first and treat $y$ as a constant.`, R`In question 2 the limits are all constants, so you can split it into three separate integrals and multiply the results:<div class="eq">$\displaystyle\int_0^3 r^{2}dr\ \times\int_0^{\pi/2}\!\sin\phi\,d\phi\ \times\int_0^{2\pi}\!d\theta$</div>`, R`$\displaystyle\int\sin\phi\,d\phi=-\cos\phi$, with $\cos0=1$ and $\cos\dfrac{\pi}{2}=0$. Set your calculator to radians.`],
+s: R`<p><b>1. Double integral</b></p><ol><li><b>Inner integral, over $x$:</b> $\left[3x+\dfrac{x^{2}}{2}+2yx\right]_0^2=6+2+4y=8+4y$</li>
+<li><b>Outer integral, over $y$:</b> $\displaystyle\int_0^4(8+4y)\,dy=\left[8y+2y^{2}\right]_0^4=32+32=64$</li></ol><b>Answer 1: c.</b>
+<p><b>2. Triple integral</b></p><ol><li><b>Over $r$:</b> $\left[\dfrac{r^{3}}{3}\right]_0^3=\dfrac{27}{3}=9$</li>
+<li><b>Over $\phi$:</b> $\left[-\cos\phi\right]_0^{\pi/2}=-\cos\dfrac{\pi}{2}-(-\cos0)=0+1=1$</li>
+<li><b>Over $\theta$:</b> $\left[\theta\right]_0^{2\pi}=2\pi$</li>
+<li><b>Multiply:</b> $V=(9)(1)(2\pi)=18\pi\approx57$</li></ol><b>Answer 2: a.</b> Check with the formula for half a sphere: $\dfrac12\cdot\dfrac43\pi(3)^{3}=18\pi$ ✓
+<div class="slip"><b>Watch out:</b> the result over $\phi$ depends on the limits. From 0 to $\pi/2$ (half sphere) it is 1. From 0 to $\pi$ (full sphere) it is 2: $-\cos\pi+\cos0=1+1=2$.</div>`},
+
+{id: 'e-moments', l: 'moments', f: 'C', t: 'What do the moments tell you?',
+p: [{q: 'You test the strength of many concrete samples from two suppliers, A and B. Both have the same mean strength. The variance of B is much larger than the variance of A. Which statements are correct?', o: ['The first moment is the same for A and B', 'The strength of B is spread more widely around the mean', 'The second central moment is the same for A and B', 'If the distribution of B has a long tail on the low side, its skewness is negative'], a: [0, 1, 3]}],
+h: ['First moment: mean. Second central moment: variance. Third: skewness. Fourth: kurtosis.', 'Skewness tells you on which side the long tail is.'],
+s: R`<ul><li><b>(a) Correct.</b> The first moment is the mean, and the means are equal.</li>
+<li><b>(b) Correct.</b> A larger variance means a wider spread.</li>
+<li><b>(c) Wrong.</b> The second central moment <i>is</i> the variance, and it is different.</li>
+<li><b>(d) Correct.</b> A long tail on the low side gives negative skewness.</li></ul><b>Answer: a, b and d.</b> The mean alone would not show the risk: supplier B has more weak samples. Each moment is an integral, for example $\mu=\displaystyle\int x\,f(x)\,dx$ for a probability density $f(x)$.`},
+
+{id: 'e-series', l: 'series', f: 'F', t: 'Drawdown near a pumping well', m: 'prepares you for Homework 8',
+q: R`A well is pumped at $Q=2000$ m³/day. The aquifer has transmissivity $T=400$ m²/day and storativity $S=2.0\times10^{-4}$. Find the drawdown $s$ at a distance $r=500$ m from the well after $t=10$ days.<div class="eq">$s=\dfrac{Q}{4\pi T}E_I(u),\qquad u=\dfrac{r^{2}S}{4Tt}$</div><div class="eq">$E_I(u)=-0.5772-\ln(u)+u-\dfrac{u^{2}}{2\times2!}+\dots$</div>`,
+p: [{q: R`<b>1.</b> What is $u$?`, o: [R`$6.3\times10^{-6}$`, R`$3.1\times10^{-3}$`, R`$3.1\times10^{-2}$`, '320'], a: [1]},
+{q: '<b>2.</b> What is the drawdown? Use the four terms above.', o: ['0.8 m', '2.1 m', '5.2 m', '26 m'], a: [1]},
+{q: '<b>3.</b> What type of solution is this?', o: ['An analytical solution in closed form', 'A numerical solution with the trapezoidal rule', 'An analytical solution with an infinite series', 'A solution from laboratory measurements'], a: [2]}],
+h: [R`Keep the units consistent: $r$ in m, $T$ in m²/day and $t$ in days. Remember to square $r$.`, R`Use the natural logarithm, $\ln$, not $\log_{10}$. Since $u<1$, $\ln(u)$ is negative, so $-\ln(u)$ is positive.`],
+s: R`<ol><li>$u=\dfrac{(500)^{2}(2.0\times10^{-4})}{4(400)(10)}=\dfrac{50}{16000}=0.003125$. <b>Answer 1: b.</b></li>
+<li>$E_I(u)=-0.5772-\ln(0.003125)+0.003125-\dfrac{(0.003125)^{2}}{4}$<br>$=-0.5772+5.7683+0.0031-0.0000=5.194$</li>
+<li>$s=\dfrac{2000}{4\pi(400)}(5.194)=(0.3979)(5.194)=2.07$ m. <b>Answer 2: b.</b></li>
+<li>The integral $\displaystyle\int_u^{\infty}\dfrac{e^{-\xi}}{\xi}d\xi$ has no closed form, so it is written as an infinite series. The solution is still analytical. <b>Answer 3: c.</b></li></ol>
+Option (a) in question 2 comes from using $\log_{10}$. Option (c) is $E_I(u)$, before you multiply by $\dfrac{Q}{4\pi T}$. When $u$ is small, the first two terms give almost the whole answer.`},
+
+{id: 'e-apply', l: 'apply', f: 'A', t: 'Add up something real', m: 'optional, not scored',
+q: R`Find something in your work, research or daily life that adds up over time or space: water use, traffic, soil volume, working hours, electricity. In three or four sentences:<ol><li>Write the rate or the density, with its units. Use a value that you measured, read or estimated yourself, and say where it comes from.</li><li>Integrate it over an interval that you choose. What are the units of the result?</li><li>Check the result with a rough estimate. Is it reasonable?</li></ol>Open the example closest to your field if you need an idea.`,
+more: [['Example: construction management', R`A road cut has cross-sectional area $A(x)=12+0.1x$ [m²] at distance $x$ [m] along the road. The earthwork volume for the first 100 m is<div class="eq">$V=\displaystyle\int_0^{100}(12+0.1x)\,dx=1200+500=1700$ m³</div><ul><li>Units: m² × m = m³.</li><li>Rough check: the areas at the ends are 12 and 22 m². The average, 17 m², times 100 m is 1700 m³ ✓ This is the average end area method, and it is exact here because $A(x)$ is a straight line.</li><li>How many truck trips is that? Decide on a truck size and allow for the soil to expand when you dig it.</li></ul>`],
+['Example: environmental engineering', R`The concentration of a pollutant at a monitor is $c(t)=80\,e^{-0.1t}$ [µg/m³], with $t$ in hours. The average over the first 24 hours is<div class="eq">$\bar c=\dfrac{1}{24}\displaystyle\int_0^{24}80\,e^{-0.1t}\,dt=\dfrac{800}{24}\left(1-e^{-2.4}\right)=30.3$ µg/m³</div><ul><li>The average is much lower than the peak of 80. Air quality rules often use averages over a fixed time for this reason.</li></ul>`],
+['Example: water resources', R`During a storm, the flow in a creek is $Q(t)=6t-t^{2}$ [m³/s], from $t=0$ to 6 hours. The runoff volume is the area under the hydrograph:<div class="eq">$\displaystyle\int_0^6(6t-t^{2})\,dt=\left[3t^{2}-\dfrac{t^{3}}{3}\right]_0^6=36$ (m³/s)·h</div><ul><li>Convert the units: $36\times3600=129{,}600$ m³. One hour is 3600 seconds.</li><li>The mixed units are the most common mistake in this calculation.</li></ul>`]]}
+],
+
+qz: [
+{id: 'q-average', l: 'average', f: 'F', c: 'Average value of a function', q: R`$\displaystyle\int_0^5 f(x)\,dx=30$. What is the average value of $f$ on $[0,5]$?`, o: ['5', '6', '30', '150'], a: 1, h: 'Divide by the length of the interval.', e: R`$\dfrac{1}{5-0}(30)=6$.`},
+{id: 'q-common', l: 'common', f: 'F', c: R`Integral of $\frac1x$`, q: R`What is $\displaystyle\int\dfrac{4}{x}\,dx$?`, o: [R`$-\dfrac{4}{x^{2}}+C$`, R`$\ln|4x|+4+C$`, R`$4x^{0}+C$`, R`$4\ln|x|+C$`], a: 3, h: R`The power rule does not work for $x^{-1}$.`, e: R`The constant 4 stays outside: $4\displaystyle\int\dfrac1x dx=4\ln|x|+C$.`},
+{id: 'q-ops', l: 'ops', f: 'C', c: 'Integration by parts', q: R`Which method fits $\displaystyle\int x^{2}e^{x}\,dx$ best?`, o: ['Integration by parts, twice', R`Recognition of $\dfrac{f'(x)}{f(x)}$`, 'Long division', 'The power rule only'], a: 0, h: 'It is a product of an algebraic and an exponential function.', e: R`With $u=x^{2}$, the first step leaves $\displaystyle\int2xe^{x}dx$. The second step removes the last $x$. The result is $e^{x}(x^{2}-2x+2)+C$.`},
+{id: 'q-higher', l: 'higher', f: 'F', c: 'Order of integration', q: R`What is $\displaystyle\int_0^{1}\!\!\int_0^{2}xy\,dx\,dy$?`, o: ['0.5', '1', '2', '4'], a: 1, h: R`Inner first: $\displaystyle\int_0^2 xy\,dx=y\left[\dfrac{x^{2}}{2}\right]_0^2$.`, e: R`The inner integral is $2y$. The outer integral is $\displaystyle\int_0^1 2y\,dy=1$.`},
+{id: 'q-moments', l: 'moments', f: 'C', c: 'Second central moment', q: 'Which moment measures how far the values are spread around the mean?', o: ['First', 'Second central', 'Third central', 'Fourth central'], a: 1, h: 'It is also called the variance.', e: 'First: mean. Second: variance. Third: skewness. Fourth: kurtosis.'},
+{id: 'q-series', l: 'series', f: 'C', c: 'Infinite series solution', q: 'Why do we use an infinite series for the drawdown equation?', o: ['Because the data have errors', 'Because the aquifer is infinite', 'Because the integral has no closed form solution', 'Because a series is always more exact than a closed form'], a: 2, h: R`Can you find a simple function whose derivative is $\dfrac{e^{-\xi}}{\xi}$?`, e: 'No elementary function has this derivative, so we write the integral as a series and keep as many terms as we need.'}
+],
+
+fc: [
+{l: 'average', t: 'Integration', d: R`The inverse operation of differentiation. It gives the total, or the area under the curve.`},
+{l: 'average', t: 'Indefinite and definite integral', d: R`Indefinite: no limits. The result is a function plus $C$.<br>Definite: limits $a$ and $b$. The result is a number.`},
+{l: 'average', t: R`Integration constant $C$`, d: R`Every indefinite integral has one, because the derivative of a constant is zero. You can find it if you know one value of the function, such as $f(2)=4$.`},
+{l: 'average', t: 'Average value of a function', d: R`$\dfrac{1}{b-a}\displaystyle\int_a^b f(x)\,dx$`},
+{l: 'average', t: 'Area between two curves', d: R`$\displaystyle\int_a^b\left(f_1(x)-f_2(x)\right)dx$<br>upper curve minus lower curve`},
+{l: 'common', t: 'Power rule for integrals', d: R`$\displaystyle\int x^{n}dx=\dfrac{x^{n+1}}{n+1}+C$, for $n\ne-1$`},
+{l: 'common', t: R`Integral of $\frac1x$`, d: R`$\displaystyle\int\dfrac1x\,dx=\ln|x|+C$`},
+{l: 'common', t: R`Integral of $k^{ax}$`, d: R`$\dfrac{k^{ax}}{a\ln k}+C$<br>For $k=e$: $\ \dfrac{e^{ax}}{a}+C$`},
+{l: 'common', t: R`Integrals of $\sin ax$ and $\cos ax$`, d: R`$\displaystyle\int\sin ax\,dx=-\dfrac1a\cos ax+C$<br>$\displaystyle\int\cos ax\,dx=\dfrac1a\sin ax+C$`},
+{l: 'common', t: R`Integral of $\ln ax$`, d: R`$x(\ln ax-1)+C$`},
+{l: 'common', t: 'How to check an integral', d: 'Differentiate your answer. You must get the original function back.'},
+{l: 'ops', t: 'Integration by recognition', d: R`$\displaystyle\int\dfrac{f'(x)}{f(x)}dx=\ln|f(x)|+C$<br>Use it when the top is the derivative of the bottom. Fix a missing constant outside the integral.`},
+{l: 'ops', t: 'Integration by parts', d: R`$\displaystyle\int u\,dv=uv-\int v\,du$<br>For a product of two functions`},
+{l: 'ops', t: 'LIATE', d: R`How to choose $u$, in this order: Logarithmic, Inverse trigonometric, Algebraic, Trigonometric, Exponential.`},
+{l: 'ops', t: 'Separation of terms', d: R`Integrate a sum term by term. If the degree on top is not smaller than below, divide first:<br>$\dfrac{4x+5}{2x-1}=2+\dfrac{7}{2x-1}$`},
+{l: 'higher', t: 'Order of integration', d: 'Start with the inner integral and work outward. Treat the other variables as constants.'},
+{l: 'higher', t: 'Volume element in cylindrical coordinates', d: R`$dV=r\,dr\,d\theta\,dz$<br>Do not forget the $r$.`},
+{l: 'higher', t: 'Volume element in spherical coordinates', d: R`$dV=r^{2}\sin\phi\,dr\,d\phi\,d\theta$<br>Full sphere: $\phi$ from 0 to $\pi$, $\theta$ from 0 to $2\pi$`},
+{l: 'higher', t: R`$\displaystyle\int_0^{\pi}\sin\phi\,d\phi$`, d: R`$[-\cos\phi]_0^{\pi}=1+1=2$`},
+{l: 'higher', t: 'Mass from density', d: R`$M=\displaystyle\iint\rho(x,y)\,dx\,dy$`},
+{l: 'moments', t: 'First moment', d: 'The mean, or expected value'},
+{l: 'moments', t: 'Second central moment', d: 'The variance: how widely the values spread around the mean'},
+{l: 'moments', t: 'Third and fourth central moments', d: 'Third: skewness, the asymmetry.<br>Fourth: kurtosis, how heavy the tails are.'},
+{l: 'series', t: 'Infinite series solution', d: 'An analytical solution written as a sum of infinitely many terms, used when the integral has no closed form.'},
+{l: 'series', t: R`Exponential integral $E_I(u)$, or well function $W(u)$`, d: R`$-0.5772-\ln u+u-\dfrac{u^{2}}{2\times2!}+\dfrac{u^{3}}{3\times3!}-\dots$`},
+{l: 'series', t: 'Theis solution for drawdown', d: R`$s=\dfrac{Q}{4\pi T}W(u),\quad u=\dfrac{r^{2}S}{4Tt}$`},
+{l: 'series', t: 'Symbols in the Theis solution', d: R`$s$ drawdown, $Q$ pumping rate, $T$ transmissivity, $S$ storativity, $r$ distance from the well, $t$ time since pumping started`}
+]};
+window.MathJax = {tex: {inlineMath: [['$', '$']], processEscapes: true}, svg: {fontCache: 'global'}};
+</script>
+<script src="../assets/study.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
+</body></html>
