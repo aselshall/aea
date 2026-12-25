@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practice Exam | EGN 6430 Study Exercise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/study.css">
+<style>
+.tabs .bar{display:flex;gap:8px 18px;align-items:center;padding:8px 0}.mnav{justify-content:flex-start}
+.time{font:800 22px Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums}.time.low{color:var(--bad)}
+.nums{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+.nums a{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;background:var(--card)}
+.nums a.on{background:var(--bp);color:var(--onbp);border-color:var(--bp)}
+.nums a.r{color:var(--ok)}.nums a.w{color:var(--bad)}
+.box{scroll-margin-top:120px}
+.tf{display:grid;gap:8px;margin:8px 0}.tf>div{display:flex;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+.tf .st{flex:1}.tf label{display:inline-flex;align-items:center;gap:6px;min-height:40px;cursor:pointer;font-weight:600;font-size:15px}.tf input{width:20px;height:20px;accent-color:var(--bp)}
+.res{width:100%;border-collapse:collapse}.res td{padding:8px 6px;border-top:1px solid var(--line);vertical-align:middle}.res td:last-child{white-space:nowrap;text-align:right}.res .g{width:34%}.res .g div{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}.res .g i{display:block;height:100%;background:var(--bp)}
+.big{font:800 40px Archivo,system-ui,sans-serif;color:var(--bp)}
+.start ul{padding-left:1.2em}.start li{margin:6px 0}.start label{display:flex;gap:10px;align-items:center;margin:12px 0;min-height:44px}.start input{width:20px;height:20px;accent-color:var(--bp)}
+.rev a,.res a{color:var(--bp);font-weight:600}
+@media(max-width:600px){.tabs .bar{flex-wrap:wrap}.time{flex:1}.nums{order:3;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.nums a{flex:none}.box{scroll-margin-top:130px}.res .g{width:22%}.tf>div{flex-wrap:wrap}.tf .st{flex:1 1 100%}.nums a{width:29px;height:29px;font-size:13px}}
+</style>
+</head><body>
+<header class="top"><div class="wrap"><nav class="mnav" aria-label="Modules"><a href="../m6/">← Module 6</a><a href="../">☰ All modules</a></nav><h1>Practice Exam</h1><p>Same format as the final exam, with different questions. Solve it on paper, with a timer and without help. Then see which modules you need to review.</p></div></header>
+<div class="tabs" id="bar" hidden><div class="wrap bar"><span class="time" id="time" role="timer" aria-label="Time left"></span><div class="nums" id="nums"></div><button class="btn pri" id="send">Submit</button></div></div>
+<main><div class="wrap" id="app"><noscript>Please turn on JavaScript to use this page.</noscript></div></main>
+<footer class="foot"><nav class="mnav" aria-label="Modules"><a href="../m6/">← Module 6</a><a href="../">☰ All modules</a></nav></footer>
+<script>
+const R = String.raw;
+const MOD = {1: 'Dimensional analysis', 2: 'Differential calculus', 3: 'Integral calculus', 4: 'Differential equations', 5: 'Computer simulation and modeling', 6: 'Linear algebra'};
+/* m module, l lesson to review, n lesson name, k in the short version, o options, a answer (index, or true/false list) */
+const Q = [
+{m: 1, l: 'units', n: 'Dimensions and units', q: 'Which of these quantities is dimensionless?', o: ['Specific weight', 'Specific gravity', 'Kinematic viscosity', 'Hydraulic conductivity'], a: 1,
+s: R`Specific gravity is a ratio of two densities, so the units cancel. The dimensions of the others are $ML^{-2}T^{-2}$, $L^{2}T^{-1}$ and $LT^{-1}$. <b>Answer: b.</b>`},
+{m: 1, l: 'units', n: 'Dimensions and units', q: R`The heat that flows through a wall is $q=k\,\dfrac{\Delta\theta}{\Delta x}$, with heat flux $q$ [W/m²], temperature difference $\Delta\theta$ [K] and wall thickness $\Delta x$ [m]. Use dimensional analysis to study the thermal conductivity $k$. True or false?`,
+tf: [R`$k$ is dimensionless`, R`Units of $k$: $\dfrac{W}{m\cdot K}$`, R`Units of $k$: $\dfrac{kg\cdot m}{s^{3}\cdot K}$`, R`Dimensions of $k$: $MLT^{-3}\Theta^{-1}$`, R`$\left(\dfrac{W}{m\cdot K}\right)\div\left(\dfrac{kW}{m\cdot K}\right)=1000$`], a: [false, true, true, true, false],
+s: R`<ol><li>$k=\dfrac{q\,\Delta x}{\Delta\theta}$, so the units are $\dfrac{W}{m^{2}}\cdot\dfrac{m}{K}=\dfrac{W}{m\cdot K}$.</li><li>A watt is J/s $=kg\cdot m^{2}/s^{3}$. Then $\dfrac{kg\cdot m^{2}}{s^{3}\cdot m\cdot K}=\dfrac{kg\cdot m}{s^{3}\cdot K}$.</li><li>Replace the units by dimensions: $MLT^{-3}\Theta^{-1}$.</li><li>1 kW = 1000 W, so the last ratio is $\dfrac{1}{1000}$.</li></ol><b>Answer: F, T, T, T, F.</b>`},
+{m: 1, k: 1, l: 'homogeneity', n: 'Homogeneity', q: R`Given the equation below with pressure $P$, density $\rho$, velocity $v$, acceleration due to gravity $g$ and distance $z$. True or false?<div class="eq">$\dfrac{P}{\rho}+\dfrac{v^{2}}{2}+g z=constant$</div>`,
+tf: ['The constant is dimensionless', 'The equation is dimensionally homogeneous', R`The dimensions of the constant are $[L^{2}T^{-2}]$`, 'The units of the constant are [J/kg]', 'The units of the constant are [m]'], a: [false, true, true, true, false],
+s: R`<ol><li>$\dfrac P\rho\to\dfrac{ML^{-1}T^{-2}}{ML^{-3}}=L^{2}T^{-2}$</li><li>$\dfrac{v^{2}}{2}\to L^{2}T^{-2}$ and $gz\to(LT^{-2})(L)=L^{2}T^{-2}$</li><li>All terms match, so the equation is homogeneous and the constant is $L^{2}T^{-2}$.</li><li>$\dfrac{J}{kg}=\dfrac{kg\cdot m^{2}/s^{2}}{kg}=\dfrac{m^{2}}{s^{2}}$: energy per unit mass.</li></ol><b>Answer: F, T, T, T, F.</b>`},
+{m: 2, k: 1, l: 'rules', n: 'Derivative rules', q: 'True or false?',
+tf: [R`$\dfrac{d}{dx}\,7x^{2}=14x$`, R`$\dfrac{d}{dx}\left(x^{3}-5x+2\right)=3x^{2}-5$`, R`$\dfrac{d}{dx}\left(2x^{2}+3\right)^{4}=4\left(2x^{2}+3\right)^{3}$`, R`$\dfrac{d}{dx}\,x^{2}(x+1)^{2}=4x^{3}+6x^{2}+2x$`, R`$\dfrac{d}{dx}\ln5=\dfrac15$`], a: [true, true, false, true, false],
+s: R`<ul><li>Third: the chain rule needs the inside derivative $4x$. The result is $16x(2x^{2}+3)^{3}$.</li><li>Fourth: expand first. $x^{2}(x^{2}+2x+1)=x^{4}+2x^{3}+x^{2}$, and the derivative is $4x^{3}+6x^{2}+2x$.</li><li>Fifth: $\ln5$ is a constant, so its derivative is 0.</li></ul><b>Answer: T, T, F, T, F.</b>`},
+{m: 2, l: 'special', n: 'Special functions', q: 'Which of the following is <b>not</b> a correct derivative?', o: [R`$\dfrac{d}{dx}\cos x=-\sin x$`, R`$\dfrac{d}{dx}(5-2x)^{3}=-6(5-2x)^{2}$`, R`$\dfrac{d}{dx}\ln(3x)=\dfrac{1}{3x}$`, R`$\dfrac{d}{dx}e^{-x}=-e^{-x}$`], a: 2,
+s: R`$\dfrac{d}{dx}\ln(3x)=\dfrac{1}{3x}\cdot3=\dfrac1x$. The inside derivative is missing in (c). In (b), $3(5-2x)^{2}(-2)=-6(5-2x)^{2}$ is correct. <b>Answer: c.</b>`},
+{m: 2, k: 1, l: 'optim', n: 'Optimization', q: R`A supplier sells 400 m³ of concrete per week at \$120 per m³. For each price increase of \$5, the supplier sells 10 m³ less per week. Let $x$ be the number of \$5 increases. Which price gives the maximum revenue?`, o: [R`\$130 per m³`, R`\$140 per m³`, R`\$160 per m³`, R`\$200 per m³`], a: 2,
+s: R`<ol><li>$R=(120+5x)(400-10x)=48000-1200x+2000x-50x^{2}=48000+800x-50x^{2}$</li><li>$\dfrac{dR}{dx}=800-100x=0$, so $x=8$</li><li>$\dfrac{d^{2}R}{dx^{2}}=-100<0$: a maximum</li><li>Price: $120+5(8)=\$160$ per m³</li></ol><b>Answer: c.</b> Remember to answer the question: it asks for the price, not for $x$.`},
+{m: 2, l: 'param', n: 'Parametric equations', q: R`Find $\dfrac{dy}{dx}$ for the parametric equations $x=t^{2}+3t$ and $y=4t^{3}-t^{2}$.`, o: [R`$\dfrac{12t^{2}-2t}{2t+3}$`, R`$\dfrac{2t+3}{12t^{2}-2t}$`, R`$12t^{2}-2t$`, R`$\dfrac{4t^{2}-t}{t+3}$`], a: 0,
+s: R`$\dfrac{dy}{dx}=\dfrac{dy/dt}{dx/dt}=\dfrac{12t^{2}-2t}{2t+3}$. Option (d) divides $y$ by $x$ without any derivative. <b>Answer: a.</b>`},
+{m: 2, k: 1, l: 'implicit', n: 'Implicit differentiation', q: R`What is the derivative $\dfrac{dy}{dx}$ of $f(x,y)=x\,y^{3}-e^{3x}+\sin y=0$?`, o: [R`$\dfrac{3e^{3x}}{3xy^{2}+\cos y}$`, R`$\dfrac{y^{3}-3e^{3x}}{3xy^{2}+\cos y}$`, R`$3e^{3x}-y^{3}$`, R`$\dfrac{3e^{3x}-y^{3}}{3xy^{2}+\cos y}$`], a: 3,
+s: R`<ol><li>$\dfrac{\partial f}{\partial x}=y^{3}-3e^{3x}$</li><li>$\dfrac{\partial f}{\partial y}=3xy^{2}+\cos y$</li><li>$\dfrac{dy}{dx}=-\dfrac{\partial f/\partial x}{\partial f/\partial y}=\dfrac{3e^{3x}-y^{3}}{3xy^{2}+\cos y}$</li></ol><b>Answer: d.</b> Option (b) forgets the minus sign.`},
+{m: 2, l: 'div', n: 'Divergence', q: 'In vector calculus, the divergence of a vector field is a<br>I. scalar that measures the net flow out of a point<br>II. vector that points in the direction of the maximum increase<br>III. scalar that is positive at a source and negative at a sink<br>IV. vector that describes the rotation at a point', o: ['I only', 'I and III', 'II only', 'II and IV'], a: 1,
+s: R`The divergence is a dot product, so it is a scalar. II describes the gradient of a scalar field, and IV describes the curl. <b>Answer: b.</b>`},
+{m: 3, l: 'average', n: 'Definite integrals', q: R`For the function $f(x)=3x^{2}-6x+5$, find the average function value in the interval $[0,\,4]$.`, o: ['5', '9', '17', '36'], a: 1,
+s: R`<ol><li>$\displaystyle\int_0^4(3x^{2}-6x+5)\,dx=\left[x^{3}-3x^{2}+5x\right]_0^4=64-48+20=36$</li><li>Average $=\dfrac{36}{4-0}=9$</li></ol><b>Answer: b.</b> Option (d) is the area.`},
+{m: 3, k: 1, l: 'ops', n: 'Integration operations', q: R`Find $I=\displaystyle\int\dfrac{x^{2}}{x^{3}+4}\,dx$`, o: [R`$I=\ln|x^{3}+4|+C$`, R`$I=3\ln|x^{3}+4|+C$`, R`$I=x^{2}\ln|x^{3}+4|+C$`, R`$I=\dfrac13\ln|x^{3}+4|+C$`], a: 3,
+s: R`The derivative of the bottom is $3x^{2}$. We have $x^{2}=\dfrac13(3x^{2})$, so $I=\dfrac13\displaystyle\int\dfrac{3x^{2}}{x^{3}+4}dx=\dfrac13\ln|x^{3}+4|+C$. Check by differentiating: $\dfrac13\cdot\dfrac{3x^{2}}{x^{3}+4}$ ✓ <b>Answer: d.</b>`},
+{m: 3, k: 1, l: 'higher', n: 'Double and triple integrals', q: R`The total mass inside a sphere of radius $r=2$ is given by the integral below. What is $M$?<div class="eq">$M=\displaystyle\int_0^{2\pi}\!\!\int_0^{\pi}\!\!\int_0^{2}r^{3}\sin\phi\,dr\,d\phi\,d\theta$</div>`, o: [R`$(4)(1)(2\pi)\approx25$`, R`$(4)(2)(2\pi)\approx50$`, R`$(8)(2)(2\pi)\approx101$`, R`$(16)(2)(2\pi)\approx201$`], a: 1,
+s: R`<ol><li>$\displaystyle\int_0^2r^{3}dr=\left[\dfrac{r^{4}}{4}\right]_0^2=\dfrac{16}{4}=4$</li><li>$\displaystyle\int_0^{\pi}\sin\phi\,d\phi=[-\cos\phi]_0^{\pi}=1+1=2$</li><li>$\displaystyle\int_0^{2\pi}d\theta=2\pi$</li><li>$M=(4)(2)(2\pi)=16\pi\approx50$</li></ol><b>Answer: b.</b>`},
+{m: 4, l: 'terms', n: 'Basic terms', q: 'Which of the following is a <b>linear, non-homogeneous, second-order</b> differential equation?', o: [R`$\dfrac{d^{2}y}{dx^{2}}+y^{2}=x$`, R`$\dfrac{dy}{dx}+3y=\sin x$`, R`$\dfrac{d^{2}y}{dx^{2}}+3\dfrac{dy}{dx}=0$`, R`$\dfrac{d^{2}y}{dx^{2}}+3\dfrac{dy}{dx}=\sin x$`], a: 3,
+s: R`(a) is nonlinear because of $y^{2}$. (b) is first order. (c) is homogeneous, because there is no term without $y$. In (d), $\sin x$ is a forcing term that depends only on $x$. <b>Answer: d.</b>`},
+{m: 4, k: 1, l: 'laws', n: 'Laws of conservation', q: R`Water flows through a 12-inch diameter pipe at 1200 gallons per minute (GPM). The pipe then narrows to a 6-inch diameter. The flow is steady and incompressible. Find the velocity in the 6-inch section.<br>1 gallon $=3.785\times10^{-3}$ m³ and 1 inch $=0.0254$ m`, o: ['1.0 m/s', '2.1 m/s', '4.2 m/s', '249 m/s'], a: 2,
+s: R`<ol><li>$Q=1200\times3.785\times10^{-3}\div60=0.0757$ m³/s</li><li>$D=6\times0.0254=0.1524$ m and $A=\dfrac{\pi}{4}(0.1524)^{2}=0.01824$ m²</li><li>$v=\dfrac QA=\dfrac{0.0757}{0.01824}=4.2$ m/s</li></ol><b>Answer: c.</b> Option (a) uses the 12-inch pipe. Option (d) forgets to divide by 60.`},
+{m: 4, k: 1, l: 'predator', n: 'Predator-prey and Lorenz', q: 'Which statement about the predator-prey model and the Lorenz equations is <b>not</b> true?', o: ['Without predators, the prey in the predator-prey model grow exponentially', 'The product <i>xy</i> makes both models nonlinear', 'An exact formula gives the solution of both models at any time, so numerical methods are not needed', 'With some parameter values, two almost equal starting points of the Lorenz equations lead to very different results'], a: 2,
+s: R`In general, there is no exact formula for either model, so we solve them numerically. (a) With $y=0$, $\dfrac{dx}{dt}=ax$, which is exponential growth. (b) and (d) are true: products make the models nonlinear, and the Lorenz equations can be chaotic. <b>Answer: c.</b>`},
+{m: 5, l: 'formulate', n: 'Mathematical model', q: R`The model of a falling parachutist is $\dfrac{dv}{dt}=g-\dfrac{k}{m}v$. Which assumption was made when the model was formulated?`, o: ['The parachutist falls in a vacuum', 'The drag force is proportional to the velocity', 'The velocity is constant', 'The mass changes with time'], a: 1,
+s: R`The term $kv$ in the force balance $m\dfrac{dv}{dt}=mg-kv$ is the drag. Another reasonable choice is a drag proportional to $v^{2}$. It gives a different model. Data can show which one is better. <b>Answer: b.</b>`},
+{m: 5, k: 1, l: 'euler', n: 'Euler’s method', q: R`A parachutist of mass $m=100$ kg jumps out of a stationary hot air balloon. Before the parachute opens, the velocity follows<div class="eq">$\dfrac{dv}{dt}=g-\dfrac{k}{m}v$</div>with $g=9.81$ m/s², $k=25$ kg/s and $v(0)=0$. The analytical solution at $t=4$ s is 24.80 m/s. With Euler’s method, what is $v(4)$ for a step size of 2 s and of 1 s?`, o: ['Step 2 s: 29.43 m/s, step 1 s: 26.82 m/s', 'Step 2 s: 39.24 m/s, step 1 s: 39.24 m/s', 'Step 2 s: 26.82 m/s, step 1 s: 29.43 m/s', 'Step 2 s: 29.43 m/s, step 1 s: 22.69 m/s'], a: 0,
+s: R`Slope $=9.81-0.25v$ and new $v$ = old $v$ + slope × step.<div class="tb"><table><tr><th>Step</th><th>Old $v$</th><th>Slope</th><th>New $v$</th></tr><tr><td>2 s, first</td><td>0</td><td>9.81</td><td>19.62</td></tr><tr><td>2 s, second</td><td>19.62</td><td>4.905</td><td><b>29.43</b></td></tr><tr><td>1 s, first</td><td>0</td><td>9.81</td><td>9.81</td></tr><tr><td>1 s, second</td><td>9.81</td><td>7.358</td><td>17.17</td></tr><tr><td>1 s, third</td><td>17.17</td><td>5.518</td><td>22.69</td></tr><tr><td>1 s, fourth</td><td>22.69</td><td>4.139</td><td><b>26.82</b></td></tr></table></div><b>Answer: a.</b> The smaller step is closer to 24.80 m/s. Option (b) never updates the slope. Option (d) stops one step too early.`},
+{m: 5, l: 'boundary', n: 'Boundary conditions', q: 'The flow between a river and an aquifer depends on the difference between the river level and the groundwater head. Which boundary condition represents the river best?', o: ['Specified head (Type 1, Dirichlet)', 'Specified flux (Type 2, Neumann)', 'Dependent, mixed (Type 3, Cauchy)', 'None of the above'], a: 2,
+s: R`You do not know the head in the aquifer or the flow. You know a relationship between them: $Q=C_R(h_R-h)$. <b>Answer: c.</b>`},
+{m: 6, k: 1, l: 'mult', n: 'Matrix operations', q: R`What is the result of this product?<div class="eq">$\begin{bmatrix}1&2\\0&3\\4&1\end{bmatrix}\begin{bmatrix}2\\5\end{bmatrix}$</div>`, o: ['It cannot be multiplied', R`$\begin{bmatrix}12&15&13\end{bmatrix}$`, R`$\begin{bmatrix}2&10\\0&15\\8&5\end{bmatrix}$`, R`$\begin{bmatrix}12\\15\\13\end{bmatrix}$`], a: 3,
+s: R`<ol><li>Sizes: $(3\times2)(2\times1)$. The inside numbers are equal, and the result is $3\times1$.</li><li>Row 1: $(1)(2)+(2)(5)=12$</li><li>Row 2: $(0)(2)+(3)(5)=15$</li><li>Row 3: $(4)(2)+(1)(5)=13$</li></ol><b>Answer: d.</b> Option (c) forgets to add the products.`},
+{m: 6, l: 'solve', n: 'Gauss elimination', q: R`Consider the system of equations $2x_1-x_2=3$ and $4x_1+3x_2=11$. With naïve Gauss elimination, what is the augmented matrix after forward elimination?`, o: [R`$\left[\begin{array}{cc|c}2&-1&3\\0&1&5\end{array}\right]$`, R`$\left[\begin{array}{cc|c}2&-1&3\\0&5&5\end{array}\right]$`, R`$\left[\begin{array}{cc|c}2&-1&3\\0&5&11\end{array}\right]$`, R`$\left[\begin{array}{cc|c}2&-1&3\\0&1&17\end{array}\right]$`], a: 1,
+s: R`<ol><li>Factor: $\dfrac42=2$. Row 1 × 2 is $[\,4\ \ -2\ |\ 6\,]$.</li><li>New row 2: $[\,4-4\ \ \ 3-(-2)\ |\ 11-6\,]=[\,0\ \ 5\ |\ 5\,]$</li><li>Then $x_2=1$ and $x_1=2$. Check: $4(2)+3(1)=11$ ✓</li></ol><b>Answer: b.</b> Be careful: $3-(-2)=5$.`}
+];
+
+const KEY = 'aea-study-exam-v1', $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], ltr = i => String.fromCharCode(97 + i);
+let st; try { st = JSON.parse(localStorage.getItem(KEY) || 'null') } catch (e) { st = null }
+const save = () => { try { st ? localStorage.setItem(KEY, JSON.stringify(st)) : localStorage.removeItem(KEY) } catch (e) {} };
+const math = el => { if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([el]).then(fit).catch(() => {}) };
+const fit = () => $$('mjx-container').forEach(c => { const g = c.querySelector('svg'); if (!g || !c.offsetParent) return; c.classList.remove('wide'); let b = c.parentElement; while (b && getComputedStyle(b).display === 'inline') b = b.parentElement;
+  if (g.getBoundingClientRect().right > b.getBoundingClientRect().right + 1 || g.getBoundingClientRect().width > b.clientWidth) c.classList.add('wide') });
+const set = () => Q.map((q, i) => i).filter(i => st.mode === 'full' || Q[i].k);
+const limit = () => st.mode === 'full' ? 120 : 60;
+const isTF = q => !!q.tf;
+const answered = i => { const a = st.ans[i]; return isTF(Q[i]) ? !!a && Q[i].a.every((_, j) => a[j] !== undefined && a[j] !== null) : a !== undefined };
+const score = i => { const q = Q[i], a = st.ans[i]; if (isTF(q)) return a ? q.a.filter((v, j) => a[j] === v).length / q.a.length : 0; return a === q.a ? 1 : 0 };
+const num = x => String(Math.round(x * 10) / 10);
+let tick;
+
+function start() {
+  $('#bar').hidden = true; clearInterval(tick); document.title = 'Practice Exam | EGN 6430 Study Exercise';
+  $('#app').innerHTML = `<div class="box start"><h3>Before you start</h3><ul>
+<li><b>Get ready:</b> pencil, paper, a simple calculator, your notes, and the derivative, integral and unit conversion tables. The final exam is open book, but without internet and without AI. Practice in the same way.</li>
+<li><b>Full version:</b> 20 questions, 120 minutes, Modules 1 to 6. The number of questions from each module is the same as in the final exam.</li>
+<li><b>Short version:</b> 10 questions, 60 minutes, on topics that many students find difficult.</li>
+<li>In a true or false question, each statement counts for a part of the point.</li>
+<li>If you close the page, your answers are kept in this browser and the timer continues.</li></ul>
+<label><input type="checkbox" id="free"> Practice without a timer</label>
+<div class="row"><button class="btn pri" data-m="full">Start the full version</button><button class="btn" data-m="short">Start the short version</button></div>
+<p class="lead">These are practice questions, not the questions of the final exam. Your result is only for you: nobody else can see it.</p></div>`;
+  $$('[data-m]').forEach(b => b.onclick = () => { st = {mode: b.dataset.m, free: $('#free').checked, t0: Date.now(), ans: {}, done: false}; save(); run(); scrollTo(0, 0) });
+}
+
+function run() {
+  const L = set(), done = st.done;
+  $('#app').innerHTML = (done ? '<div id="res"></div>' : '') + L.map((i, n) => { const q = Q[i], a = st.ans[i], sc = score(i);
+    const body = isTF(q)
+      ? `<div class="tf">${q.tf.map((t, j) => { const v = a && a[j], ok = v === q.a[j];
+          return `<div class="${done ? (ok ? 'r' : 'w') : ''}" role="radiogroup" aria-label="Statement ${j + 1}"><span class="st">${t}</span>${[true, false].map(b => `<label><input type="radio" name="q${i}-${j}" data-i="${i}" data-j="${j}" value="${b}"${v === b ? ' checked' : ''}${done ? ' disabled' : ''}>${b ? 'True' : 'False'}</label>`).join('')}${done ? `<span class="mk">${ok ? '✓' : '✗ ' + (q.a[j] ? 'True' : 'False')}</span>` : ''}</div>` }).join('')}</div>`
+      : `<div class="opts">${q.o.map((o, j) => `<label class="ck${done && j === q.a ? ' r' : done && j === a ? ' w' : ''}"><input type="radio" name="q${i}" data-i="${i}" value="${j}"${a === j ? ' checked' : ''}${done ? ' disabled' : ''}><span>${ltr(j)}) ${o}</span>${done && j === q.a ? '<span class="mk">✓ correct</span>' : done && j === a ? '<span class="mk">✗ your answer</span>' : ''}</label>`).join('')}</div>`;
+    return `<article class="box" id="q${n + 1}"><div class="bh"><div><h3>Question ${n + 1}</h3>${done ? `<p class="sub">Module ${q.m}: ${MOD[q.m]} · ${num(sc)} of 1 point${a === undefined ? ' · not answered' : ''}</p>` : ''}</div></div><div class="q">${q.q}</div>${body}${done ? `<details class="sol"${sc < 1 ? ' open' : ''}><summary>Solution</summary><div class="dv">${q.s}${sc < 1 ? `<p class="rev">Review: <a href="../m${q.m}/#${q.l}">Module ${q.m}, ${q.n} →</a></p>` : ''}</div></details>` : ''}</article>` }).join('') + (done ? '' : '<div class="box"><p id="msg" role="status">Check your answers, then submit.</p><button class="btn pri" id="send2">Submit</button></div>');
+  $('#bar').hidden = false; $('#send').hidden = done; nums();
+  if (done) results(); else { $('#send').onclick = $('#send2').onclick = ask; ready = false; clock(); clearInterval(tick); tick = setInterval(clock, 1000) }
+  math($('#app'));
+}
+function nums() { $('#nums').innerHTML = set().map((i, n) => `<a href="#q${n + 1}" class="${st.done ? (score(i) === 1 ? 'r' : 'w') : answered(i) ? 'on' : ''}" aria-label="Question ${n + 1}${st.done ? (score(i) === 1 ? ', correct' : ', review') : answered(i) ? ', answered' : ', not answered'}">${n + 1}</a>`).join('') }
+$('#app').addEventListener('change', e => { const t = e.target; if (t.dataset.i === undefined || st.done) return; const i = +t.dataset.i;
+  if (t.dataset.j !== undefined) { const a = st.ans[i] || []; a[+t.dataset.j] = t.value === 'true'; st.ans[i] = a } else st.ans[i] = +t.value;
+  ready = false; save(); nums() });
+function clock() {
+  const el = $('#time'); if (st.free) { el.textContent = 'No timer'; return }
+  const left = Math.round(limit() * 60 - (Date.now() - st.t0) / 1000);
+  if (left <= 0) return finish(true);
+  const h = Math.floor(left / 3600), m = Math.floor(left % 3600 / 60), s = left % 60;
+  el.textContent = `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`; el.classList.toggle('low', left < 600);
+}
+let ready = false;
+function ask() {
+  const blank = set().map((i, n) => answered(i) ? 0 : n + 1).filter(Boolean);
+  if (blank.length && !ready) { ready = true; $('#msg').innerHTML = `<b class="w">Not finished:</b> question${blank.length > 1 ? 's' : ''} ${blank.join(', ')} ${blank.length > 1 ? 'are' : 'is'} not complete. There is no penalty for guessing. Press <b>Submit</b> again to finish anyway.`; $('#msg').scrollIntoView({block: 'center'}); return }
+  finish(false);
+}
+function finish(late) { clearInterval(tick); st.done = true; st.late = late; st.used = Math.min(limit(), Math.max(1, Math.round((Date.now() - st.t0) / 60000))); save(); run(); scrollTo(0, 0) }
+function results() {
+  const L = set(), tot = L.reduce((s, i) => s + score(i), 0), el = $('#time'); el.textContent = num(tot) + ' / ' + L.length; el.classList.remove('low'); el.setAttribute('aria-label', 'Score');
+  const rows = Object.keys(MOD).map(m => { const I = L.filter(i => Q[i].m == m), p = I.reduce((s, i) => s + score(i), 0), miss = [...new Map(I.filter(i => score(i) < 1).map(i => [Q[i].l, Q[i]])).values()];
+    return I.length ? `<tr><td><b>${m}</b> ${MOD[m]}<br><small>${miss.length ? 'Review: ' + miss.map(q => `<a href="../m${m}/#${q.l}">${q.n}</a>`).join(', ') : 'All correct ✓'}</small></td><td class="g" aria-hidden="true"><div><i style="width:${p / I.length * 100}%"></i></div></td><td>${num(p)} / ${I.length}</td></tr>` : '' }).join('');
+  $('#res').innerHTML = `<div class="box"><h3>Your result</h3><p><span class="big">${num(tot)}</span> of ${L.length} points (${Math.round(tot / L.length * 100)}%)${st.free ? '' : `, in ${st.used} minute${st.used > 1 ? 's' : ''}`}${st.late ? '. The time was over, so your answers were submitted.' : ''}</p><table class="res">${rows}</table>
+<p>Start with the module with the lowest score. Read the solutions below, do the exercise of that lesson again without help, and then try this exam again on another day.</p><div class="row"><button class="btn" id="again">Clear my answers and start again</button></div></div>`;
+  $('#again').onclick = () => { st = null; save(); start(); scrollTo(0, 0) };
+}
+document.addEventListener('toggle', fit, true); addEventListener('resize', fit);
+window.MathJax = {tex: {inlineMath: [['$', '$']], processEscapes: true}, svg: {fontCache: 'global'}, startup: {pageReady: () => MathJax.startup.defaultPageReady().then(fit)}};
+st ? run() : start();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
+</body></html>
