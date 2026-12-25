@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 6 Linear Algebra | EGN 6430 Study Exercise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/study.css">
+</head><body>
+<div id="app"><noscript>Please turn on JavaScript to use this study page.</noscript></div>
+<script>
+const R = String.raw;
+const plate = `<figure class="fig"><svg viewBox="0 0 330 250" width="330" role="img" aria-label="Square plate with four inside points. T1 is top left, T2 top right, T3 bottom left, T4 bottom right. The top edge is 40, the left edge 20, the right edge 30 and the bottom edge 10 degrees Celsius."><rect class="ln" x="85" y="40" width="160" height="160"/><path class="ax" d="M138 40V200M192 40V200M85 93H245M85 147H245" stroke-dasharray="4 4"/><circle class="dt" cx="138" cy="93" r="7"/><circle class="dt" cx="192" cy="93" r="7"/><circle class="dt" cx="138" cy="147" r="7"/><circle class="dt" cx="192" cy="147" r="7"/><text x="113" y="84">T₁</text><text x="201" y="84">T₂</text><text x="113" y="168">T₃</text><text x="201" y="168">T₄</text><text x="165" y="28" text-anchor="middle">40 °C</text><text x="76" y="125" text-anchor="end">20 °C</text><text x="254" y="125">30 °C</text><text x="165" y="222" text-anchor="middle">10 °C</text></svg></figure>`;
+window.MODULE = {
+key: 'aea-study-m6-v1',
+title: 'Module 6: Linear Algebra',
+intro: 'Watch the lesson video first and solve its exercise and practice problems. Then use this page to get ready for the homework and the final exam. Choose one lesson, or see them all.',
+prev: {text: 'Module 5', href: '../m5/'},
+next: {text: 'Module 7', href: '../m7/'},
+
+lessons: [
+{id: 'form', short: 'Matrix form', full: 'Review of matrix operations: matrix form', group: 'Lesson 1: Review of matrix operations'},
+{id: 'mult', short: 'Matrix operations', full: 'Review of matrix operations: matrix operation rules', group: 'Lesson 1: Review of matrix operations'},
+{id: 'solve', short: 'Gauss elimination', full: 'Solving linear equations', group: 'Lesson 2: Solving linear equations'},
+{id: 'dist', short: 'Distributed and lumped', full: 'Distributed and lumped models', group: 'Lesson 3: Distributed and lumped models'},
+{id: 'apply', short: 'Apply it', full: 'Your own field', group: 'Apply it'}
+],
+
+ex: [
+{id: 'e-form', l: 'form', f: 'F', t: 'From equations to matrix form', m: 'prepares you for Homework 13',
+p: [{q: R`Write this system of equations in the form $\mathbf{Ax}=\mathbf b$.<div class="eq">$\begin{aligned}3x_2-x_3&=4\\2x_1+5x_3-7&=0\\x_1+4x_2+2x_3+6&=0\end{aligned}$</div>`,
+o: [R`$\begin{bmatrix}3&-1&0\\2&5&0\\1&4&2\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}=\begin{bmatrix}4\\7\\-6\end{bmatrix}$`,
+R`$\begin{bmatrix}0&3&-1\\2&0&5\\1&4&2\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}=\begin{bmatrix}4\\-7\\6\end{bmatrix}$`,
+R`$\begin{bmatrix}0&3&-1\\2&0&5\\1&4&2\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}=\begin{bmatrix}4\\7\\-6\end{bmatrix}$`,
+R`$\begin{bmatrix}0&2&1\\3&0&4\\-1&5&2\end{bmatrix}\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}=\begin{bmatrix}4\\7\\-6\end{bmatrix}$`], a: [2]}],
+h: ['Move all the numbers without an unknown to the right side. Their sign changes.', R`Column 1 is for $x_1$, column 2 for $x_2$ and column 3 for $x_3$. If an unknown is missing, write 0.`],
+s: R`<ol><li>Write every unknown in every equation, and move the constants to the right:<div class="eq">$\begin{aligned}0x_1+3x_2-1x_3&=4\\2x_1+0x_2+5x_3&=7\\1x_1+4x_2+2x_3&=-6\end{aligned}$</div></li>
+<li>The numbers on the left are $\mathbf A$, row by row. The numbers on the right are $\mathbf b$.</li></ol><b>Answer: c.</b> Option (a) puts the numbers in the wrong columns. Option (b) forgets to change the signs. Option (d) mixes rows and columns.`},
+
+{id: 'e-mult', l: 'mult', f: 'F', t: 'Matrix multiplication, step by step', m: 'prepares you for Homework 13 and the final exam',
+p: [{q: R`<b>1. Can you multiply them?</b> $\mathbf A$ is $2\times3$, $\mathbf B$ is $3\times2$ and $\mathbf C$ is $2\times2$ (rows × columns). Which products are possible?`, o: [R`$\mathbf{AB}$`, R`$\mathbf{BA}$`, R`$\mathbf{AC}$`, R`$\mathbf{CA}$`], a: [0, 1, 3]},
+{q: R`<b>2. What size is the result?</b> What is the size of $\mathbf{BA}$?`, o: [R`$2\times2$`, R`$2\times3$`, R`$3\times2$`, R`$3\times3$`], a: [3]},
+{q: R`<b>3. Multiply.</b> What is $\mathbf{PQ}$ for $\mathbf P=\begin{bmatrix}2&1\\3&4\end{bmatrix}$ and $\mathbf Q=\begin{bmatrix}1&5\\2&3\end{bmatrix}$?`, o: [R`$\begin{bmatrix}2&5\\6&12\end{bmatrix}$`, R`$\begin{bmatrix}4&13\\11&27\end{bmatrix}$`, R`$\begin{bmatrix}17&21\\13&14\end{bmatrix}$`, R`$\begin{bmatrix}3&6\\5&7\end{bmatrix}$`], a: [1]},
+{q: R`<b>4. Inverse.</b> What is $\mathbf P^{-1}$?`, o: [R`$\begin{bmatrix}0.8&-0.2\\-0.6&0.4\end{bmatrix}$`, R`$\begin{bmatrix}0.4&-0.2\\-0.6&0.8\end{bmatrix}$`, R`$\begin{bmatrix}4&-1\\-3&2\end{bmatrix}$`, R`$\begin{bmatrix}1/2&1\\1/3&1/4\end{bmatrix}$`], a: [0]}],
+h: [R`Write the sizes next to each other: $(2\times\underline{3})(\underline{3}\times2)$. The two inside numbers must be equal. The two outside numbers give the size of the result.`, R`Each number in the result is one <i>row</i> of the first matrix times one <i>column</i> of the second. Top left: $(2)(1)+(1)(2)$.`, R`$\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\dfrac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$`],
+s: R`<p><b>1. Compare the inside numbers</b></p><ul><li>$\mathbf{AB}$: $(2\times3)(3\times2)$, 3 = 3, possible</li><li>$\mathbf{BA}$: $(3\times2)(2\times3)$, 2 = 2, possible</li><li>$\mathbf{AC}$: $(2\times3)(2\times2)$, 3 ≠ 2, <b>not possible</b></li><li>$\mathbf{CA}$: $(2\times2)(2\times3)$, 2 = 2, possible</li></ul><b>Answer 1: a, b and d.</b>
+<p><b>2. Read the outside numbers</b></p>$\mathbf{BA}$: $(\underline3\times2)(2\times\underline3)$ gives $3\times3$. <b>Answer 2: d.</b> But $\mathbf{AB}$ is $2\times2$, so $\mathbf{AB}\ne\mathbf{BA}$.
+<p><b>3. Row times column</b></p><ol><li>Row 1 × column 1: $(2)(1)+(1)(2)=4$</li><li>Row 1 × column 2: $(2)(5)+(1)(3)=13$</li><li>Row 2 × column 1: $(3)(1)+(4)(2)=11$</li><li>Row 2 × column 2: $(3)(5)+(4)(3)=27$</li></ol><b>Answer 3: b.</b>
+<p><b>4. Inverse</b></p><ol><li>Determinant: $|\mathbf P|=(2)(4)-(1)(3)=5$</li><li>Swap 2 and 4, and change the signs of 1 and 3: $\dfrac15\begin{bmatrix}4&-1\\-3&2\end{bmatrix}=\begin{bmatrix}0.8&-0.2\\-0.6&0.4\end{bmatrix}$</li><li>Check: $\mathbf P\mathbf P^{-1}=\begin{bmatrix}1&0\\0&1\end{bmatrix}$ ✓</li></ol><b>Answer 4: a.</b>
+<div class="slip"><b>Watch out:</b><ul><li>In question 3, option (a) multiplies numbers in the same position. This is not matrix multiplication.</li><li>Option (c) is $\mathbf{QP}$. The order matters.</li><li>Different sizes are not a problem. A $3\times1$ column times a $1\times3$ row is possible, and gives a $3\times3$ matrix. Only the inside numbers decide.</li></ul></div>`},
+
+{id: 'e-solve', l: 'solve', f: 'F', t: 'Naïve Gauss elimination', m: 'prepares you for Homework 13 and the final exam',
+q: R`Consider the system of equations<div class="eq">$\begin{aligned}2x_1+4x_2&=16\\3x_1-2x_2&=0\end{aligned}$</div>`,
+p: [{q: '<b>1.</b> What is the augmented matrix after forward elimination?', o: [R`$\left[\begin{array}{cc|c}2&4&16\\0&-8&-24\end{array}\right]$`, R`$\left[\begin{array}{cc|c}2&4&16\\0&-8&0\end{array}\right]$`, R`$\left[\begin{array}{cc|c}2&4&16\\0&4&24\end{array}\right]$`, R`$\left[\begin{array}{cc|c}2&4&16\\0&-6&-16\end{array}\right]$`], a: [0]},
+{q: '<b>2.</b> What is the solution?', o: [R`$x_1=3,\ x_2=2$`, R`$x_1=2,\ x_2=3$`, R`$x_1=2,\ x_2=-3$`, R`$x_1=8,\ x_2=0$`], a: [1]},
+{q: R`<b>3.</b> A colleague changes the second equation to $x_1+2x_2=5$. How many solutions does the new system have?`, o: ['One', 'None: the two lines are parallel', 'Infinitely many: the two lines are the same', 'Two'], a: [1]}],
+h: [R`The factor is $\dfrac{a_{21}}{a_{11}}=\dfrac32$. Multiply all of row 1 by the factor and subtract the result from row 2.`, 'Do not forget the last column, on the right side.', R`For question 3, multiply $x_1+2x_2=5$ by 2 and compare it with the first equation.`],
+s: R`<ol><li><b>Augmented matrix:</b> $\left[\begin{array}{cc|c}2&4&16\\3&-2&0\end{array}\right]$</li>
+<li><b>Factor:</b> $\dfrac{3}{2}=1.5$. Row 1 × 1.5 is $[\,3\ \ 6\ |\ 24\,]$</li>
+<li><b>New row 2:</b> $[\,3-3\ \ \ -2-6\ |\ 0-24\,]=[\,0\ \ -8\ |\ -24\,]$. <b>Answer 1: a.</b></li>
+<li><b>Back substitution:</b> $-8x_2=-24$, so $x_2=3$. Then $2x_1+4(3)=16$, so $x_1=2$. <b>Answer 2: b.</b></li>
+<li><b>Check in the original equations:</b> $2(2)+4(3)=16$ ✓ and $3(2)-2(3)=0$ ✓</li>
+<li><b>Question 3:</b> $x_1+2x_2=5$ times 2 is $2x_1+4x_2=10$, but the first equation says 16. Both cannot be true. The lines are parallel and never meet. <b>Answer 3: b.</b> If the right side were 8, the lines would be the same.</li></ol>
+<div class="slip"><b>Watch out for the signs:</b> $-2-6=-8$, not 4. Option (b) forgets to change the right side, and option (c) adds instead of subtracting. The check in step 5 takes one minute and finds these mistakes.</div>`},
+
+{id: 'e-dist', l: 'dist', f: 'F', t: 'Temperature in a plate', m: 'prepares you for Homework 13',
+q: R`Heat flows through a square plate at steady state, $\dfrac{\partial^{2}T}{\partial x^{2}}+\dfrac{\partial^{2}T}{\partial y^{2}}=0$. The temperature of the four edges is known. The temperature at each inside point is the average of its four neighbors.${plate}`,
+p: [{q: R`<b>1.</b> What is the equation for point 1?`, o: [R`$4T_1-T_2-T_3=60$`, R`$4T_1-T_2-T_3=40$`, R`$4T_1-T_3-T_4=60$`, R`$4T_1+T_2+T_3=60$`], a: [0]},
+{q: '<b>2.</b> Which temperatures solve the four equations?', o: [R`$T_1=25,\ T_2=25,\ T_3=25,\ T_4=25$ °C`, R`$T_1=30,\ T_2=27.5,\ T_3=22.5,\ T_4=20$ °C`, R`$T_1=40,\ T_2=30,\ T_3=20,\ T_4=10$ °C`, R`$T_1=27.5,\ T_2=30,\ T_3=20,\ T_4=22.5$ °C`], a: [3]},
+{q: '<b>3.</b> What type of boundary condition do the edges have?', o: ['Type 1: specified value', 'Type 2: specified flux', 'Type 3: a relationship between value and flux', 'No boundary condition is needed'], a: [0]}],
+h: [R`The neighbors of point 1 are the left edge (20), the top edge (40), point 2 and point 3: $T_1=\dfrac14(20+40+T_2+T_3)$.`, 'You can check each option for question 2 without solving: is every point the average of its four neighbors?'],
+s: R`<ol><li>$T_1=\dfrac14(20+40+T_2+T_3)$, so $4T_1-T_2-T_3=60$. <b>Answer 1: a.</b></li>
+<li>In the same way for the other points:<div class="eq">$\begin{bmatrix}4&-1&-1&0\\-1&4&0&-1\\-1&0&4&-1\\0&-1&-1&4\end{bmatrix}\begin{bmatrix}T_1\\T_2\\T_3\\T_4\end{bmatrix}=\begin{bmatrix}60\\70\\30\\40\end{bmatrix}$</div>In Excel, calculate $\mathbf T=\mathbf A^{-1}\mathbf b$ with <b>=MMULT(MINVERSE(A), b)</b>. The result is 27.5, 30, 20 and 22.5 °C. <b>Answer 2: d.</b></li>
+<li>Check point 1: $\dfrac{20+40+30+20}{4}=27.5$ ✓ Check point 4: $\dfrac{30+20+30+10}{4}=22.5$ ✓</li>
+<li>The temperature itself is known at the edges. This is type 1, Dirichlet, from Module 5. <b>Answer 3: a.</b></li></ol>
+Does it make sense? The warmest point is $T_2$, next to the warm top and right edges ✓`},
+
+{id: 'e-apply', l: 'apply', f: 'A', t: 'Two unknowns from your own work', m: 'optional, not scored',
+q: R`Find a situation with two or three unknowns that depend on each other: prices of two items from two bills, crew hours for two tasks, mixing two materials. In three or four sentences:<ol><li>Write the equations with real numbers, for example from two receipts, two timesheets or two measurements of your own. Say where the numbers come from.</li><li>Write them as $\mathbf{Ax}=\mathbf b$, solve them by hand, and check with Excel.</li><li>Is the result realistic? What would "no solution" mean in your situation?</li></ol>Open the example closest to your field if you need an idea.`,
+more: [['Example: construction management', R`A small crew and a large crew poured concrete on two days. Day 1: small crew 4 h and large crew 6 h, 116 yd³ in total. Day 2: small crew 5 h and large crew 3 h, 82 yd³. What is the production rate of each crew, in yd³/h?<div class="eq">$\begin{bmatrix}4&6\\5&3\end{bmatrix}\begin{bmatrix}r_1\\r_2\end{bmatrix}=\begin{bmatrix}116\\82\end{bmatrix}$</div><ul><li>The solution is $r_1=8$ and $r_2=14$ yd³/h. Check: $4(8)+6(14)=116$ ✓</li><li>With a third day of data you have three equations and two unknowns. They will not agree exactly. Module 8 shows what to do then: least squares.</li></ul>`],
+['Example: environmental engineering', R`Two tanks are connected. Tank 1 receives 6 m³/min of water with 5 mg/m³. All of it flows to tank 2, which also receives 2 m³/min with 9 mg/m³. At steady state:<div class="eq">$\begin{bmatrix}6&0\\-6&8\end{bmatrix}\begin{bmatrix}C_1\\C_2\end{bmatrix}=\begin{bmatrix}30\\18\end{bmatrix}$</div><ul><li>$C_1=5$ and $C_2=6$ mg/m³.</li><li>Now add a return pipe from tank 2 to tank 1. Which zero in the matrix changes?</li></ul>`],
+['Example: water resources', R`A city needs 100 units of water with a salinity of 300 mg/L. Well 1 has 200 mg/L and well 2 has 700 mg/L:<div class="eq">$\begin{bmatrix}1&1\\200&700\end{bmatrix}\begin{bmatrix}Q_1\\Q_2\end{bmatrix}=\begin{bmatrix}100\\30{,}000\end{bmatrix}$</div><ul><li>$Q_1=80$ and $Q_2=20$ units.</li><li>What happens if the city wants 150 mg/L? The equations have a solution, but one flow is negative. What does this tell you?</li></ul>`]]}
+],
+
+qz: [
+{id: 'q-form', l: 'form', f: 'C', c: 'Size of a matrix', q: 'A matrix has 2 rows and 5 columns. What is its size?', o: ['5 × 2', '2 × 5', '10', '7'], a: 1, h: 'Rows first.', e: 'The size is always rows × columns.'},
+{id: 'q-mult', l: 'mult', f: 'F', c: 'When can you multiply two matrices?', q: R`Which product is <b>not</b> possible?`, o: ['(3 × 1)(1 × 4)', '(2 × 3)(3 × 3)', '(3 × 2)(3 × 2)', '(1 × 3)(3 × 1)'], a: 2, h: 'Compare the two inside numbers.', e: 'In (3 × 2)(3 × 2) the inside numbers are 2 and 3. They are not equal. All the others work, also a column times a row.'},
+{id: 'q-solve', l: 'solve', f: 'C', c: 'Steps of Gauss elimination', q: 'What does forward elimination produce?', o: ['The identity matrix', 'The inverse matrix', 'The determinant', 'An upper triangular matrix, with zeros below the diagonal'], a: 3, h: 'After this step you can solve the last equation directly.', e: 'The last row then has only one unknown. Back substitution finds the others, from bottom to top.'},
+{id: 'q-dist', l: 'dist', f: 'C', c: 'Lumped and distributed models', q: 'You model a lake with one single concentration for the whole lake. What type of model is it?', o: ['A lumped model', 'A distributed model', 'A physical model', 'A regression model'], a: 0, h: 'Does the concentration change from point to point inside the lake?', e: 'Lumped: one value for the whole system or component. Distributed: the value changes in space, as in the plate.'}
+],
+
+fc: [
+{l: 'form', t: 'Size of a matrix', d: 'rows × columns<br>A 2 × 3 matrix has 2 rows and 3 columns.'},
+{l: 'form', t: 'Matrix form of linear equations', d: R`$\mathbf{Ax}=\mathbf b$<br>$\mathbf A$: coefficients, $\mathbf x$: unknowns, $\mathbf b$: right side`},
+{l: 'form', t: 'Augmented matrix', d: R`$\left[\mathbf A\,|\,\mathbf b\right]$<br>The coefficients and the right side together`},
+{l: 'form', t: 'Identity matrix', d: R`$\mathbf I=\begin{bmatrix}1&0\\0&1\end{bmatrix}$<br>$\mathbf{AI}=\mathbf{IA}=\mathbf A$`},
+{l: 'form', t: 'Transpose', d: R`Rows become columns:<br>$\begin{bmatrix}1&2\\3&4\end{bmatrix}^{T}=\begin{bmatrix}1&3\\2&4\end{bmatrix}$`},
+{l: 'form', t: 'Upper triangular matrix', d: 'All numbers below the diagonal are zero.'},
+{l: 'mult', t: 'When can you add two matrices?', d: 'Only if they have the same size. Add the numbers in the same position.'},
+{l: 'mult', t: 'When can you multiply two matrices?', d: R`Columns of the first = rows of the second.<br>$(2\times\underline3)(\underline3\times4)$: the inside numbers are equal.`},
+{l: 'mult', t: 'Size of a matrix product', d: R`The outside numbers:<br>$(\underline2\times3)(3\times\underline4)\to2\times4$`},
+{l: 'mult', t: 'How to multiply matrices', d: 'Row times column. Multiply pair by pair and add. Row i of the first and column j of the second give the number in row i, column j.'},
+{l: 'mult', t: 'Does the order matter in a matrix product?', d: R`Yes. In general $\mathbf{AB}\ne\mathbf{BA}$. Sometimes only one of the two is possible.`},
+{l: 'mult', t: 'Determinant of a 2 × 2 matrix', d: R`$\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc$`},
+{l: 'mult', t: 'Inverse of a 2 × 2 matrix', d: R`$\dfrac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$<br>Swap $a$ and $d$. Change the signs of $b$ and $c$.`},
+{l: 'mult', t: 'When does a matrix have an inverse?', d: R`When it is square and its determinant is not zero. Then $\mathbf A\mathbf A^{-1}=\mathbf I$.`},
+{l: 'solve', t: 'Four ways to solve a linear system', d: R`1. Graphical: where the lines cross<br>2. Algebraic: substitution<br>3. Matrix: $\mathbf x=\mathbf A^{-1}\mathbf b$<br>4. Numerical: for example, Gauss elimination`},
+{l: 'solve', t: 'Steps of Gauss elimination', d: '1. Write the augmented matrix<br>2. Forward elimination: make zeros below the diagonal<br>3. Back substitution: from the last row to the first'},
+{l: 'solve', t: 'Factor in forward elimination', d: R`$\dfrac{a_{21}}{a_{11}}$<br>new row 2 = row 2 − factor × row 1`},
+{l: 'solve', t: 'One, none or infinitely many solutions', d: 'One: the lines cross.<br>None: the lines are parallel.<br>Infinitely many: the lines are the same.'},
+{l: 'solve', t: 'Jacobi and Gauss-Seidel', d: 'Iterative methods for large systems. Gauss-Seidel uses each new value immediately, so it usually converges faster.'},
+{l: 'dist', t: 'Lumped and distributed models', d: 'Lumped: one value for each component, such as one concentration per lake.<br>Distributed: the value changes in space, such as temperature in a plate.'},
+{l: 'dist', t: 'Temperature at an inside point', d: R`At steady state, the average of its four neighbors:<br>$T=\dfrac14(T_A+T_B+T_C+T_D)$`},
+{l: 'dist', t: 'From a PDE to linear algebra', d: R`1. Divide the area into points<br>2. Write one equation for each point<br>3. Solve $\mathbf{AT}=\mathbf b$`},
+{l: 'dist', t: 'Mass balance of connected lakes', d: R`For each lake at steady state:<br>$\sum Q_{in}C_{in}=\sum Q_{out}C$<br>One equation for each lake`}
+]};
+window.MathJax = {tex: {inlineMath: [['$', '$']], processEscapes: true}, svg: {fontCache: 'global'}};
+</script>
+<script src="../assets/study.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
+</body></html>
