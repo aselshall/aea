@@ -12,7 +12,7 @@ EGN 6430 Advanced Engineering Analysis
 CRN: [15845](https://gulfline.fgcu.edu/pls/fgpo/szkschd.p_showdetail?termcode=202701&crn=15845)  
 Credit hours: 3  
 Class: Online - Asynchronous   
-Exam: Monday Apr 26 from 6:00 pm to 8:00 pm - In-Person at Holmes 439
+Exam: Monday Apr 26 from 5:45 pm to 8:00 pm - In-Person at Holmes Hall 330
 
 ## Instructor 
 Ahmed S. Elshall, PhD  

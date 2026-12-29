@@ -1,6 +1,6 @@
 ## Communication Plan – EGN 6430 Advanced Engineering Analysis
 
-*(Spring 2026 – Online)*
+*(Spring 2027 – Online)*
 
 ### Regular and Substantive Interaction (RSI)
 
@@ -108,7 +108,7 @@ Tool Used: Canvas Inbox (primary), Outlook (secondary if needed)
 
 #### Purpose
 
-* Virtual office hours: Tuesdays and Thursdays, 2:00–4:00 PM.
+* Virtual office hours: Tuesdays, 2:00–4:00 PM.
 * Individual meetings by appointment for conceptual or technical support.
 * Exam review or clarification sessions as needed.
 
