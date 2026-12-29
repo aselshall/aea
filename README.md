@@ -5,7 +5,8 @@ Spring 2027
 Last updated: Dec 29, 2026  
 
 Recorded Lessons: [Link](https://www.youtube.com/playlist?list=PLYJuWYhfyGeN2pncUHlOtFBSrTwEWwLTj)  
-Study Exercise: [Link](https://aselshall.github.io/aea/study)
+Study Exercise: [Link](https://aselshall.github.io/aea/study)  
+Simple Syllabus (Spring 2027): [Link](https://fgcu.simplesyllabus.com/doc/kwb3scf5h/Spring-2027-EGN-6430-15845-?mode=view)
 
 ## Course Information
 EGN 6430 Advanced Engineering Analysis    
@@ -20,7 +21,7 @@ Assistant Professor
 Department of Bioengineering, Civil Engineering, and Environmental Engineering  
 U.A. Whitaker College of Engineering Joint Appointment with The Water School  
 Office: Holmes Hall 423 (inside 416)  
-Research Website: [https://aelshall.weebly.com](https://aelshall.weebly.com/)  
+Research Website: [https://aselshall.github.io](https://aselshall.github.io/)  
 Office Hours:
 - Tuesday: 2:00 PM – 4:00 PM
 - By appointment using this [link](https://outlook.office.com/bookwithme/user/0ef6bb499a744b9baf3c2c5ba2e9bce0@fgcu.edu?anonymous&ismsaljsauthenabled&ep=plink)
