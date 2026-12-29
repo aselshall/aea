@@ -1,18 +1,18 @@
 ## [EGN 6430 Advanced Engineering Analysis](https://aselshall.github.io/aea)
 Florida Gulf Coast University  
 U.A. Whitaker College of Engineering  
-Spring 2026  
-Last updated: Oct 14, 2025  
+Spring 2027  
+Last updated: Dec 29, 2026  
 
 Recorded Lessons: [Link](https://www.youtube.com/playlist?list=PLYJuWYhfyGeN2pncUHlOtFBSrTwEWwLTj)  
 Study Exercise: [Link](https://aselshall.github.io/aea/study)
 
 ## Course Information
 EGN 6430 Advanced Engineering Analysis    
-CRN: [15845](https://gulfline.fgcu.edu/pls/fgpo/szkschd.p_showdetail?termcode=202501&crn=15845)  
+CRN: [15845](https://gulfline.fgcu.edu/pls/fgpo/szkschd.p_showdetail?termcode=202701&crn=15845)  
 Credit hours: 3  
 Class: Online - Asynchronous   
-Exam: Wednesday Apr 29 from 6:00 pm to 8:00 pm - In-Person at TBD. 
+Exam: Monday Apr 26 from 6:00 pm to 8:00 pm - In-Person at Holmes 439
 
 ## Instructor 
 Ahmed S. Elshall, PhD  
@@ -22,64 +22,65 @@ U.A. Whitaker College of Engineering Joint Appointment with The Water School
 Office: Holmes Hall 423 (inside 416)  
 Research Website: [https://aelshall.weebly.com](https://aelshall.weebly.com/)  
 Office Hours:
-- Tuesday and Thursday: 2:00 PM – 4:00 PM
+- Tuesday: 2:00 PM – 4:00 PM
 - By appointment using this [link](https://outlook.office.com/bookwithme/user/0ef6bb499a744b9baf3c2c5ba2e9bce0@fgcu.edu?anonymous&ismsaljsauthenabled&ep=plink)
 
 ## Course Catalog Description
 Methods of analysis applied to engineering problems. Topics include a review of vector calculus, linear algebra, analytical solutions and numerical integration of differential equations, finite integrals, and computer simulation and modeling.
 
-## Course Learning Objectives
-At the completion of the course, students will be able to:
-1. Perform differentiation and integration using analytical and numerical methods
-2. Apply optimization techniques in engineering problem solving
-3. Apply ordinary differential equations and partial differentiation in engineering problem solving
-4. Understand and apply basic concepts of computer simulation and modeling to analyze engineering systems
-5. Use linear algebra and operations involving matrices to solve simultaneous equations
+## Course Learning Outcomes
+Students will be able to:
+1. Compute derivatives and integrals using both analytical and numerical methods
+2. Apply optimization techniques to solve engineering design problems
+3. Solve engineering problems using ordinary differential equations and partial differentiation
+4. Apply basic computer simulation and modeling concepts to analyze engineering systems
+5. Solve systems of linear equations using matrix algebra and vector operations
 
 ## Course Schedule 
 These topics and number of assignments are tentative and subject to change based on class progress. 
 
-| Week | Date (From - To) | Topic                                                          | Due date    |
-|------|------------------|----------------------------------------------------------------|-------------|
-| 1    | 7-Jan - 11-Jan    | Course introduction; Dimensional analysis: Review              | Homework 1  |
-| 2    | 12-Jan - 18-Jan  | Dimensional analysis: Pi theorem and physical models           | Homework 2  |
-| 3    | 19-Jan           | Martin Luther King Holiday Observed (no classes)               |             |
-| 3    | 19-Jan - 25-Jan   | Differential calculus: Review                                  | Homework 3  |
-| 4    | 26-Jan - 1-Feb   | Differential calculus: Optimization                            | Homework 4  |
-| 5    | 2-Feb - 8-Feb  | Differential calculus: Multivariable systems                   | Homework 5  |
-| 6    | 9-Feb - 15-Feb   | Differential calculus: Vector calculus                         | Homework 6  |
-| 7    | 16-Feb - 22-Feb   | Integral calculus: Review                                      | Homework 7  |
-| 8    | 23-Feb - 1-Mar   | Integral calculus: Integral function                           | Homework 8  |
-| 9    | 2-Mar - 8-Mar    | Spring break (no classes)                                      |             |
-| 10   | 9-Mar - 15-Mar  | Differential equations: Laws of conservation                   | Homework 9  |
-| 11   | 16-Mar - 22-Mar  | Differential equations: Engineering applications               | Homework 10 |
-| 12   | 23-Mar - 29-Mar   | Computer simulation and modeling: Mathematical models          | Homework 11 |
-| 13   | 30-Mar - 5-Apr   | Computer simulation and modeling: Numerical solutions          | Homework 12 |
-| 14   | 6-Apr - 12-Apr  | Linear algebra: Solving systems of linear equations            | Homework 13 |
-| 15   | 13-Apr - 19-Apr  | Elective<sup>1</sup> - Monte Carlo Simulation: Cost Estimation    |   |
-| 15   | 13-Apr - 19-Apr  | Elective<sup>1</sup> - Regression analysis : Linear regession   |   |
-| 16   | 20-Apr - 26-Apr  | Exam review   | [Homework 14](https://aselshall.github.io/aea/hw/hw14)  |
-| 17   | 29-Apr           | In-class comprehensive final exam   | [Final exam](https://aselshall.github.io/aea/#exam) |
+| Week | Date (From - To) | Topic                                                             | Due date    |
+|------|------------------|-------------------------------------------------------------------|-------------|
+| 1    | 11-Jan - 17-Jan  | Course introduction; Dimensional analysis: Review                 | Homework 1  |
+| 2    | 18-Jan           | Martin Luther King Holiday Observed (no classes)                  |             |
+| 2    | 18-Jan - 24-Jan  | Dimensional analysis: Pi theorem and physical models              | Homework 2  |
+| 3    | 25-Jan - 31-Jan  | Differential calculus: Review                                     | Homework 3  |
+| 4    | 1-Feb - 7-Feb    | Differential calculus: Optimization                               | Homework 4  |
+| 5    | 8-Feb - 14-Feb   | Differential calculus: Multivariable systems                      | Homework 5  |
+| 6    | 15-Feb - 21-Feb  | Differential calculus: Vector calculus                            | Homework 6  |
+| 7    | 22-Feb - 28-Feb  | Integral calculus: Review                                         | Homework 7  |
+| 8    | 1-Mar - 7-Mar    | Spring break (no classes)                                         |             |
+| 9    | 8-Mar - 14-Mar   | Integral calculus: Integral function                              | Homework 8  |
+| 10   | 15-Mar - 21-Mar  | Differential equations: Laws of conservation                      | Homework 9  |
+| 11   | 22-Mar - 28-Mar  | Differential equations: Engineering applications                  | Homework 10 |
+| 12   | 29-Mar - 4-Apr   | Computer simulation and modeling: Mathematical models             | Homework 11 |
+| 13   | 5-Apr - 11-Apr   | Computer simulation and modeling: Numerical solutions             | Homework 12 |
+| 14   | 12-Apr - 18-Apr  | Linear algebra: Solving systems of linear equations               | Homework 13 |
+| 15   | 19-Apr - 25-Apr  | Elective<sup>1</sup> - Monte Carlo Simulation: Cost Estimation    |             |
+| 15   | 19-Apr - 25-Apr  | Elective<sup>1</sup> - Regression analysis: Linear regression     |             |
+| 15   | 19-Apr - 25-Apr  | Exam review (optional)                                            | [Homework 14](https://aselshall.github.io/aea/hw/hw14) |
+| 16   | 26-Apr           | In-class comprehensive final exam                                 | [Final exam](https://aselshall.github.io/aea/#exam) |
 
 <sup>1</sup> You are required to complete one of the two elective topics.
 
 Important dates: 
-- Last Day of Classes - Spring 2026 (Full Term)	Monday, 27 April 2026
-- Finals Begin - Spring 2026 (Full Term)	Tuesday, 28 April 2026
-- Finals End - Spring 2026 (Full Term)	Saturday, 02 May 2026
-- Grades Due from Faculty by Noon - Spring 2026 (Full Term)	Tuesday, 05 May 2026
+- Last Day to Withdraw without Academic Penalty - Spring 2027 (Full Term)	Friday, 19 March 2027
+- Last Day of Classes - Spring 2027 (Full Term)	Saturday, 24 April 2027
+- Finals Begin - Spring 2027 (Full Term)	Monday, 26 April 2027
+- Finals End - Spring 2027 (Full Term)	Friday, 30 April 2027
+- Grades Due from Faculty by Noon - Spring 2027 (Full Term)	Tuesday, 04 May 2027
 
 ## Topics 
-This course is designed for students in construction management, environmental engineering, and water resources engineering, with consideration that some students may not have completed a calculus course. Modules 0 to 6 are required. Module 7 and 8 are elective, and you only need to complete one of them.
+This course is designed for students in construction management and sustainable water, with consideration that some students may not have completed a calculus course. Modules 0 to 6 are required. Module 7 and 8 are elective, and you only need to complete one of them.
 
 #### Module 0 Course Introduction
-Learning objectives: Understand the course structure and problem-solving approaches in engineering (1 contact hours)
+Learning objectives: Upon completion of this module, students will be able to explain the structure of the course, identify foundational engineering problem-solving approaches, and recognize how modeling concepts are applied across engineering analyses throughout the course (1 contact hours)
 
 - 0.1 Introduction to advanced engineering analysis:
   - Overview of course structure and goals (Homework 1)
 
 #### Moudle 1 Dimensional Analysis – 2 Weeks
-Learning objectives: Apply dimensional analysis and Pi theorem to simplify complex engineering problems (4 contact hours)
+Learning objectives: Upon completion of this module, students will be able to apply dimensional analysis and the Pi theorem to formulate, simplify, and evaluate engineering problems, including the development and interpretation of physical models (4 contact hours)
 
 - 1.1 Review of dimensional analysis:
   - Dimensions and units (Homework 1)
@@ -91,7 +92,7 @@ Learning objectives: Apply dimensional analysis and Pi theorem to simplify compl
   - Pi theorem, scaling laws and physical models (Homework 2)
 
 #### Module 2 Differential Calculus – 4 Weeks
-Learning objectives: Use derivatives for optimization, system analysis, and function approximation (10 contact hours) 
+Learning objectives: Upon completion of this module, students will be able to compute derivatives, analyze multivariable functions, and apply differential calculus techniques to optimize and interpret engineering systems, including problems aligned with FE exam–level applications (10 contact hours) 
 
 - 2.1 Fundamentals of derivatives:
   - Fundamental theorem of calculus: Basic principles connecting differentiation and integration, and conservation laws (Homework 3)
@@ -117,7 +118,7 @@ Learning objectives: Use derivatives for optimization, system analysis, and func
   - Series expansion for function approximation: Taylor series and Maclaurin series (Homework 6)
 
 #### Module 3 Integral Calculus – 2 Weeks
-Learning objectives: Apply integration techniques to solve engineering problems involving accumulated quantities and series solutions for complex integral problems (5 contact hours) 
+Learning objectives: Upon completion of this module, students will be able to evaluate definite and indefinite integrals and apply integration techniques to solve engineering problems involving accumulated quantities and system behavior (5 contact hours) 
 
 - 3.1 Fundamentals of integrals:
   - Integral of a function:  Indefinite and definite integrals (Homework 7)
@@ -130,7 +131,7 @@ Learning objectives: Apply integration techniques to solve engineering problems 
   - Infinite series solutions: Exponential function, error function, gamma function and Euler constant with engineering applications (Homework 8)
 
 #### Module 4 Differential Equations – 2 Weeks
-Learning objectives: Solve ordinary and partial differential equations for engineering applications (5 contact hours) 
+Learning objectives: Upon completion of this module, students will be able to formulate, analyze, and solve ordinary and partial differential equations to model engineering systems governed by conservation laws (5 contact hours) 
 
 - 4.1 Fundamentals of differential equations: 
   - Basic terms: Order, linearity, and homogeneity of ordinary and partial differential equations (Homework 9)
@@ -142,7 +143,7 @@ Learning objectives: Solve ordinary and partial differential equations for engin
   - Predator-prey model: A critical thinking exercise (Homework 10)
 
 #### Module 5 Computer Simulation and Modeling – 2 Weeks
-Learning objectives: Develop and solve mathematical models using analytical and numerical methods (5 contact hours)
+Learning objectives: Upon completion of this module, students will be able to develop mathematical models of engineering systems and implement analytical and numerical simulation techniques to evaluate system behavior and performance (5 contact hours)
 
 - 5.1 Introduction to Physics-based Modeling:
   - Basics of formulating mathematical models from physical phenomena (Homework 11)
@@ -155,7 +156,7 @@ Learning objectives: Develop and solve mathematical models using analytical and 
   - Inverse modeling with Excel exercise (Homework 12)
   
 #### Module 6 Linear Algebra – 1 Weeks 
-Learning Objectives: Solve systems of linear equations using matrix and vector operations to analyze engineering systems  (2.5 contact hours)
+Learning Objectives: Upon completion of this module, students will be able to construct and solve systems of linear equations using matrix operations and apply linear algebra techniques to analyze engineering systems (2.5 contact hours)
 
 - 6.1 Introduction to Linear Algebra:
   - Review of matrix Operations: matrices, determinants, and operations (Homework 13)
@@ -163,7 +164,7 @@ Learning Objectives: Solve systems of linear equations using matrix and vector o
   - Distributed and lumped models: Heat transport and mass balance of a system of reactors (Homework 13)
 
 #### Module 7 Monte Carlo Simulation – 1 Week 
-Learning Objectives: Use Monte Carlo methods for uncertainty analysis (2.5 contact hours)
+Learning Objectives: Upon completion of this module, students will be able to apply Monte Carlo simulation techniques to quantify uncertainty and evaluate probabilistic outcomes in engineering decision-making (2.5 contact hours)
 
 - 7.1 Monte Carlo simulation for probabilistic cost estimation:
   - Introduction to Monte Carlo simulation and probabilistic estimation 
@@ -171,7 +172,7 @@ Learning Objectives: Use Monte Carlo methods for uncertainty analysis (2.5 conta
   - Excel tutorial: Probabilistic estimate of farm profit with uncertainty quantification and sensitivity analysis (optional) 
 
 #### Module 8 Linear Regression – 1 Week
-Learning Objectives: Apply linear regression to analyze data and evaluate model performance (2.5 contact hours)
+Learning Objectives: Upon completion of this module, students will be able to apply linear regression techniques to analyze engineering data, assess model performance, and interpret statistical relationships (2.5 contact hours)
 
 - 8.1 Linear regression
   - Model complexity and model selection
@@ -181,7 +182,7 @@ Learning Objectives: Apply linear regression to analyze data and evaluate model 
 For more information, refer to [course map](https://aselshall.github.io/aea/course-map)
   
 ## Course Materials
-Slides and videos are available on Canvas. Key references used in preparing course materials include:
+No textbook is required. Slides and videos are available on Canvas. Key references used in preparing course materials, which are optional for students, include:
 - *Fluid Mechanics Fundamentals and Applications*, 3rd Ed. by Yunus Cengel and John Cimbala, McGraw Hill (Module 1)
 - *Civil Engineering Reference Manual for the PE Exam*, 14th Ed. by Michael R. Lindeburg, PPI - Kaplan (Module 2 and 3)
 - *Applied Hydrogeology*, 5th Ed.by C. W. Fetter, David Kreamer, Waveland Press (Module 4 and 5) 
@@ -217,14 +218,17 @@ For participation assessment, students are expected to:
 
 These form the majority of your participation grade.  
 
+### Attendance
+You are required to watch the weekly videos and complete the weekly activities by the due dates.
+
 ## Homework
 A weekly homework will be posted on Canvas. Each assignment is due by Sunday at 11:59 pm, unless otherwise posted on CANVAS. Few assignments are designed to include self-directed learning opportunities. This is to give you the opportunity to explore and experiment with engineering problems of your interest.
 
 ### Late Homework Policy
 - If you encounter challenges that may affect your ability to submit on time, please communicate with the instructor as early as possible to explore possible accommodations.
-- Deadline maybe extended for [execused absences](#Execused-Absence-Policy)
-- Unexecused late submissions received after the deadline will incur a penalty of 20% per day of the total possible points
-- Once the solutions and grades are posted, late unexecused submissions will not be accepted, and a score of zero will be assigned
+- Deadline maybe extended for [excused absences](#excused-absence-policy)
+- Unexcused late submissions received after the deadline will incur a penalty of 20% per day of the total possible points
+- Once the solutions and grades are posted, late unexcused submissions will not be accepted, and a score of zero will be assigned
 
 ## Exam
 - A final comprehensive exam will be in-person, conducted with pencil and paper in FE exam format.
@@ -235,11 +239,11 @@ A weekly homework will be posted on Canvas. Each assignment is due by Sunday at 
 - Study guide: If you can solve the exercises, practice problems, and homework, you will be prepared for the exam.
 - Exam review will be posted on Canvas after the week of the last mandatory module.
 - Receiving or providing unauthorized assistance, including using the internet, will result in a grade of zero on this exam. The [academic dishonesty policy](https://aselshall.github.io/aea/#policy-for-academic-integrity-violations) will apply.
-- A makeup exam may be provided for students with an [execused absence](#Execused-Absence-Policy)
+- A makeup exam may be provided for students with an [excused absence](#excused-absence-policy)
 
-## Execused Absence Policy
+## Excused Absence Policy
 - Absence excuse requires written documentation from a certified medical professional, faculty member, administration, coach, or athletic director.
-- Absence will be execused after the verification of the submitted document
+- Absence will be excused after the verification of the submitted document
 - Any attempt to falsify documents will be taken very seriously in accordance with [FGCU policies and procedures](https://fgcucdn.fgcu.edu/studentlife/studentconduct/files/academic_integrity_flowchart_2019.pdf)
 
 ## Program Learning Outcomes  
@@ -255,11 +259,13 @@ As of fall 2015, all faculty members are required to use Canvas to confirm a stu
 
 ## Generative AI Use
 
+In this course, the use of AI is sometimes permitted. Assignments will list the acceptable use of AI tools and documentation requirements for acknowledging AI use.
+
 Generative AI including large language models (LLMs) such as ChatGPT, Gimini, or Claude can be used for studying, but must not be used in assignments and exams unless indicated by the text "Generative AI Permitted". Students must cite the used generative AI tool, and failing to do so will be considered academic dishonesty. Check [FGCU generative AI policy](https://www.fgcu.edu/about/leadership/officeoftheprovost/generative-ai) for more details.
 
 ## Core Syllabus Policies 
 
-FGCU has a set of central policies related to student recording class sessions, academic integrity and grievances, student accessibility services, academic disruption, generative AI, and religious observances that apply to all courses at FGCU. Be sure to review these [online](https://www.fgcu.edu/about/leadership/officeoftheprovost/core-syllabus-policy-statements)
+FGCU has a set of central policies related to student recording class sessions, academic integrity and grievances, student accessibility services, academic disruption, generative AI, and religious observances that apply to all courses at FGCU. Be sure to review these [online](https://www.fgcu.edu/about/officeoftheprovost/core-syllabus-policy-statements)
 
 ## FGCU Writing Lab
 
